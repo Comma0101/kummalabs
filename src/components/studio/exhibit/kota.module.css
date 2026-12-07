@@ -33,7 +33,8 @@
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
   align-items: baseline;
-  font-family: var(--font-cjk), "Noto Serif CJK SC", var(--font-sans), serif;
+  /* The system's own Chinese serif: a web CJK font would add hundreds of kilobytes for one transcript. */
+  font-family: var(--font-sans), "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: clamp(.95rem, 1.6vw, 1.35rem);
   line-height: 1.55;
   color: var(--text);
@@ -53,7 +54,19 @@
   font-family: var(--font-sans), sans-serif;
 }
 
-/* Typing: lines wait hidden until the panel is in view, then reveal one after another. */
+/* On the wall the lines arrive quickly one after another, so the page's main text paints at once. */
+.onWall .line {
+  animation: arrive .5s cubic-bezier(.2, .7, .1, 1) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+@keyframes arrive {
+  from {
+    opacity: .001;
+    transform: translateY(.4rem);
+  }
+}
+
+/* Typing (below the wall): lines wait hidden until the panel is in view, then reveal one after another. */
 .transcript[data-ready] .line span {
   clip-path: inset(0 100% 0 0);
 }
@@ -67,6 +80,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .onWall .line {
+    animation: none;
+  }
   .transcript .line span {
     clip-path: none !important;
     animation: none !important;

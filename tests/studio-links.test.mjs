@@ -36,3 +36,11 @@ test("no studio page links to a work the catalogue does not hold", () => {
     assert.doesNotMatch(readFileSync(file, "utf8"), /productPath\("(gaming|trading)"\)|\/works\/(gaming|trading)\b/, file);
   }
 });
+
+test("the sitemap lists the catalogue, the shop, the studio pages and setup, and nothing retired", () => {
+  const sitemap = readFileSync("src/app/sitemap.ts", "utf8");
+  assert.doesNotMatch(sitemap, /\/(products|services|agencies)\b/);
+  for (const piece of ["/shop`", "entries", "entryPath(", "/studio`", "/studio/retell`", "/setup`", "/orders`", "/notes`"]) {
+    assert.ok(sitemap.includes(piece), piece);
+  }
+});

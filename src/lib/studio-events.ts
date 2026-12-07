@@ -1,22 +1,22 @@
 import { track } from "@vercel/analytics";
 
-const editionEvents = { explore_shuimo: "shuimo", explore_gaming: "gaming", explore_trading: "trading" } as const;
-const linkEvents = new Set<string>([...Object.keys(editionEvents), "explore_setup", "explore_services", "sample_report_open", "tester_intent", "buy_open", "checkout_open"]);
+const linkEvents = new Set<string>(["explore_setup", "explore_services", "sample_report_open", "tester_intent", "buy_open", "checkout_open"]);
 const placements = ["intro", "specimen", "directory", "scope", "offer"] as const;
 
 function pageContext(): Record<string, string> {
   const path = window.location.pathname;
   if (path === "/") return { surface: "home" };
+  if (path === "/shop") return { surface: "shop" };
   if (path === "/orders") return { surface: "order_help" };
-  const purchase = /^\/buy\/(shuimo|gaming|trading)$/.exec(path)?.[1];
+  if (path === "/setup") return { surface: "desktop_setup" };
+  const work = /^\/works\/([a-z-]+)$/.exec(path)?.[1];
+  if (work) return { surface: "work_detail", product: work };
+  const purchase = /^\/buy\/([a-z-]+)$/.exec(path)?.[1];
   if (purchase) return { surface: "purchase", product: purchase };
-  if (path === "/products/setup") return { surface: "desktop_setup" };
-  const edition = /^\/products\/(shuimo|gaming|trading)$/.exec(path)?.[1];
-  if (edition) return { surface: "product_detail", product: edition };
-  const service = /^\/services\/(integration|agent-audit|document-extraction|retell)$/.exec(path)?.[1];
+  const service = /^\/studio\/(integration|agent-audit|document-extraction|retell)$/.exec(path)?.[1];
   if (service) return { surface: "service_detail", service };
   if (path.startsWith("/work/")) return { surface: "work_sample" };
-  const section = ["/products", "/services", "/work", "/notes", "/agencies"].includes(path);
+  const section = ["/studio", "/work", "/notes"].includes(path);
   return { surface: section ? path.slice(1) : "studio" };
 }
 
@@ -32,9 +32,8 @@ export function recordStudioLink(event: MouseEvent) {
   const position = link.closest<HTMLElement>("[data-studio-placement]")?.dataset.studioPlacement;
   const placement = placements.find((value) => value === position);
   if (placement) context.placement = placement;
-  if (name === "explore_shuimo" || name === "explore_gaming" || name === "explore_trading") context.product = editionEvents[name];
   if (name === "buy_open") {
-    const product = /^\/buy\/(shuimo|gaming|trading)$/.exec(link.pathname)?.[1];
+    const product = /^\/buy\/([a-z-]+)$/.exec(link.pathname)?.[1];
     if (product && link.origin === window.location.origin) context.product = product;
   }
   if (name === "tester_intent") context.stage = "pilot";

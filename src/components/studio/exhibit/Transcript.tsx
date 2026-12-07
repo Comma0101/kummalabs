@@ -5,8 +5,8 @@ import type { TestCall } from "@/content/kota/test-order";
 import styles from "./kota.module.css";
 
 /**
- * A recorded test call, line by line. All text is in the page from the start; when the panel comes into
- * view each line is revealed as if typed. Reduced motion shows everything at once.
+ * A recorded test call, line by line. All text is in the page from the start. On the wall the lines arrive in
+ * quick succession; further down each line types out when the panel comes into view. Reduced motion shows all.
  */
 export function Transcript({ call, wall = false }: { call: TestCall; wall?: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
@@ -14,7 +14,8 @@ export function Transcript({ call, wall = false }: { call: TestCall; wall?: bool
 
   useEffect(() => {
     const el = panel.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The wall's lines arrive by CSS alone; only transcripts further down type out when scrolled to.
+    if (!el || wall || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.dataset.ready = "true";
     const seen = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
@@ -24,7 +25,7 @@ export function Transcript({ call, wall = false }: { call: TestCall; wall?: bool
     }, { threshold: 0.35 });
     seen.observe(el);
     return () => seen.disconnect();
-  }, []);
+  }, [wall]);
 
   return (
     <div

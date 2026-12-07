@@ -1,7 +1,7 @@
 # CLAUDE.md — kummalabs (local folder: korami-site)
 
 One Next.js app serving **two sites**, routed by host in `src/middleware.ts`:
-- **www.kummalabs.com** (canonical; the apex redirects to it) → KummaLabs studio site: desktop software and AI engineering services.
+- **www.kummalabs.com** (canonical; the apex redirects to it) → KummaLabs: the catalogue and shop of Kumma Wu's works (KOTA, Hyprland desktops), plus custom engineering work.
   Code: `src/app/studio/`, `src/components/studio/`, `src/lib/studio-*.ts`.
 - **kota.kummalabs.com** and every other host (incl. `localhost`, Vercel previews) → KOTA product
   site (AI phone ordering for restaurants). Code: `src/app/[lang]/`, `src/components/`, `src/dictionaries/`.
@@ -35,32 +35,38 @@ GitHub: `Comma0101/kummalabs` — **this repo is public.**
 - `src/lib/studio-host.ts` decides the site (`isStudioHost`); tested in `tests/studio-host.test.mjs`.
   On the studio host, the middleware rewrites `/x` → `/studio/x` and passes `/_next`, `/api`, and any
   path with a file extension through untouched. Other hosts fall through to the unchanged KOTA logic.
-- Studio pages have their own root layout and CSS (`src/app/studio/layout.tsx`, `studio.css`, Archivo
-  font); they never load KOTA's `globals.css`. Studio color tokens (`paper`, `ink`, `graphite`, `rule`,
-  `pass`, `hold`, `sheet`) live in `tailwind.config.ts` next to the `korami` namespace.
+- Studio pages have their own root layout and CSS (`src/app/studio/layout.tsx`, `studio.css`); they never load
+  KOTA's `globals.css`. Design: `docs/catalogue-design.md`. Colours are the tokens at the top of `studio.css`
+  (`--ground --text --soft --hair --panel --work`); the older `--studio-*` names and the Tailwind `paper/ink/…`
+  tokens are aliases of them for pages not yet rebuilt. Fonts: Inter Tight, Instrument Serif, JetBrains Mono
+  (labels only), Noto Serif SC (Chinese names).
 - `src/app/robots.ts` and `src/app/sitemap.ts` describe the studio site only.
 - The canonical host is `www.kummalabs.com` (`STUDIO_URL` in `src/lib/studio-site.ts`); Vercel redirects the
   apex to it. Canonical tags, sitemap, and robots must agree with the host that actually serves. Don't make
   the apex primary without also changing `STUDIO_URL` and the Retell agent's tool URL (it posts to `www`).
 - Share cards: the studio layout's `openGraph` deliberately has no title, description, or url, so Next
   fills each card from the page's own `title`/`description`. A page that defines its own `openGraph`
-  replaces the layout's whole object (image and site name included), so don't.
+  replaces the layout's whole object (image and site name included), so it must repeat `type` and `siteName`;
+  exhibit pages do this to share their own picture.
 - IndexNow: `public/<key>.txt` proves host ownership (the key is public by design, not a secret);
   `node scripts/seo/indexnow.mjs` submits every sitemap URL after a deploy that adds or changes pages.
 - Analytics: `@vercel/analytics` in the studio layout on Vercel deployments. The middleware matcher excludes `_vercel` so
   the script and beacon are neither rewritten nor locale-redirected.
-- Studio pages: `/` (home + project-brief form at `#brief`), `/work`, `/work/kota`,
-  `/work/menu-validation` (recorded run), `/work/sample-diagnostic` (real diagnostic of KOTA's order
-  path; evidence strings are verbatim test output), `/services` (offer comparison), `/services/integration`, `/services/retell` (search landing page: what we have and have
-  not built on Retell; every row maps to code in this repo), `/services/agent-audit` and
-  `/services/document-extraction` (service scope, linked evidence, and an on-page project brief), `/agencies`, `/notes` and
-  `/notes/<slug>`, `/products`, `/products/setup`, `/products/shuimo`, `/products/gaming` and `/products/trading`, `/demo` (unlinked and
-  `noindex` until the phone line is on).
-- Products (`/products`): software we sell under our own name. The opening screen pairs the three Hyprland profiles with one-command setup and engineering services. Products have a menu entry, a home specimen (`#products`) and individual pages. A product is
-  one entry in `src/lib/studio-products.ts`; the sitemap reads that registry. A product with a page here has
-  `src/app/studio/products/<slug>/page.tsx`; KOTA links to its own site.
+- Studio pages: `/` (the catalogue index), `/shop` (works you can buy or start), `/works/<slug>` (one exhibit per
+  catalogue entry: kota, cockpit, game-library, shuimo), `/buy/<slug>`, `/orders`, `/setup`, `/studio` (custom work,
+  agencies at `#agencies`, the project brief at `#brief`), `/studio/{integration,agent-audit,document-extraction,retell}`,
+  `/work`, `/work/kota`, `/work/menu-validation` (recorded run), `/work/sample-diagnostic` (real diagnostic of KOTA's
+  order path; evidence strings are verbatim test output), `/notes` and `/notes/<slug>`, `/demo` (unlinked and
+  `noindex` until the phone line is on). Retired addresses (`/products/*`, `/services/*`, `/agencies`) answer 308 to
+  their new homes through `studioRedirect()` in `src/lib/studio-host.ts`.
+- Catalogue (`src/lib/catalogue.ts`): every work is one entry (number, name, line, colour, status, specs, quote,
+  caption; KOTA also carries its plans). The index, the shop, each exhibit, KOTA's plans and the sitemap read it.
+  A plan with `available: false` shows its price but never offers a purchase; its button asks for early access
+  (`/api/interest`). Prices and plan terms there are public commitments: change them only with the owner's approval.
+  Specs must trace to verified behaviour (KOTA: this file's claims list; Cockpit and Game: the lab checks named beside them).
+  Exhibit pictures (`src/app/studio/works/pictures.ts`) are fixture or lab captures with made-up data, never a real desktop.
   - **Selling:** a validated offer in `src/lib/studio-products.ts` supplies the edition price, currency, merchant, licence, receipt URL and refund window. The owner delegated the first paid-pilot terms to the studio redesign. The homepage, Shop and product details use `/buy/<slug>`, with recovery and terms at `/orders`. The hosted Gumroad path takes payments and issues downloads. The request path accepts payment-link inquiries while the listing is being connected; a request is not a purchase. Emit structured sale offers only for a configured hosted checkout. A pause or bad configuration removes payment actions. Only an explicitly configured loopback preview captures local test requests.
-  - **Shuimo** (`/products/shuimo`): what the page states lives in `src/lib/studio-shuimo.ts`, checked against
+  - **Shuimo** (`/works/shuimo`, sections in `src/components/studio/exhibit/ShuimoSections.tsx`): what the page states lives in `src/lib/studio-shuimo.ts`, checked against
     the release's guide, credits and test runs on the date in `RELEASE.checked` (the product's source is a
     separate private repository). Re-check there before changing a statement, and quote the test count only
     when that suite passes in full.
@@ -83,8 +89,7 @@ GitHub: `Comma0101/kummalabs` — **this repo is public.**
 - Public commercial terms (diagnostic and audit prices and delivery days, credit window, build floor,
   reply time) live only in `src/lib/studio-offer.ts`. They are commitments: never change them without the owner's approval.
 - Use `STUDIO_AUTHOR` from `src/lib/studio-site.ts` for the studio maker across pages, forms and structured data. Sharing cards, the KOTA PDF and its rasterized preview carry the same credit.
-- Studio pages use carbon, cool white and electric blue via shared tokens. Show genuine, isolated native captures. The homepage and `/products` take their writing, gaming and trading entries from `desktopEditions` in `src/lib/studio-products.ts`. Shuimo offers paid pilot requests or hosted checkout. Gaming and Trading are development previews. `/products/setup` identifies which provider and prerequisites belong to each command. Keep the Arch compositor package, the edition installer, and the installed studio profile picker distinct.
-- The engineering trace pairs the internal test’s failed save with its outgoing confirmation. The recorded menu inspector remains under `#work`. Keep the product and commission routes accessible from the opening screen.
+- KOTA's exhibit shows two verbatim test calls (`src/content/kota/test-order.ts`, copied from the Retell text playground); never edit a line by hand.
 - Phone demo (Retell): `/demo` page + `src/components/studio/DemoFeed.tsx`. Retell's agent calls
   `POST /api/retell/tool` (signature verified in `src/lib/retell/signature.ts`); ordering rules,
   menu, and storage are in `src/lib/demo-order/` (pure `engine.ts`, `tools.ts`, memory store,
@@ -169,7 +174,7 @@ Do not restore their details, or describe them in notes, until the owner confirm
 - Keep the two sites separate: KOTA keeps its product identity on kota.kummalabs.com; the studio
   site on kummalabs.com covers agent building across all channels, not just voice. Keep both
   distinct from the personal site kumma.me.
-- The studio site also carries our own products under `/products`. The first screen of the home page links to desktop setup and engineering services and makes all three workspaces discoverable.
+- The studio site is the catalogue and shop of our own works; custom engineering work lives at `/studio`.
 - No redesigns unless asked. Smallest useful change, existing conventions, no new dependencies without a reason.
 
 ## Known issues (not yet fixed)

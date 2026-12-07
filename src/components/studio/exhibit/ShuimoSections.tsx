@@ -99,8 +99,8 @@ function LookGallery() {
         return (
           <figure key={look.id} data-look={look.id} className={styles.plate}>
             <div className={styles.frame}>
-              <Image src={image} unoptimized alt={alt} className={styles.capture}
-                loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} />
+              {/* Below the exhibit wall now: lazy, so the wall picture stays the first thing loaded. */}
+              <Image src={image} alt={alt} className={styles.capture} loading="lazy" sizes="(max-width: 72rem) 100vw, 72rem" />
             </div>
             <figcaption className={styles.figFoot}>
               <span className={styles.caption}><strong>{look.name}</strong> · Native capture with sample documents</span>
@@ -234,7 +234,7 @@ export function ShuimoSections() {
             <p>Each painting hangs whole on a mount in the color of your desk. Shuimo passes the finished image to your wallpaper program.</p>
           </div>
           <figure className={styles.scroll}>
-            <Image src={oldPine} alt="A pine bends across a long ink handscroll. Smaller branches reach through the mist and red collectors’ seals mark the paper." unoptimized />
+            <Image src={oldPine} alt="A pine bends across a long ink handscroll. Smaller branches reach through the mist and red collectors’ seals mark the paper." loading="lazy" sizes="(max-width: 90rem) 100vw, 84rem" />
             <figcaption><cite>Old Pine Tree <span lang="zh-Hant">畫松圖</span></cite><span>Wen Zhengming, late 1530s · Cleveland Museum of Art, CC0</span></figcaption>
           </figure>
           <details className={styles.fold}>
