@@ -1,0 +1,238 @@
+/* KOTA: the recorded test call on the wall, and the plans. */
+.transcript {
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  background: var(--panel);
+  border-top: 1px solid color-mix(in srgb, var(--work) 35%, transparent);
+}
+.onWall {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  border-top: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 40%, color-mix(in srgb, var(--work) 7%, transparent), transparent 70%),
+    var(--panel);
+}
+.callLabel {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.lines {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  font-family: var(--font-cjk), "Noto Serif CJK SC", var(--font-sans), serif;
+  font-size: clamp(.95rem, 1.6vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--text);
+}
+.line b {
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--work);
+}
+.line:nth-child(odd) span {
+  color: #C9CFCB;
+}
+.transcript[lang="en"] .line {
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Typing: lines wait hidden until the panel is in view, then reveal one after another. */
+.transcript[data-ready] .line span {
+  clip-path: inset(0 100% 0 0);
+}
+.transcript[data-playing] .line span {
+  animation: type calc(var(--n) * 28ms + 120ms) steps(var(--n), end) forwards;
+  animation-delay: calc(var(--i) * 900ms);
+}
+@keyframes type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transcript .line span {
+    clip-path: none !important;
+    animation: none !important;
+  }
+}
+
+/* Plans */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--hair);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-right: 1px solid var(--hair);
+}
+.plan:last-child {
+  border-right: 0;
+}
+.recommended {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--work) 10%, transparent), color-mix(in srgb, var(--work) 2%, transparent));
+  box-shadow: inset 0 2px 0 var(--work);
+}
+.planHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.recommended .planHead span:last-child {
+  color: var(--work);
+}
+.planName {
+  margin: .75rem 0 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  color: var(--text);
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin: .8rem 0 0;
+}
+.price b {
+  font-size: clamp(2.5rem, 4.2vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  color: var(--text);
+}
+.price small,
+.allowance {
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  color: var(--soft);
+}
+.allowance {
+  margin: .25rem 0 0;
+  color: #AEB6B1;
+}
+.features {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+.features li {
+  display: flex;
+  gap: .75rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: .95rem;
+  color: #D3D9D5;
+}
+.features li::before {
+  content: "+";
+  font-family: var(--font-mono), monospace;
+  color: var(--work);
+}
+.features li.inherits {
+  color: var(--soft);
+}
+.features li.inherits::before {
+  content: "↑";
+  color: var(--soft);
+}
+.planButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  min-height: 48px;
+  padding: .8rem 1rem;
+  font: 500 .95rem var(--font-sans), sans-serif;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--hair);
+  cursor: pointer;
+}
+.recommended .planButton {
+  color: #130C02;
+  background: var(--work);
+  border-color: var(--work);
+  font-weight: 600;
+}
+.planButton[aria-expanded="true"] {
+  border-color: var(--work);
+}
+.terms {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.request:not(:empty) {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--hair);
+  background: var(--panel);
+}
+
+.evidence {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+.evidence a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--text);
+}
+.evidence a span:first-child {
+  font-family: var(--font-mono), monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+  min-width: 9rem;
+}
+.evidence a:hover {
+  color: var(--work);
+}
+
+@media (max-width: 60rem) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan {
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .line {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+}

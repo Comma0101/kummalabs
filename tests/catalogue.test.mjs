@@ -71,3 +71,16 @@ test("every entry has an exhibit page, and only catalogue entries do", () => {
   assert.match(page, /export const dynamicParams = false/);
   assert.match(page, /entries\.map/);
 });
+
+test("KOTA's test calls: one in Mandarin and one in English, each starting with the caller", async () => {
+  const { testCalls } = await import("../src/content/kota/test-order.ts");
+  assert.deepEqual(testCalls.map((c) => c.language), ["中文", "English"]);
+  for (const call of testCalls) {
+    assert.ok(call.lines.length >= 4 && call.lines.length <= 6, call.language);
+    call.lines.forEach((line, i) => assert.equal(line.who, i % 2 === 0 ? "caller" : "kota", `${call.language} line ${i}`));
+    for (const { text } of call.lines) {
+      assert.doesNotMatch(text, /\bYang\b|\+?\d[\d\s().-]{8,}\d/, "no private name or phone number");
+      assert.equal(/[一-鿿]/.test(text), call.language === "中文", text);
+    }
+  }
+});

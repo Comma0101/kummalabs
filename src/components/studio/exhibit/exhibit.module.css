@@ -210,6 +210,9 @@
   border-top: 1px solid var(--hair);
   scroll-margin-top: 1rem;
 }
+.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
 .kicker {
   margin: 0 0 .75rem;
   font-family: var(--font-mono), monospace;

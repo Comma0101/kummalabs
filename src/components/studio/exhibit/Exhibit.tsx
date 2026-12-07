@@ -44,9 +44,9 @@ export function Exhibit({ entry, picture, quote, action, artwork, children }: {
 }
 
 /** One block under the wall: a mono kicker and heading on the left, the content on the right. */
-export function Section({ id, kicker, title, children }: { id?: string; kicker: string; title: ReactNode; children: ReactNode }) {
+export function Section({ id, kicker, title, wide = false, children }: { id?: string; kicker: string; title: ReactNode; wide?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className={styles.section} aria-labelledby={id ? `${id}-title` : undefined}>
+    <section id={id} className={`${styles.section} ${wide ? styles.wide : ""}`} aria-labelledby={id ? `${id}-title` : undefined}>
       <div className={styles.sectionHead}>
         <p className={styles.kicker}>{kicker}</p>
         <h2 id={id ? `${id}-title` : undefined} className={styles.sectionTitle}>{title}</h2>
