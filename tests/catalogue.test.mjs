@@ -84,3 +84,18 @@ test("KOTA's test calls: one in Mandarin and one in English, each starting with 
     }
   }
 });
+
+test("Cockpit's and Game Library's specs are the ones their lab checks exercise", () => {
+  assert.deepEqual(getEntry("cockpit").specs, [
+    ["Screens", "One bar on each of two screens"],
+    ["Readings", "Processor load, memory, network"],
+    ["Looks", "Ice · Mocha · Graphite"],
+    ["Pop-ups", "Sound level and notifications"],
+  ]);
+  assert.deepEqual(getEntry("game-library").specs, [
+    ["Shelf", "Steam, Heroic, Lutris and Bottles games"],
+    ["Play mode", "Holds notifications while a game runs"],
+    ["Screen", "Stays awake while you play"],
+    ["Looks", "Night Circuit · Ultraviolet · Arctic"],
+  ]);
+});

@@ -57,6 +57,10 @@ export default async function Work({ params }: RouteProps) {
       {entry.slug === "shuimo" && <ShuimoSections />}
       {entry.status === "preview" && (
         <Section id="notify" kicker={`No. ${entry.number} · Preview`} title={<>Not for sale <i>yet.</i></>}>
+          <p style={{ maxWidth: "34rem", margin: "0 0 2rem" }}>
+            {entry.name} is in the lab. Each part above is tested on a private Hyprland with made-up data before it
+            ships. Leave your email and Kumma will write when it’s ready.
+          </p>
           <InterestForm work={entry.slug} heading="Tell me when it’s ready" button="Tell me" />
         </Section>
       )}

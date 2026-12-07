@@ -122,10 +122,12 @@ export const entries: CatalogueEntry[] = [
     year: 2026,
     color: "#55C7FF",
     status: "preview",
-    // verified in Task 9
+    // Each spec is exercised by a check in the lab's trials/cockpit-build (screens, cells, looks, osd, notices).
     specs: [
       ["Screens", "One bar on each of two screens"],
-      ["Readings", "Processor, memory and network"],
+      ["Readings", "Processor load, memory, network"],
+      ["Looks", "Ice · Mocha · Graphite"],
+      ["Pop-ups", "Sound level and notifications"],
     ],
     quote: "One bar on each screen, so the readings stay where you look.",
     caption: "Lab capture · made-up readings",
@@ -139,10 +141,12 @@ export const entries: CatalogueEntry[] = [
     year: 2026,
     color: "#FF4FA3",
     status: "preview",
-    // verified in Task 9
+    // Each spec is exercised by a check in the lab's trials/game-build (shelf, launchers, cycle, looks).
     specs: [
-      ["Shelf", "Your installed games in one place"],
+      ["Shelf", "Steam, Heroic, Lutris and Bottles games"],
       ["Play mode", "Holds notifications while a game runs"],
+      ["Screen", "Stays awake while you play"],
+      ["Looks", "Night Circuit · Ultraviolet · Arctic"],
     ],
     quote: "Your installed games on one shelf, ready when you are.",
     caption: "Game shelf · fictional library",
