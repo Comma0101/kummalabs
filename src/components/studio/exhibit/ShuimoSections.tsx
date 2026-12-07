@@ -1,46 +1,37 @@
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { getEntry } from "@/lib/catalogue";
 import { buying, getProduct } from "@/lib/studio-products";
-import { STUDIO_AUTHOR, STUDIO_EMAIL, STUDIO_URL } from "@/lib/studio-site";
+import { STUDIO_AUTHOR, STUDIO_URL } from "@/lib/studio-site";
 import {
   LIMITS,
   LOOKS,
   MUSEUM_TERMS,
   PAINTINGS,
-  PARTS,
   RECORDED,
   RELEASE,
   TESTED_ON,
   type LookId,
 } from "@/lib/studio-shuimo";
-import continueWriting from "@/assets/shuimo/continue-writing.png";
 import deskPaper from "@/assets/shuimo/desk-paper.webp";
 import deskCeladon from "@/assets/shuimo/desk-celadon.webp";
 import deskNight from "@/assets/shuimo/desk-night.webp";
 import deskZh from "@/assets/shuimo/desk-zh.webp";
-import launcherNight from "@/assets/shuimo/launcher-night.webp";
 import paintingNight from "@/assets/shuimo/painting-night.webp";
-import popupPaper from "@/assets/shuimo/popup-paper.png";
-import sheetPaper from "@/assets/shuimo/sheet-paper.webp";
 import workCeladon from "@/assets/shuimo/work-celadon.webp";
 import oldPine from "@/assets/shuimo/old-pine-tree.webp";
-import { EditionBuyLink } from "./EditionBuyLink";
 import { Section } from "./Exhibit";
 import { DesktopView } from "./DesktopView";
 import styles from "./shuimo.module.css";
 
 const product = getProduct("shuimo");
 const offer = buying(product);
+const no = `No. ${getEntry("shuimo").number}`;
 const fullUrl = new URL(product.href, STUDIO_URL).toString();
-const description = `Shuimo is a bilingual writing desktop by ${STUDIO_AUTHOR} for Arch Linux with Hyprland.`;
+const description = `Shuimo is a bilingual writing theme by ${STUDIO_AUTHOR} for Arch Linux with Hyprland.`;
 const shareImage = { url: new URL(deskPaper.src, STUDIO_URL).toString() };
 
 const desks: Record<LookId, StaticImageData> = { paper: deskPaper, celadon: deskCeladon, night: deskNight };
-const testerMail = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent("Shuimo tester")}&body=${encodeURIComponent(
-  "Distribution:\nHyprland version:\nWhat I use the desktop for:\n",
-)}`;
-const supportMail = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent("Shuimo support")}`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -59,23 +50,6 @@ const jsonLd = {
     offers: { "@type": "Offer", price: offer.amount, priceCurrency: offer.currency, url: offer.href },
   }),
 };
-
-function EditionAction() {
-  if (offer.onSale) {
-    return <EditionBuyLink product={product} offer={offer} className={styles.action} />;
-  }
-  if (offer.paused)
-    return (
-      <a href={supportMail} className={styles.action}>
-        Contact Shuimo support <span aria-hidden="true">↗</span>
-      </a>
-    );
-  return (
-    <a href={testerMail} data-studio-event="tester_intent" className={styles.action}>
-      Ask to test Shuimo <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
 
 function LookGallery() {
   return (
@@ -152,7 +126,7 @@ function DraftBench() {
 
 function Installation() {
   return (
-    <Section id="safe" kicker="Setup & restore" title={<>One command, <i>and back.</i></>}>
+    <Section id="safe" kicker={`${no} · Setup & restore`} title={<>One command, <i>and back.</i></>}>
       <div className={styles.notesHead}>
         <p>I tested release {RELEASE.version} with Hyprland {RELEASE.hyprland}, including a separately booted Arch Linux virtual machine with two virtual displays. Laptop readings and NVIDIA-only setups still need a hardware test.</p>
         <p>In a test using the buyer ZIP, the RC3 upgrade retained a saved look. The same pinned Markdown draft reopened after uninstalling and reinstalling RC4.</p>
@@ -174,15 +148,8 @@ function Installation() {
           <p>Waybar and the lock screen are optional replacements. Check their paths before you confirm. Relaunch the affected applications after a restore. Your manuscripts stay in their own folders.</p>
         </details>
         <details className={styles.fold}>
-          <summary>Colors and optional desktop components</summary>
-          <p>Save a personal accent in the desk’s Colors menu. Shuimo shows the result first and adjusts pale accents for legibility. Its optional window style outlines the active editor. <kbd>Super + /</kbd> opens the shortcut sheet. Setup offers another binding if yours is taken.</p>
-          <dl className={styles.parts}>
-            {PARTS.map((part) => <div key={part.id}><dt>{part.name}<small>{part.uses}</small></dt><dd>{part.does}</dd></div>)}
-          </dl>
-          <div className={styles.sampleGrid}>
-            <Specimen src={launcherNight} alt="The Night Ink launcher with a short list of sample applications." caption="Launcher in Night Ink." />
-            <Specimen src={sheetPaper} alt="The shortcut sheet with Shuimo’s keyboard commands in Rice Paper." caption="Shortcut sheet in Rice Paper." />
-          </div>
+          <summary>Your own accent and the key sheet</summary>
+          <p>Save a personal accent in the desk’s Colors menu. Shuimo shows the result first and adjusts pale accents for legibility. Its optional window style outlines the active editor. <kbd>Super + /</kbd> opens the key sheet. Setup offers another binding if yours is taken.</p>
         </details>
         <details className={styles.fold}>
           <summary>Read a recorded installation and restore</summary>
@@ -196,15 +163,16 @@ function Installation() {
   );
 }
 
-/** Shuimo's sections under its wall: the three looks, a draft to try, the paintings, setup and the pilot. */
-export function ShuimoSections() {
+/** Shuimo's looks: the desk in each, chosen with three radio buttons. Its heading comes from ThemeSections. */
+export function ShuimoLooks() {
+  return <LookGallery />;
+}
+
+/** What Shuimo is known for: a draft to return to, and the paintings it hangs. */
+export function ShuimoFeature() {
   return (
     <>
-      <Section id="looks" wide kicker="Three looks" title={<>One desk, <i>three inks.</i></>}>
-        <LookGallery />
-      </Section>
-
-      <Section id="draft" kicker="Try it here" title={<>Return to <i>a draft.</i></>}>
+      <Section id="draft" kicker={`${no} · Try it here`} title={<>Return to <i>a draft.</i></>}>
        <div className={styles.writing}>
         <div className={styles.writingCopy}>
           <p>Change a line in the sample. Choose <strong>Keep on desk</strong>, then <strong>Continue writing</strong> to reopen the same text.</p>
@@ -217,18 +185,16 @@ export function ShuimoSections() {
           <p lang="zh-Hans">书案、快捷键表和使用指南都有简体中文版。</p>
         </div>
         <details className={`${styles.fold} ${styles.languageSamples}`}>
-          <summary>Native desk, editors and input</summary>
+          <summary>The desk in Chinese, and two editors</summary>
           <div className={styles.sampleGrid}>
-            <Specimen src={continueWriting} alt="A pinned bilingual journal in Rice Paper with Continue writing under its title." caption="The native desk with a pinned sample draft." />
             <Specimen src={deskZh} alt="The writing desk in Simplified Chinese, open over two sample documents." caption="The desk in Simplified Chinese." />
             <Specimen src={workCeladon} alt="Two editors with a Chinese manuscript and its English translation." caption="Two editors in Celadon." />
-            <Specimen src={popupPaper} alt="The Rime candidate list showing 水墨 as the first result for shui mo." caption="Typing 水墨 with Rime in Rice Paper." />
           </div>
         </details>
        </div>
       </Section>
 
-      <Section id="paintings" wide kicker="Wallpapers · CC0" title={<>Eight ink <i>paintings.</i></>}>
+      <Section id="paintings" wide kicker={`${no} · Wallpapers · CC0`} title={<>Eight ink <i>paintings.</i></>}>
         <div className={styles.artInner}>
           <div className={styles.artHead}>
             <p>Each painting hangs whole on a mount in the color of your desk. Shuimo passes the finished image to your wallpaper program.</p>
@@ -250,33 +216,16 @@ export function ShuimoSections() {
           </details>
         </div>
       </Section>
-
-      <Installation />
-
-      <Section id="get" kicker={offer.onSale ? `Paid pilot · ${offer.price} once` : "Availability"} title={offer.onSale ? <>Get the <i>pilot.</i></> : offer.paused ? <>Shuimo <i>availability.</i></> : <>Try <i>Shuimo.</i></>}>
-        <div className={styles.intakeInner} data-studio-placement="offer">
-          <div>
-            <p className={styles.intakeCopy}>{offer.onSale
-              ? offer.method === "request"
-                ? `Request a payment link for release ${RELEASE.version}. After payment, the download includes the edition, setup guides and its checksum.`
-                : `Pay once through ${offer.merchant} for release ${RELEASE.version}. Your receipt gives you access to the edition, setup guides and its checksum.`
-              : offer.paused ? offer.label : "I’m looking for writers who use Hyprland. Tell me which distribution and Hyprland version you run and what you like to write."}</p>
-            <EditionAction />
-            {!offer.onSale && !offer.paused && <p className={styles.mailHint}>Opens a draft in your email app.</p>}
-          </div>
-          <div className={styles.signature}>
-            {offer.onSale && <>
-              <h3>Licence and refunds</h3>
-              <p>{offer.licence} You can request a refund within {offer.refundDays} days.</p>
-              <Link href="/orders">Order help, receipt recovery and refunds <span aria-hidden="true">→</span></Link>
-            </>}
-            <h3>{STUDIO_AUTHOR}</h3>
-            <p>Maker of Shuimo</p>
-            <a href={supportMail}>{STUDIO_EMAIL}</a>
-          </div>
-        </div>
-      </Section>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
+}
+
+/** How Shuimo installs and how it gives your setup back, with the recorded run. */
+export function ShuimoSetup() {
+  return <Installation />;
+}
+
+/** Structured data for search engines; an offer appears only for a configured hosted checkout. */
+export function ShuimoJsonLd() {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />;
 }

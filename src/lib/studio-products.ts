@@ -6,7 +6,8 @@
 // them needs the owner's explicit approval. Kept dependency-free so `node --test` can import it.
 import { RELEASE } from "./studio-shuimo.ts";
 
-export const GUMROAD_LIBRARY_URL = "https://app.gumroad.com/library";
+/** Where a buyer finds a lost receipt or download: the studio's own order help, whatever the store. */
+export const ORDER_HELP_URL = "https://www.kummalabs.com/orders";
 
 export type Sale = {
   /** Exact amount in major units and its ISO 4217 currency. */
@@ -37,6 +38,13 @@ export type Product = {
   /** A path on this site, or the product's own site under kummalabs.com. */
   href: string;
   checked: string;
+  /**
+   * The release can be sent today. A theme still in testing takes payment-link requests at its price,
+   * and the studio sends the link once the release is ready, so nobody pays for something that cannot be sent.
+   */
+  ready: boolean;
+  /** What the buyer receives, as the end of "You get …". */
+  delivers: string;
   sale: Sale | null;
 };
 
@@ -48,25 +56,69 @@ export function purchasePath(slug: string): string {
   return `/buy/${slug}`;
 }
 
+/** The terms every theme is sold on. Approved by the owner on 2026-12-07: $19 each, paid once. */
+const THEME_TERMS = {
+  amount: 19,
+  currency: "USD",
+  merchant: "Stripe",
+  recoveryUrl: ORDER_HELP_URL,
+  refundDays: 30,
+  licence: "Use and modify the KummaLabs files on your own computers. Redistribution or resale of the paid studio files requires permission. Credited artwork and third-party materials retain their original licences.",
+};
+
+/** In catalogue order. A theme still in testing has no checkout address: it can only be requested. */
 export const products: Product[] = [
+  {
+    slug: "cockpit",
+    name: "Cockpit",
+    kind: "An instrument-panel theme for Hyprland",
+    summary:
+      "A main bar and a companion bar with the machine's temperatures, coolant, fan, memory and drives, plus pop-ups, lock screen and menus, in three looks.",
+    stage: "In testing",
+    href: productPath("cockpit"),
+    checked: "2026-12-07",
+    ready: false,
+    delivers: "the first release with all three looks and its setup notes",
+    sale: {
+      ...THEME_TERMS,
+      checkoutUrl: "",
+      requestRelease: "first release (in testing)",
+      paused: process.env.COCKPIT_SALES_PAUSED === "1",
+    },
+  },
+  {
+    slug: "game",
+    name: "Game",
+    kind: "A gaming theme for Hyprland",
+    summary:
+      "A library dock for Steam, Heroic, Lutris and Bottles games, a readings rail on the other screen, and a play mode that holds notifications while you play, in three looks.",
+    stage: "In testing",
+    href: productPath("game"),
+    checked: "2026-12-07",
+    ready: false,
+    delivers: "the first release with all three looks and its setup notes",
+    sale: {
+      ...THEME_TERMS,
+      checkoutUrl: "",
+      requestRelease: "first release (in testing)",
+      paused: process.env.GAME_SALES_PAUSED === "1",
+    },
+  },
   {
     slug: "shuimo",
     name: "Shuimo",
     original: "水墨",
-    kind: "A writing desktop for Hyprland",
+    kind: "A writing theme for Hyprland",
     summary:
       "Start a Markdown draft in your editor, keep it on the writing desk and return to it tomorrow. Three colour looks carry through the desk and its optional Hyprland components.",
     stage: "Paid pilot",
     href: productPath("shuimo"),
     checked: "2026-11-26",
+    ready: true,
+    delivers: `release ${RELEASE.version}: the archive and its checksum, setup notes in English and Chinese, buyer terms and artwork credits`,
     sale: {
-      amount: 19,
-      currency: "USD",
-      merchant: "Gumroad",
-      checkoutUrl: process.env.SHUIMO_GUMROAD_PRODUCT_URL?.trim() ?? "",
-      recoveryUrl: GUMROAD_LIBRARY_URL,
-      refundDays: 30,
-      licence: "Use and modify the KummaLabs files on your own computers. Redistribution or resale of the paid studio files requires permission. Credited artwork and third-party materials retain their original licences.",
+      ...THEME_TERMS,
+      checkoutUrl: process.env.SHUIMO_CHECKOUT_URL?.trim() ?? "",
       requestRelease: RELEASE.version,
       paused: process.env.SHUIMO_SALES_PAUSED === "1",
     },
@@ -83,6 +135,7 @@ export type Buying =
   | { onSale: false; label: string; paused?: true }
   | (Pick<Sale, "amount" | "currency" | "merchant" | "recoveryUrl" | "refundDays" | "licence"> & {
       onSale: true;
+      ready: boolean;
       method: "request" | "hosted";
       requestRelease?: string;
       price: string;
@@ -137,5 +190,6 @@ export function buying(product: Product): Buying {
     recoveryUrl: sale.recoveryUrl,
     refundDays: sale.refundDays,
     licence: sale.licence,
+    ready: product.ready,
   };
 }

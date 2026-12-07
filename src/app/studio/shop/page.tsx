@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { IndexList } from "@/components/studio/catalogue/IndexList";
-import { indexRows } from "@/components/studio/catalogue/rows";
+import { GroupedIndex } from "@/components/studio/catalogue/GroupedIndex";
 import styles from "@/components/studio/catalogue/catalogue.module.css";
 import { shopEntries } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "What you can buy or start today from KummaLabs: KOTA's plans for restaurants and the Shuimo writing desk.",
+  description: "What you can buy or start from KummaLabs: three Hyprland themes, Cockpit, Game and Shuimo, at one price each, and KOTA's plans for restaurants.",
   alternates: { canonical: "/shop" },
 };
 
@@ -19,10 +18,10 @@ export default function Shop() {
           <h1 id="shop-title" className={styles.title}>Shop</h1>
           <p className={styles.note}>
             <b>On sale · {shopEntries().length} works</b>
-            What you can buy or start today.
+            Three Hyprland themes at one price, and a voice line for restaurants.
           </p>
         </div>
-        <IndexList rows={indexRows(shopEntries())} />
+        <GroupedIndex list={shopEntries()} />
       </div>
     </section>
   );

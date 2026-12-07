@@ -10,7 +10,7 @@ export async function PurchaseRequestForm({ slug }: { slug: string }) {
   if (!offer.onSale || offer.method !== "request") return null;
   const mode = purchaseRequestMode((await headers()).get("host"), process.env);
   if (mode === "manual") {
-    return <p>Use the email link below to request your {offer.merchant} payment link directly from {STUDIO_AUTHOR}.</p>;
+    return <p>Use the email link below to request your payment link directly from {STUDIO_AUTHOR}.</p>;
   }
-  return <PurchaseRequestFields slug={slug} permalink={purchasePath(slug)} formId={randomUUID()} quote={purchaseQuote(slug, offer)} local={mode === "local"} />;
+  return <PurchaseRequestFields slug={slug} name={getProduct(slug).name} permalink={purchasePath(slug)} formId={randomUUID()} quote={purchaseQuote(slug, offer)} local={mode === "local"} />;
 }

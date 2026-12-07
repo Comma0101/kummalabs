@@ -1,4 +1,4 @@
-import { entryPath, indexPrice, type CatalogueEntry } from "@/lib/catalogue";
+import { entryPath, indexPrice, statusLabel, type CatalogueEntry } from "@/lib/catalogue";
 import { pictures } from "@/app/studio/works/pictures";
 import type { IndexRow } from "./IndexList";
 
@@ -13,7 +13,8 @@ export function indexRows(list: CatalogueEntry[]): IndexRow[] {
     year: entry.year,
     color: entry.color,
     price: indexPrice(entry),
-    live: entry.status !== "preview",
+    // A lit dot for what can be bought or started today; a ring for a theme still in testing or a preview.
+    live: statusLabel(entry).startsWith("●"),
     href: entryPath(entry.slug),
     image: pictures[entry.slug].image,
     alt: pictures[entry.slug].alt,

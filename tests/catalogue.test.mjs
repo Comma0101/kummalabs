@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { entries, entryPath, getEntry, indexPrice, PLAN_TERMS, shopEntries } from "../src/lib/catalogue.ts";
+import { catalogueGroups, entries, entryPath, getEntry, indexPrice, PLAN_TERMS, shopEntries, statusLabel, themeEntries } from "../src/lib/catalogue.ts";
 import { getProduct } from "../src/lib/studio-products.ts";
+import { RELEASE } from "../src/lib/studio-shuimo.ts";
 
 test("catalogue order, numbers and colours are the approved ones", () => {
   assert.deepEqual(entries.map((e) => [e.number, e.slug, e.color]), [
@@ -45,21 +46,38 @@ test("KOTA's plans carry the approved prices and are not yet available", () => {
   );
 });
 
-test("only Shuimo is on sale and it points at a real product", () => {
-  assert.deepEqual(entries.filter((e) => e.status === "on-sale").map((e) => e.slug), ["shuimo"]);
-  assert.equal(getProduct(getEntry("shuimo").productSlug).slug, "shuimo");
+test("the three themes are on sale, each through its own product", () => {
+  assert.deepEqual(entries.filter((e) => e.status === "on-sale").map((e) => e.slug), ["cockpit", "game", "shuimo"]);
+  for (const e of themeEntries()) assert.equal(getProduct(e.productSlug).slug, e.slug);
   for (const e of entries.filter((x) => x.status !== "plans")) assert.equal(e.plans, undefined, e.slug);
 });
 
 test("index prices", () => {
   assert.equal(indexPrice(getEntry("kota")), "From $129/mo");
-  assert.equal(indexPrice(getEntry("cockpit")), "Preview");
-  assert.equal(indexPrice(getEntry("game")), "Preview");
+  assert.equal(indexPrice(getEntry("cockpit")), "$19 · In testing");
+  assert.equal(indexPrice(getEntry("game")), "$19 · In testing");
   assert.match(indexPrice(getEntry("shuimo")), /^\$19 · Buy$|^Sales are paused$/);
 });
 
-test("shop lists KOTA and Shuimo in catalogue order", () => {
-  assert.deepEqual(shopEntries().map((e) => e.slug), ["kota", "shuimo"]);
+test("a theme still in testing says so where Shuimo says it is on sale", () => {
+  assert.equal(statusLabel(getEntry("kota")), "● Plans");
+  assert.equal(statusLabel(getEntry("cockpit")), "◐ In testing");
+  assert.equal(statusLabel(getEntry("game")), "◐ In testing");
+  assert.equal(statusLabel(getEntry("shuimo")), "● On sale");
+});
+
+test("shop lists every work in catalogue order", () => {
+  assert.deepEqual(shopEntries().map((e) => e.slug), ["kota", "cockpit", "game", "shuimo"]);
+});
+
+test("the index groups the voice line apart from the three Hyprland themes", () => {
+  const groups = catalogueGroups(entries);
+  assert.deepEqual(groups.map((g) => [g.title, g.entries.map((e) => e.slug)]), [
+    ["Voice line", ["kota"]],
+    ["Hyprland themes", ["cockpit", "game", "shuimo"]],
+  ]);
+  for (const g of groups) assert.ok(g.id && g.note, g.title);
+  assert.doesNotMatch(groups.map((g) => g.note).join(" "), /[$€£¥]\s?\d/, "the rows carry the prices");
 });
 
 test("no private names in the catalogue", () => {
@@ -86,31 +104,51 @@ test("KOTA's test calls: one in Mandarin and one in English, each starting with 
   }
 });
 
-test("Game and Cockpit are sold as whole desktops, not as one app", () => {
-  assert.equal(getEntry("game").line, "A gaming desktop for Hyprland");
-  assert.equal(getEntry("cockpit").line, "An instrument-panel desktop for Hyprland");
+test("Cockpit, Game and Shuimo are sold alike: themes for Hyprland at one price", () => {
+  const themes = themeEntries();
+  assert.deepEqual(themes.map((e) => e.slug), ["cockpit", "game", "shuimo"]);
+  assert.deepEqual(themes.map((e) => e.line), [
+    "An instrument-panel theme for Hyprland",
+    "A gaming theme for Hyprland",
+    "A writing theme for Hyprland",
+  ]);
+  for (const e of themes) {
+    assert.equal(e.kind, "Theme for Hyprland", e.slug);
+    const product = getProduct(e.productSlug);
+    assert.equal(product.kind, e.line, e.slug);
+    assert.equal(product.sale.amount, 19, e.slug);
+    assert.equal(product.sale.currency, "USD", e.slug);
+    assert.equal(product.sale.refundDays, 30, e.slug);
+  }
 });
 
-test("Cockpit's and Game's specs are the ones their lab checks exercise", () => {
+test("each theme's label card names two things it does, its looks and its release", () => {
   assert.deepEqual(getEntry("cockpit").specs, [
-    ["Screens", "One bar on each of two screens"],
     ["Readings", "Processor load, memory, network"],
+    ["Screens", "One bar on each of two screens"],
     ["Looks", "Ice · Mocha · Graphite"],
-    ["Pop-ups", "Sound level and notifications"],
+    ["Release", "In testing"],
   ]);
   assert.deepEqual(getEntry("game").specs, [
-    ["Bars", "A library dock and a readings rail"],
     ["Play mode", "Notifications wait, the screen stays awake"],
     ["Library", "Steam, Heroic, Lutris and Bottles"],
     ["Looks", "Night Circuit · Ultraviolet · Arctic"],
+    ["Release", "In testing"],
+  ]);
+  assert.deepEqual(getEntry("shuimo").specs, [
+    ["Drafts", "Pin one, return to it tomorrow"],
+    ["Restore", "One command puts your setup back"],
+    ["Looks", "Rice Paper · Celadon · Night Ink"],
+    ["Release", RELEASE.version],
   ]);
 });
 
-test("each desktop names every part of its theme, its looks and what it needs", () => {
+test("each theme names every part, its looks and what it needs", () => {
   const pictures = readFileSync("src/app/studio/works/pictures.ts", "utf8");
   const parts = {
-    game: ["Bars", "Game library", "Play mode", "Game settings", "Quick controls", "Volume pop-up", "Lock screen", "Launcher", "Power menu"],
     cockpit: ["Bars", "Readings", "Now playing", "Notifications", "Volume pop-up", "Lock screen", "Power menu", "Key sheet", "Launcher"],
+    game: ["Bars", "Game library", "Play mode", "Game settings", "Quick controls", "Volume pop-up", "Lock screen", "Launcher", "Power menu"],
+    shuimo: ["Writing desk", "Bar", "Launcher", "Notifications", "Lock screen", "Power menu", "Window look", "Key sheet", "Light and dark", "Terminal colours", "Input popup", "Wallpapers"],
   };
   for (const [slug, names] of Object.entries(parts)) {
     const entry = getEntry(slug);
@@ -119,11 +157,30 @@ test("each desktop names every part of its theme, its looks and what it needs", 
     assert.deepEqual(entry.looks.map((look) => look.name), looks, slug);
     const files = [...entry.parts.map((part) => part.picture).filter(Boolean), ...entry.looks.map((look) => look.picture)];
     for (const file of files) {
-      assert.ok(existsSync(`src/assets/works/${file}`), file);
-      assert.ok(pictures.includes(`@/assets/works/${file}`), `pictures.ts imports ${file}`);
+      assert.ok(existsSync(`src/assets/${file}`), file);
+      assert.ok(pictures.includes(`@/assets/${file}`), `pictures.ts imports ${file}`);
     }
     for (const part of entry.parts) assert.match(part.text, /^[A-Z].{20,240}\.$/, `${slug} ${part.name}`);
     assert.deepEqual(entry.needs.map(([label]) => label), ["Hyprland", "Screens", "Status"], slug);
   }
   assert.deepEqual(getEntry("game").needs.find(([label]) => label === "Screens"), ["Screens", "One, two or three"]);
+});
+
+test("Cockpit's readings and Game's play mode are spelled out from the lab's research", () => {
+  const readings = getEntry("cockpit").feature;
+  assert.deepEqual(readings.table.head, ["Reading", "Quiet", "Caution", "Warning"]);
+  assert.deepEqual(readings.table.rows, [
+    ["CPU", "Below 70 °C", "From 70 °C", "From 85 °C"],
+    ["GPU", "Below 70 °C", "From 70 °C", "From 80 °C"],
+    ["LIQ", "Below 42 °C", "From 42 °C", "From 50 °C"],
+    ["FAN", "600 rpm and up", "Below 600 rpm", "Below 300 rpm"],
+    ["RAM", "Below 60 %", "From 60 %", "From 95 %"],
+    ["SSD", "More than 10 °C below its limit", "Within 10 °C of its limit", "At its limit"],
+  ]);
+  const play = getEntry("game").feature;
+  assert.deepEqual(play.steps.map(([when]) => when), ["A game comes to the front", "While you play", "About two seconds after"]);
+  assert.equal(play.picture, "works/game/play.webp");
+  for (const e of themeEntries().filter((x) => x.feature)) {
+    assert.ok(e.feature.kicker && e.feature.title && e.feature.italic && e.feature.lead, e.slug);
+  }
 });

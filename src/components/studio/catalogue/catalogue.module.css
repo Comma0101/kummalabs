@@ -54,6 +54,33 @@
   border-top: 1px solid var(--text);
 }
 
+/* Groups: a mono heading over each part of the index. */
+.groups {
+  margin-top: clamp(2rem, 4.2vw, 3.5rem);
+}
+.group + .group {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.groupHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: .8rem;
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.groupHead span:last-child {
+  color: var(--soft);
+}
+.group .index {
+  margin-top: 0;
+}
+
 .row {
   position: relative;
   display: grid;

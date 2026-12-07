@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { IndexList } from "@/components/studio/catalogue/IndexList";
-import { indexRows } from "@/components/studio/catalogue/rows";
+import { GroupedIndex } from "@/components/studio/catalogue/GroupedIndex";
 import styles from "@/components/studio/catalogue/catalogue.module.css";
 import { entries } from "@/lib/catalogue";
 import { STUDIO_AUTHOR } from "@/lib/studio-site";
@@ -22,7 +21,7 @@ export default function StudioHome() {
             Software objects, made and used by one engineer. Some are for sale.
           </p>
         </div>
-        <IndexList rows={indexRows(entries)} />
+        <GroupedIndex list={entries} />
       </div>
     </section>
   );

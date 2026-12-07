@@ -32,11 +32,12 @@ test("the approved Shuimo pilot has a genuine purchase-request path while its me
 });
 
 test("a configured Gumroad product link goes to the merchant without buyer data or price overrides", () => {
-  const clean = buying({ ...pilot, sale: { ...pilot.sale, checkoutUrl: "https://studio-example.gumroad.com/l/writing?price=1&email=sample%40example.invalid#notes" } });
+  const gumroad = { ...pilot, sale: { ...pilot.sale, merchant: "Gumroad" } };
+  const clean = buying({ ...gumroad, sale: { ...gumroad.sale, checkoutUrl: "https://studio-example.gumroad.com/l/writing?price=1&email=sample%40example.invalid#notes" } });
   assert.equal(clean.method, "hosted");
   assert.equal(clean.href, "https://studio-example.gumroad.com/l/writing?wanted=true");
   for (const bad of ["https://store.example/l/writing", "https://gumroad.com/profile", "https://studio-example.gumroad.com.evil.test/l/writing", "https://user:pw@gumroad.com/l/x", "http://gumroad.com/l/x", "https://gumroad.com:8443/l/x"]) {
-    assert.equal(buying({ ...pilot, sale: { ...pilot.sale, checkoutUrl: bad } }).paused, true);
+    assert.equal(buying({ ...gumroad, sale: { ...gumroad.sale, checkoutUrl: bad } }).paused, true);
   }
 });
 
@@ -60,6 +61,22 @@ test("unavailable editions, changed terms, malformed submissions and stale reque
   for (const change of [{ amount: 25 }, { refundDays: 14 }, { licence: "Revised terms" }, { requestRelease: "1.0.0" }, { paused: true }, { checkoutUrl: "https://studio-example.gumroad.com/l/new" }]) {
     assert.equal(preparePurchaseRequest(makeForm(), [{ ...pilot, sale: { ...pilot.sale, ...change } }]).feedback.kind, "changed");
   }
+});
+
+test("a request for a theme in testing reserves its price and tells the studio to wait for the release", async () => {
+  const cockpit = getProduct("cockpit");
+  const offer = buying(cockpit);
+  const form = makeForm({ slug: "cockpit", quote: purchaseQuote("cockpit", offer) });
+  const { request } = preparePurchaseRequest(form, [cockpit]);
+  assert.equal(request.name, "Cockpit");
+  assert.equal(request.amount, 19);
+  assert.equal(request.version, "first release (in testing)");
+  const stale = preparePurchaseRequest(form, [{ ...cockpit, ready: true }]);
+  assert.equal(stale.feedback.kind, "changed", "the quote covers whether the release is ready");
+  const sent = [];
+  await sendPurchaseNotice(request, "studio@example.invalid", "studio@sender.invalid", async (mail) => { sent.push(mail); return { data: { id: "ok" } }; });
+  assert.match(sent[0].text, /In testing: send the payment link when the release is ready\./);
+  assert.doesNotMatch(sent[0].text, /availability/);
 });
 
 test("local rehearsal is explicitly enabled on the loopback studio and cannot write into the site's public tree", () => {

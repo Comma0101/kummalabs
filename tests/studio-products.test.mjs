@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { buying, getProduct, productPath, products } from "../src/lib/studio-products.ts";
 import { LIMITS, LOOKS, PAINTINGS, PARTS, RECORDED, RELEASE, TESTED_ON } from "../src/lib/studio-shuimo.ts";
@@ -41,7 +41,7 @@ test("an approved offer uses the same amount, currency and terms for people and 
   assert.deepEqual(offer, {
     onSale: true, method: "hosted", price: new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", currencyDisplay: "code"}).format(1.5),
     amount: 1.5, currency: "USD", merchant: "Example store", href: exampleSale.checkoutUrl,
-    recoveryUrl: exampleSale.recoveryUrl, refundDays: 14, licence: exampleSale.licence,
+    recoveryUrl: exampleSale.recoveryUrl, refundDays: 14, licence: exampleSale.licence, ready: true,
   });
 });
 
@@ -58,20 +58,49 @@ test("a paused or incomplete sale leaves the page accessible without checkout or
 });
 
 // The sale registry holds what can be bought; the catalogue (catalogue.ts) holds everything shown.
-test("the sale registry holds Shuimo with its approved pilot terms", () => {
-  assert.deepEqual(products.map((p) => p.slug), ["shuimo"]);
-  const sale = getProduct("shuimo").sale;
-  assert.equal(sale.amount, 19);
-  assert.equal(sale.currency, "USD");
-  assert.equal(sale.refundDays, 30);
-  assert.equal(sale.requestRelease, RELEASE.version);
+test("the sale registry holds the three themes on the same terms", () => {
+  assert.deepEqual(products.map((p) => p.slug), ["cockpit", "game", "shuimo"]);
+  for (const p of products) {
+    assert.equal(p.sale.amount, 19, p.slug);
+    assert.equal(p.sale.currency, "USD", p.slug);
+    assert.equal(p.sale.refundDays, 30, p.slug);
+    assert.equal(p.sale.merchant, "Stripe", p.slug);
+    assert.equal(p.sale.licence, getProduct("shuimo").sale.licence, p.slug);
+    assert.ok(p.delivers, p.slug);
+  }
+  assert.equal(getProduct("shuimo").ready, true);
+  assert.equal(getProduct("shuimo").sale.requestRelease, RELEASE.version);
+  for (const slug of ["cockpit", "game"]) {
+    const p = getProduct(slug);
+    assert.equal(p.ready, false, slug);
+    assert.equal(p.sale.checkoutUrl, "", `${slug} cannot be paid for before its release exists`);
+    assert.equal(p.sale.requestRelease, "first release (in testing)", slug);
+  }
   assert.ok(existsSync("src/app/studio/setup/page.tsx"));
   assert.ok(!existsSync("src/app/studio/products"), "the old products pages are gone");
 });
 
+test("a theme in testing takes requests but says it is not ready", () => {
+  const offer = buying(getProduct("cockpit"));
+  assert.equal(offer.onSale, true);
+  assert.equal(offer.method, "request");
+  assert.equal(offer.ready, false);
+  assert.equal(offer.href, "/buy/cockpit");
+});
+
 test("no page writes a product price by hand", () => {
-  for (const path of [shuimoSections, "src/app/studio/works/[slug]/page.tsx", "src/lib/studio-shuimo.ts"]) {
+  for (const path of [
+    shuimoSections, "src/components/studio/exhibit/ThemeSections.tsx", "src/app/studio/works/[slug]/page.tsx",
+    "src/app/studio/buy/[slug]/page.tsx", "src/app/studio/shop/page.tsx", "src/app/studio/page.tsx", "src/lib/studio-shuimo.ts",
+  ]) {
     assert.doesNotMatch(read(path), /[$€£¥]\s?\d/, `${path} carries a price; prices come from the product's sale terms`);
+  }
+});
+
+test("no studio page names a store the studio no longer sells through", () => {
+  const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? files(`${dir}/${d.name}`) : [`${dir}/${d.name}`]);
+  for (const path of [...files("src/app/studio"), ...files("src/components/studio")].filter((f) => /\.tsx?$/.test(f))) {
+    assert.doesNotMatch(read(path), /gumroad/i, path);
   }
 });
 

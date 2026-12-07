@@ -1,0 +1,341 @@
+/* A theme's parts, looks, feature, needs and the box to get it: a specimen sheet of the whole theme. */
+.lead {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Hairlines drawn by each tile, so a short last row ends cleanly instead of leaving an empty cell. */
+.parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+  border-left: 1px solid var(--hair);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--ground);
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.wideTile {
+  grid-column: 1 / -1;
+}
+.plain {
+  background: color-mix(in srgb, var(--panel) 60%, var(--ground));
+}
+.tileHead {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.tileHead span:last-child {
+  color: var(--text);
+}
+.tileText {
+  margin: 0;
+  max-width: 36rem;
+  font-size: .98rem;
+  line-height: 1.55;
+  color: #C9CFCB;
+}
+.wideTile .tileText {
+  max-width: 48rem;
+}
+
+/* A capture sits on the panel colour, like a screen in its bezel. */
+.frame {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  padding: clamp(.75rem, 1.6vw, 1.25rem);
+  background: var(--panel);
+  border: 1px solid var(--hair);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bars are very wide strips: full width on a desk, swipeable on a phone. */
+.strip {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  scrollbar-width: thin;
+}
+.strip .image {
+  min-width: 56rem;
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.looks li {
+  min-width: 0;
+}
+.lookName {
+  margin: 0 0 .6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.swipe {
+  display: none;
+  margin: 1rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .7rem;
+  color: var(--soft);
+}
+
+.needs {
+  margin: 0;
+  border-top: 1px solid var(--hair);
+}
+.needs div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.needs dt {
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.needs dd {
+  margin: 0;
+  color: var(--text);
+}
+
+
+/* The feature: a capture beside numbered steps, or a table of lines a reading crosses. */
+.featurePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+.steps li {
+  padding: 1.1rem 0 1.2rem;
+  border-bottom: 1px solid var(--hair);
+}
+.stepWhen {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  margin: 0 0 .45rem;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--work);
+}
+.stepWhen span {
+  color: var(--soft);
+}
+.stepWhat {
+  margin: 0;
+  max-width: 40rem;
+  line-height: 1.55;
+  color: #C9CFCB;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--hair);
+  background: var(--panel);
+}
+.table {
+  --caution: #FFB547;
+  --warning: #FF7468;
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: .95rem;
+}
+.table th,
+.table td {
+  padding: .85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hair);
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.table thead th {
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.table thead th:nth-child(3)::before,
+.table thead th:nth-child(4)::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .5rem;
+  border-radius: 50%;
+  vertical-align: .05em;
+}
+.table thead th:nth-child(3)::before {
+  background: var(--caution);
+  box-shadow: 0 0 8px var(--caution);
+}
+.table thead th:nth-child(4)::before {
+  background: var(--warning);
+  box-shadow: 0 0 8px var(--warning);
+}
+.table tbody th {
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: var(--text);
+}
+.table td {
+  color: #C9CFCB;
+}
+.table td:nth-child(3) {
+  color: var(--caution);
+}
+.table td:nth-child(4) {
+  color: var(--warning);
+}
+
+/* The box to get a theme: the same for every theme. */
+.get {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  box-shadow: inset 0 2px 0 var(--work);
+}
+.get > * {
+  min-width: 0;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin: 0;
+}
+.price b {
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: var(--text);
+}
+.price span {
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.getCopy {
+  max-width: 34rem;
+  margin: 1rem 0 1.5rem;
+  line-height: 1.6;
+  color: #C9CFCB;
+}
+.getButton {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  padding: .8rem 1.1rem;
+  font-weight: 600;
+  color: #090B0C;
+  background: var(--work);
+}
+.getButton:hover {
+  filter: brightness(1.08);
+}
+.terms h3 {
+  margin: 0 0 .4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+.terms h3 + p {
+  margin: 0 0 .6rem;
+}
+.terms p {
+  line-height: 1.55;
+  color: #AEB6B1;
+}
+.terms a {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-color: var(--soft);
+}
+.terms a + h3 {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 72rem) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 60rem) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swipe {
+    display: block;
+  }
+  .needs div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+  .featurePair,
+  .get {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

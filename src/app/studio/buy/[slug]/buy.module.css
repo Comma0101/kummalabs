@@ -72,7 +72,7 @@
 }
 
 .page {
-  /* Shuimo's signal colour: these pages serve its purchase, order help and setup. */
+  /* Shuimo's signal colour by default; a theme's buy page sets its own on the article. */
   --work: #7FD6B8;
   --studio-action: var(--work);
   --studio-on-action: #06100C;

@@ -1,12 +1,16 @@
 # kummalabs.com: catalogue and shop design
 
-kummalabs.com is the catalogue and shop of Kumma Wu's works: the KOTA voice line for restaurants, desktops
-for Hyprland, and future products. It doubles as a portfolio, so it is held to an award-level standard.
+kummalabs.com is the catalogue and shop of Kumma Wu's works: the KOTA voice line for restaurants, three
+themes for Hyprland (Cockpit, Game, Shuimo), and future products. It doubles as a portfolio, so it is held to an award-level standard.
 
 ## Structure ("Exhibition")
 
-- `/` is a numbered catalogue: 01 KOTA, 02 Cockpit, 03 Game, 04 Shuimo. Each row shows number, name,
-  one line, year, and price or status. Order and numbers live in `src/lib/catalogue.ts`.
+- `/` is a numbered catalogue: 01 KOTA, 02 Cockpit, 03 Game, 04 Shuimo, in two groups (Voice line; Hyprland
+  themes). Each row shows number, name, one line, year, and price with status. Order and numbers live in
+  `src/lib/catalogue.ts`. `/shop` shows the same groups.
+- The three themes are sold alike: "Theme for Hyprland" on the label card, one price each, the same terms, and
+  one page order (`ThemeSections`): every part, three looks, the thing it is known for, setup, what it needs, and
+  the same box to get it. A theme in testing takes payment-link requests; the link follows its release.
 - On a fine pointer, hovering a row shows the work's picture following the pointer. Clicking grows that picture
   into the work's page (React ViewTransition, `experimental.viewTransition`). Touch screens and reduced motion get
   the plain list and a plain navigation.

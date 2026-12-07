@@ -40,7 +40,7 @@ const cjk = Noto_Serif_SC({
 });
 
 const description =
-  `Works by ${STUDIO_AUTHOR}: KOTA, a phone line that takes restaurant orders in English and Mandarin, and desktops for Hyprland. Some are for sale.`;
+  `Works by ${STUDIO_AUTHOR}: KOTA, a phone line that takes restaurant orders in English and Mandarin, and three themes for Hyprland. Some are for sale.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO_URL),

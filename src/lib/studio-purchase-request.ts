@@ -21,6 +21,8 @@ export type PilotRequest = {
   amount: number;
   currency: string;
   refundDays: number;
+  /** False while the theme is in testing: the link is sent once its release is ready. */
+  ready: boolean;
   quote: string;
 };
 
@@ -55,7 +57,7 @@ export function purchaseRequestMode(host: string | null, settings: MailSettings)
 
 /** The frozen quote in a form must still match the offer accepted by the server. */
 export function purchaseQuote(slug: string, offer: ActiveOffer): string {
-  return digest([slug, offer.requestRelease, offer.method, offer.amount, offer.currency, offer.refundDays, offer.licence, offer.merchant]);
+  return digest([slug, offer.requestRelease, offer.method, offer.amount, offer.currency, offer.refundDays, offer.licence, offer.merchant, offer.ready]);
 }
 
 export function preparePurchaseRequest(form: FormData, catalog: readonly Product[] = products): { request: PilotRequest } | { feedback: PurchaseFeedback } {
@@ -81,7 +83,7 @@ export function preparePurchaseRequest(form: FormData, catalog: readonly Product
   const key = digest([nonce, email, slug, quote]);
   return { request: {
     key, reference: `KL-${key.slice(0, 16).toUpperCase()}`, email, slug, name: product.name,
-    version: offer.requestRelease, price: offer.price, amount: offer.amount, currency: offer.currency, refundDays: offer.refundDays, quote,
+    version: offer.requestRelease, price: offer.price, amount: offer.amount, currency: offer.currency, refundDays: offer.refundDays, ready: offer.ready, quote,
   } };
 }
 
@@ -97,8 +99,9 @@ export async function sendPurchaseNotice(request: PilotRequest, to: string, from
     subject: `${request.name} payment-link request · ${request.reference}`,
     text: [
       `Payment link requested for ${request.name} ${request.version}.`, `Reference: ${request.reference}`,
-      `Reply to: ${request.email}`, `One-time edition price: ${request.price}`, `Refund window: ${request.refundDays} days from payment.`,
-      "Amount charged by this request: zero. Reply to the buyer with availability and the seller’s verified hosted checkout link.",
+      `Reply to: ${request.email}`, `One-time price: ${request.price}`, `Refund window: ${request.refundDays} days from payment.`,
+      ...(request.ready ? [] : ["In testing: send the payment link when the release is ready."]),
+      "Amount charged by this request: zero. Reply to the buyer with the seller’s verified hosted payment link.",
     ].join("\n"),
   };
   const result = await send(message, { idempotencyKey: `studio-order/${request.key}` });

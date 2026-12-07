@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { DesktopSections } from "@/components/studio/exhibit/DesktopSections";
+import { shortPrice } from "@/components/studio/exhibit/EditionBuyLink";
 import { Exhibit, Section } from "@/components/studio/exhibit/Exhibit";
 import { InterestForm } from "@/components/studio/InterestForm";
 import { KotaSections } from "@/components/studio/exhibit/KotaSections";
-import { ShuimoSections } from "@/components/studio/exhibit/ShuimoSections";
+import { ShuimoFeature, ShuimoJsonLd, ShuimoLooks, ShuimoSetup } from "@/components/studio/exhibit/ShuimoSections";
+import { ThemeSections } from "@/components/studio/exhibit/ThemeSections";
 import { Transcript } from "@/components/studio/exhibit/Transcript";
 import { testCalls } from "@/content/kota/test-order";
 import type { ExhibitAction } from "@/components/studio/exhibit/LabelCard";
@@ -41,7 +42,7 @@ function actionFor(entry: CatalogueEntry): ExhibitAction {
   if (entry.status === "preview" || !entry.productSlug) return { label: "Tell me when it’s ready", href: "#notify" };
   const offer = buying(getProduct(entry.productSlug));
   if (!offer.onSale) return { label: offer.label, disabled: true };
-  return { label: offer.method === "hosted" ? "Buy" : "Request payment link", href: offer.href, detail: offer.price };
+  return { label: offer.method === "hosted" ? "Buy" : "Request payment link", href: offer.href, detail: shortPrice(offer) };
 }
 
 export default async function Work({ params }: RouteProps) {
@@ -55,8 +56,12 @@ export default async function Work({ params }: RouteProps) {
       artwork={entry.slug === "kota" ? <Transcript call={testCalls[0]} wall /> : undefined}
     >
       {entry.slug === "kota" && <KotaSections entry={entry} />}
-      {entry.slug === "shuimo" && <ShuimoSections />}
-      {entry.parts && <DesktopSections entry={entry} />}
+      {entry.parts && (
+        entry.slug === "shuimo"
+          ? <ThemeSections entry={entry} looks={<ShuimoLooks />} feature={<ShuimoFeature />} setup={<ShuimoSetup />} />
+          : <ThemeSections entry={entry} />
+      )}
+      {entry.slug === "shuimo" && <ShuimoJsonLd />}
       {entry.status === "preview" && (
         <Section id="notify" kicker={`No. ${entry.number} · Preview`} title={<>Not for sale <i>yet.</i></>}>
           <p style={{ maxWidth: "34rem", margin: "0 0 2rem" }}>

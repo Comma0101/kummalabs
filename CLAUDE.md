@@ -1,7 +1,7 @@
 # CLAUDE.md — kummalabs (local folder: korami-site)
 
 One Next.js app serving **two sites**, routed by host in `src/middleware.ts`:
-- **www.kummalabs.com** (canonical; the apex redirects to it) → KummaLabs: the catalogue and shop of Kumma Wu's works (KOTA, Hyprland desktops), plus custom engineering work.
+- **www.kummalabs.com** (canonical; the apex redirects to it) → KummaLabs: the catalogue and shop of Kumma Wu's works (KOTA, Hyprland themes), plus custom engineering work.
   Code: `src/app/studio/`, `src/components/studio/`, `src/lib/studio-*.ts`.
 - **kota.kummalabs.com** and every other host (incl. `localhost`, Vercel previews) → KOTA product
   site (AI phone ordering for restaurants). Code: `src/app/[lang]/`, `src/components/`, `src/dictionaries/`.
@@ -65,8 +65,9 @@ GitHub: `Comma0101/kummalabs` — **this repo is public.**
   (`/api/interest`). Prices and plan terms there are public commitments: change them only with the owner's approval.
   Specs must trace to verified behaviour (KOTA: this file's claims list; Cockpit and Game: the lab checks named beside them).
   Exhibit pictures (`src/app/studio/works/pictures.ts`) are fixture or lab captures with made-up data, never a real desktop.
-  - **Selling:** a validated offer in `src/lib/studio-products.ts` supplies the edition price, currency, merchant, licence, receipt URL and refund window. The owner delegated the first paid-pilot terms to the studio redesign. The homepage, Shop and product details use `/buy/<slug>`, with recovery and terms at `/orders`. The hosted Gumroad path takes payments and issues downloads. The request path accepts payment-link inquiries while the listing is being connected; a request is not a purchase. Emit structured sale offers only for a configured hosted checkout. A pause or bad configuration removes payment actions. Only an explicitly configured loopback preview captures local test requests.
-  - **Shuimo** (`/works/shuimo`, sections in `src/components/studio/exhibit/ShuimoSections.tsx`): what the page states lives in `src/lib/studio-shuimo.ts`, checked against
+  - **Selling:** a validated offer in `src/lib/studio-products.ts` supplies each theme's price, currency, merchant, licence, receipt URL and refund window. Cockpit, Game and Shuimo are sold on the same terms (owner-approved, 2026-12-07), through Stripe; the pages name no store. The home page, Shop and theme pages use `/buy/<slug>`, with receipts and terms at `/orders`. The request path accepts payment-link requests; a request is not a purchase. A theme with `ready: false` (in testing) takes requests only, and its link is sent once the release exists. A hosted checkout (`SHUIMO_CHECKOUT_URL`) sends buyers straight to the store. Emit structured sale offers only for a configured hosted checkout. A pause or bad configuration removes payment actions. Only an explicitly configured loopback preview captures local test requests.
+  - **Theme pages** (`ThemeSections`): every part, the looks, the feature, setup, needs and the get box, in that order for all three; a theme's own looks, feature or setup section (Shuimo's) slots in without changing headings or order. Cockpit's readings table and Game's play-mode steps come from the lab's `trials/<build>/profile/RESEARCH.md`; re-check there before changing them.
+  - **Shuimo** (`/works/shuimo`, its own sections in `src/components/studio/exhibit/ShuimoSections.tsx`): what the page states lives in `src/lib/studio-shuimo.ts`, checked against
     the release's guide, credits and test runs on the date in `RELEASE.checked` (the product's source is a
     separate private repository). Re-check there before changing a statement, and quote the test count only
     when that suite passes in full.

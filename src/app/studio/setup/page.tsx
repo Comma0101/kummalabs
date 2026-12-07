@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ARCH_HYPRLAND_COMMAND, SHUIMO_SETUP_COMMAND } from "@/lib/studio-desktop-setup";
-import { entries, entryPath } from "@/lib/catalogue";
+import { entryPath, themeEntries } from "@/lib/catalogue";
 import { buying, getProduct } from "@/lib/studio-products";
 import { EditionBuyLink } from "@/components/studio/exhibit/EditionBuyLink";
 import { CommandLine } from "./CommandLine";
@@ -96,9 +96,9 @@ python3 ~/.local/share/shuimo/current/manage.py install --activate waybar`} labe
         </div>
       </section>
 
-      <nav className={styles.editions} aria-label="Desktop profiles">
-        <h2>The desktops</h2>
-        {entries.filter((entry) => entry.slug !== "kota").map((entry) => (
+      <nav className={styles.editions} aria-label="Hyprland themes">
+        <h2>The themes</h2>
+        {themeEntries().map((entry) => (
           <Link key={entry.slug} href={entryPath(entry.slug)}>{entry.name} <span aria-hidden="true">→</span></Link>
         ))}
       </nav>

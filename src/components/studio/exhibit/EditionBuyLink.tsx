@@ -3,8 +3,14 @@ import { purchasePath, type Buying, type Product } from "@/lib/studio-products";
 
 type OpenOffer = Extract<Buying, { onSale: true }>;
 
-export function paymentMethodText(offer: OpenOffer) {
-  return offer.method === "request" ? "Payment link by request." : `Checkout through ${offer.merchant}.`;
+/** The price as people read it, "$19", from the offer's own amount and currency. */
+export function shortPrice(offer: OpenOffer): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: offer.currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(offer.amount);
 }
 
 export function EditionBuyLink({ product, offer, className = "studio-button" }: {
@@ -12,14 +18,7 @@ export function EditionBuyLink({ product, offer, className = "studio-button" }: 
   offer: OpenOffer;
   className?: string;
 }) {
-  const action = offer.method === "request"
-    ? `Request payment link · ${new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: offer.currency,
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2,
-      }).format(offer.amount)}`
-    : `Buy ${product.name} · ${offer.price}`;
+  const action = offer.method === "request" ? `Request payment link · ${shortPrice(offer)}` : `Buy ${product.name} · ${shortPrice(offer)}`;
 
   return (
     <Link href={purchasePath(product.slug)} className={className} data-studio-event="buy_open">
