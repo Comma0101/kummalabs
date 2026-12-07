@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { link, mkdir, open, unlink } from "node:fs/promises";
 import path from "node:path";
-import { buying, desktopEditions, type Buying, type Product } from "./studio-products.ts";
+import { buying, products, type Buying, type Product } from "./studio-products.ts";
 
 export type ActiveOffer = Extract<Buying, { onSale: true }>;
 export type RequestMode = "local" | "email" | "manual";
@@ -58,7 +58,7 @@ export function purchaseQuote(slug: string, offer: ActiveOffer): string {
   return digest([slug, offer.requestRelease, offer.method, offer.amount, offer.currency, offer.refundDays, offer.licence, offer.merchant]);
 }
 
-export function preparePurchaseRequest(form: FormData, catalog: readonly Product[] = desktopEditions): { request: PilotRequest } | { feedback: PurchaseFeedback } {
+export function preparePurchaseRequest(form: FormData, catalog: readonly Product[] = products): { request: PilotRequest } | { feedback: PurchaseFeedback } {
   const read = (name: string) => {
     const value = form.get(name);
     return typeof value === "string" ? value.trim() : "";

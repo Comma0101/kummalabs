@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { STUDIO_URL } from "@/lib/studio-site";
 import { notePath, notes } from "@/lib/studio-notes";
-import { buying, desktopEditions, productPath, products, purchasePath } from "@/lib/studio-products";
+import { buying, productPath, products, purchasePath } from "@/lib/studio-products";
 
 // Studio pages only; served on kummalabs.com.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,10 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${STUDIO_URL}/work/sample-diagnostic`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${STUDIO_URL}/work/menu-validation`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${STUDIO_URL}/work/kota`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${STUDIO_URL}/products`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${STUDIO_URL}/products/setup`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${STUDIO_URL}/orders`, changeFrequency: "monthly", priority: 0.6 },
-    ...desktopEditions.filter((edition) => buying(edition).onSale).map((edition) => ({
+    ...products.filter((edition) => buying(edition).onSale).map((edition) => ({
       url: `${STUDIO_URL}${purchasePath(edition.slug)}`,
       changeFrequency: "weekly" as const,
       priority: 0.8,

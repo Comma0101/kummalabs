@@ -5,7 +5,6 @@ import { Inspector } from "@/components/studio/Inspector";
 import { ARCH_HYPRLAND_COMMAND, SHUIMO_SETUP_COMMAND } from "@/lib/studio-desktop-setup";
 import { DIAGNOSTIC, REPLY_DAYS } from "@/lib/studio-offer";
 import { STUDIO_AUTHOR, STUDIO_EMAIL } from "@/lib/studio-site";
-import { DesktopLineup } from "./DesktopLineup";
 import styles from "./home.module.css";
 
 const title = `KummaLabs — Hyprland desktops and engineering by ${STUDIO_AUTHOR}`;
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
 export default function StudioHome() {
   return (
     <>
-      <DesktopLineup />
       <section id="setup" className={`studio-wrap ${styles.setup}`} aria-labelledby="setup-title">
         <header className={styles.setupHead}>
           <h2 id="setup-title">Setup &amp; switching</h2>

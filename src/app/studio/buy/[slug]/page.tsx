@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import nightDesk from "@/assets/shuimo/desk-night-detail.webp";
 import { desktopCaptures } from "@/app/studio/products/desktop-captures";
 import { PurchaseRequestForm } from "@/components/studio/PurchaseRequestForm";
-import { buying, desktopEditions, purchasePath } from "@/lib/studio-products";
+import { buying, products, purchasePath } from "@/lib/studio-products";
 import { RELEASE } from "@/lib/studio-shuimo";
 import { STUDIO_AUTHOR, STUDIO_EMAIL } from "@/lib/studio-site";
 import styles from "./buy.module.css";
@@ -15,9 +15,9 @@ export const dynamic = "force-dynamic";
 type RouteProps = { params: Promise<{ slug: string }> };
 
 function findEdition(slug: string) {
-  const edition = desktopEditions.find((candidate) => candidate.slug === slug);
-  if (!edition) notFound();
-  return edition;
+  const edition = products.find((candidate) => candidate.slug === slug);
+  if (!edition || !(edition.slug in desktopCaptures)) notFound();
+  return edition as typeof edition & { slug: keyof typeof desktopCaptures };
 }
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {

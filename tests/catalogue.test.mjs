@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { entries, entryPath, getEntry, indexPrice, PLAN_TERMS, shopEntries } from "../src/lib/catalogue.ts";
+import { getProduct } from "../src/lib/studio-products.ts";
+
+test("catalogue order, numbers and colours are the approved ones", () => {
+  assert.deepEqual(entries.map((e) => [e.number, e.slug, e.color]), [
+    ["01", "kota", "#FFB13B"],
+    ["02", "cockpit", "#55C7FF"],
+    ["03", "game-library", "#FF4FA3"],
+    ["04", "shuimo", "#7FD6B8"],
+  ]);
+});
+
+test("every entry has a line, kind, year, caption and at least two specs", () => {
+  for (const e of entries) {
+    assert.ok(e.name && e.line && e.kind && e.caption, e.slug);
+    assert.ok(e.year >= 2025 && e.year <= 2027, e.slug);
+    assert.ok(e.specs.length >= 2, e.slug);
+    for (const [label, value] of e.specs) assert.ok(label && value, e.slug);
+  }
+});
+
+test("entry paths live under /works and unknown slugs throw", () => {
+  assert.equal(entryPath("kota"), "/works/kota");
+  assert.equal(getEntry("game-library").name, "Game Library");
+  assert.throws(() => getEntry("trading"), /trading/);
+});
+
+test("KOTA's plans carry the approved prices and are not yet available", () => {
+  const kota = getEntry("kota");
+  assert.equal(kota.status, "plans");
+  assert.deepEqual(kota.plans.map((p) => [p.id, p.amount, p.from, p.available]), [
+    ["answer", 129, false, false],
+    ["order", 249, false, false],
+    ["kitchen", 449, true, false],
+  ]);
+  assert.equal(kota.plans[0].features[0], "Answers the calls your staff miss, and after hours");
+  assert.equal(kota.plans[1].features.at(-1), "Sends each order to your staff");
+  assert.equal(
+    PLAN_TERMS,
+    "Flat monthly price per location. No setup fee: your first bill comes after your menu is tested on a real call. Month to month.",
+  );
+});
+
+test("only Shuimo is on sale and it points at a real product", () => {
+  assert.deepEqual(entries.filter((e) => e.status === "on-sale").map((e) => e.slug), ["shuimo"]);
+  assert.equal(getProduct(getEntry("shuimo").productSlug).slug, "shuimo");
+  for (const e of entries.filter((x) => x.status !== "plans")) assert.equal(e.plans, undefined, e.slug);
+});
+
+test("index prices", () => {
+  assert.equal(indexPrice(getEntry("kota")), "From $129/mo");
+  assert.equal(indexPrice(getEntry("cockpit")), "Preview");
+  assert.equal(indexPrice(getEntry("game-library")), "Preview");
+  assert.match(indexPrice(getEntry("shuimo")), /^\$19 · Buy$|^Sales are paused$/);
+});
+
+test("shop lists KOTA and Shuimo in catalogue order", () => {
+  assert.deepEqual(shopEntries().map((e) => e.slug), ["kota", "shuimo"]);
+});
+
+test("no private names in the catalogue", () => {
+  assert.doesNotMatch(readFileSync("src/lib/catalogue.ts", "utf8"), /\bYang\b|Serviio/i);
+});

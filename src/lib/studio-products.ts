@@ -1,10 +1,9 @@
-// Products KummaLabs makes and sells, shown on kummalabs.com/products and on the home page.
+// Products KummaLabs sells: the sale terms behind catalogue entries (src/lib/catalogue.ts) that can be bought.
 // Every statement here was checked against the product's own source on the date in `checked`.
 //
 // A price, a checkout address and a refund window are public commitments. They exist only in a
 // product's `sale`, they appear on the site only when `sale` is set, and setting or changing
 // them needs the owner's explicit approval. Kept dependency-free so `node --test` can import it.
-import { KOTA_URL } from "./studio-site.ts";
 import { RELEASE } from "./studio-shuimo.ts";
 
 export const GUMROAD_LIBRARY_URL = "https://app.gumroad.com/library";
@@ -42,22 +41,16 @@ export type Product = {
 };
 
 export function productPath(slug: string): string {
-  return `/products/${slug}`;
+  return `/works/${slug}`;
 }
 
 export function purchasePath(slug: string): string {
   return `/buy/${slug}`;
 }
 
-export type DesktopEdition = Product & {
-  slug: "shuimo" | "gaming" | "trading";
-  purpose: "Writing" | "Gaming" | "Trading";
-};
-
-export const desktopEditions: DesktopEdition[] = [
+export const products: Product[] = [
   {
     slug: "shuimo",
-    purpose: "Writing",
     name: "Shuimo",
     original: "水墨",
     kind: "A writing desktop for Hyprland",
@@ -77,43 +70,6 @@ export const desktopEditions: DesktopEdition[] = [
       requestRelease: RELEASE.version,
       paused: process.env.SHUIMO_SALES_PAUSED === "1",
     },
-  },
-  {
-    slug: "gaming",
-    purpose: "Gaming",
-    name: "Gaming",
-    kind: "A local game library and play mode for Hyprland",
-    summary: "Find an installed game on the shelf. Play mode can hold notifications and keep the screen awake while a game is running.",
-    stage: "Development preview",
-    href: productPath("gaming"),
-    checked: "2026-11-29",
-    sale: null,
-  },
-  {
-    slug: "trading",
-    purpose: "Trading",
-    name: "Trading",
-    kind: "A dual-monitor desk with local machine instruments",
-    summary: "Keep workspaces on the top bars and open the instrument panel to check core load, memory pressure and the system clock.",
-    stage: "Development preview",
-    href: productPath("trading"),
-    checked: "2026-11-29",
-    sale: null,
-  },
-];
-
-export const products: Product[] = [
-  ...desktopEditions,
-  {
-    slug: "kota",
-    name: "KOTA",
-    kind: "Phone ordering for restaurants, in English and Mandarin",
-    summary:
-      "A voice agent that answers a restaurant’s phone, takes the order against the restaurant’s own menu, saves it as a structured record, and texts the caller a confirmation.",
-    stage: "Prototype seeking a pilot restaurant",
-    href: KOTA_URL,
-    checked: "2026-11-12",
-    sale: null,
   },
 ];
 

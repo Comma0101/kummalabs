@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
 import Link from "next/link";
-import { buying, desktopEditions, type Product } from "@/lib/studio-products";
+import { buying, type Product } from "@/lib/studio-products";
+import { entries, entryPath } from "@/lib/catalogue";
 import { STUDIO_AUTHOR, STUDIO_URL } from "@/lib/studio-site";
 import { EditionBuyLink, paymentMethodText } from "./EditionBuyLink";
 import styles from "./profile.module.css";
@@ -28,10 +29,10 @@ export function DesktopTrail({ product }: { product: Product }) {
       <nav className={styles.crumb} aria-label="Breadcrumb">
         <Link href="/products">Shop</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span>
       </nav>
-      <nav className={styles.siblings} aria-label="Other desktop profiles">
-        <span>Other desktops</span>
-        {desktopEditions.filter((edition) => edition.slug !== product.slug).map((edition) => (
-          <Link key={edition.slug} href={edition.href} data-studio-event={`explore_${edition.slug}`}>{edition.purpose}</Link>
+      <nav className={styles.siblings} aria-label="Other works">
+        <span>Other works</span>
+        {entries.filter((entry) => entry.slug !== product.slug).map((entry) => (
+          <Link key={entry.slug} href={entryPath(entry.slug)} data-studio-event={`explore_${entry.slug}`}>{entry.name}</Link>
         ))}
       </nav>
     </div>

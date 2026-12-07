@@ -1,25 +1,22 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { buying, desktopEditions, getProduct, productPath, products } from "../src/lib/studio-products.ts";
+import { buying, getProduct, productPath, products } from "../src/lib/studio-products.ts";
 import { LIMITS, LOOKS, PAINTINGS, PARTS, RECORDED, RELEASE, TESTED_ON } from "../src/lib/studio-shuimo.ts";
 
 const read = (path) => readFileSync(path, "utf8");
+// The Shuimo page moves to the catalogue's exhibit in a later task; until then it lives here.
 const pageOf = (slug) => `src/app/studio/products/${slug}/page.tsx`;
 
-test("every product has a unique slug, a checked date, a stage, and a place of its own", () => {
-  assert.ok(products.length >= 2);
+test("every product has a unique slug, a checked date, a stage, and a catalogue address", () => {
+  assert.ok(products.length >= 1);
   assert.equal(new Set(products.map((p) => p.slug)).size, products.length);
   for (const p of products) {
     assert.match(p.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert.match(p.checked, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(p.name && p.kind && p.summary && p.stage, p.slug);
-    if (p.href.startsWith("/")) {
-      assert.equal(p.href, productPath(p.slug));
-      assert.ok(existsSync(pageOf(p.slug)), `missing page for ${p.slug}`);
-    } else {
-      assert.match(p.href, /^https:\/\/[a-z0-9.-]+\.kummalabs\.com$/, `${p.slug} lives on a site that is not ours`);
-    }
+    assert.equal(p.href, productPath(p.slug));
+    assert.match(p.href, /^\/works\//);
   }
   assert.throws(() => getProduct("nope"));
 });
@@ -60,42 +57,21 @@ test("a paused or incomplete sale leaves the page accessible without checkout or
   }
 });
 
-// The launch decision covers Shuimo. The other editions retain their original preview terms.
-test("the lineup exposes all three desktops, each with its own route and release stage", () => {
-  assert.deepEqual(desktopEditions.map(({ slug, purpose, stage }) => [slug, purpose, stage]), [
-    ["shuimo", "Writing", "Paid pilot"],
-    ["gaming", "Gaming", "Development preview"],
-    ["trading", "Trading", "Development preview"],
-  ]);
-  for (const edition of desktopEditions) {
-    assert.equal(getProduct(edition.slug), edition);
-    assert.equal(edition.href, productPath(edition.slug));
-    if (edition.slug !== "shuimo") assert.equal(edition.sale, null);
-  }
+// The sale registry holds what can be bought; the catalogue (catalogue.ts) holds everything shown.
+test("the sale registry holds Shuimo with its approved pilot terms", () => {
+  assert.deepEqual(products.map((p) => p.slug), ["shuimo"]);
   const sale = getProduct("shuimo").sale;
   assert.equal(sale.amount, 19);
   assert.equal(sale.currency, "USD");
   assert.equal(sale.refundDays, 30);
   assert.equal(sale.requestRelease, RELEASE.version);
-  assert.equal(getProduct("kota").sale, null);
   assert.ok(existsSync("src/app/studio/products/setup/page.tsx"));
 });
 
 test("no page writes a product price by hand", () => {
-  for (const path of [pageOf("shuimo"), "src/app/studio/products/page.tsx", "src/lib/studio-shuimo.ts"]) {
+  for (const path of [pageOf("shuimo"), "src/lib/studio-shuimo.ts"]) {
     assert.doesNotMatch(read(path), /[$€£¥]\s?\d/, `${path} carries a price; prices come from the product's sale terms`);
   }
-});
-
-test("the header, the footer, the home page and the sitemap lead to the products", () => {
-  assert.match(read("src/components/studio/StudioHeader.tsx"), /href: "\/products"/);
-  assert.match(read("src/components/studio/StudioFooter.tsx"), /href="\/products"/);
-  assert.match(read("src/app/studio/page.tsx"), /<DesktopLineup\s*\/>/);
-  assert.match(read("src/app/studio/DesktopLineup.tsx"), /id="products"/);
-  const sitemap = read("src/app/sitemap.ts");
-  assert.match(sitemap, /\/products`/);
-  assert.match(sitemap, /productPath\(/);
-  assert.match(sitemap, /\/products\/setup`/);
 });
 
 test("Shuimo's looks, parts, paintings and limits are stated completely", () => {
