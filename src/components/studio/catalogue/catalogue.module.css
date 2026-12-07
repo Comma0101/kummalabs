@@ -1,0 +1,176 @@
+/* The catalogue index: numbered rows, one signal colour per work. */
+.hero {
+  position: relative;
+  overflow-x: clip;
+  padding-block: clamp(2rem, 4vw, 2.75rem) 0;
+}
+
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(14rem, 20rem);
+  align-items: end;
+  gap: 2rem;
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(4.25rem, 11.7vw, 10.5rem);
+  line-height: .84;
+  letter-spacing: -.055em;
+}
+.title i {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  color: #C9CFCB;
+}
+
+.note {
+  margin: 0;
+  padding-bottom: 1rem;
+  font-family: var(--font-serif), serif;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: #AEB6B1;
+}
+.note b {
+  display: block;
+  margin-bottom: .75rem;
+  font-family: var(--font-mono), monospace;
+  font-weight: 500;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.index {
+  position: relative;
+  margin: clamp(2rem, 4.2vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--text);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1.2fr) minmax(0, 1.6fr) 5.5rem 12rem;
+  align-items: center;
+  min-height: 4.5rem;
+  border-bottom: 1px solid var(--hair);
+  color: var(--text);
+  outline-offset: -2px;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--work) 13%, transparent), color-mix(in srgb, var(--work) 2%, transparent));
+  box-shadow: inset 3px 0 0 var(--work);
+  transition: opacity .2s;
+}
+.row:hover::before,
+.row:focus-visible::before {
+  opacity: 1;
+}
+.row:hover .name,
+.row:focus-visible .name {
+  color: var(--work);
+}
+
+.number,
+.year,
+.price {
+  font-family: var(--font-mono), monospace;
+  font-size: .75rem;
+  color: var(--soft);
+}
+.name {
+  font-size: clamp(1.45rem, 2.1vw, 1.875rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  transition: color .2s;
+}
+.original {
+  margin-left: .5rem;
+  font-family: var(--font-cjk), "Noto Serif CJK SC", serif;
+  font-size: .65em;
+  color: var(--soft);
+}
+.line {
+  color: var(--soft);
+  font-size: .95rem;
+  padding-right: 1.5rem;
+}
+.price {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--work);
+}
+.light,
+.ring {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.light {
+  background: var(--work);
+  box-shadow: 0 0 10px var(--work);
+}
+.ring {
+  border: 1px solid var(--work);
+}
+
+.follower {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  width: 22.5rem;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--work) 50%, transparent);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .8), 0 0 60px -10px color-mix(in srgb, var(--work) 25%, transparent);
+  background: var(--panel);
+  will-change: transform;
+}
+.follower img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+@media (max-width: 52rem) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+  .note {
+    padding: 0;
+    font-size: 1.2rem;
+  }
+  .row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    min-height: 4.25rem;
+    padding-block: .9rem;
+  }
+  .line,
+  .year {
+    display: none;
+  }
+  .price {
+    max-width: 7rem;
+    text-align: right;
+  }
+}

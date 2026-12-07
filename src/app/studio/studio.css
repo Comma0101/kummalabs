@@ -216,11 +216,12 @@ body {
 
 /* The studio grid and controls surround the original colors of the exhibits. */
 .studio-wrap {
+  position: relative;
   width: 100%;
-  max-width: 88rem;
+  max-width: 90rem;
   overflow-wrap: anywhere;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 4rem);
+  padding-inline: clamp(1.25rem, 3.4vw, 3rem);
 }
 .studio-kicker {
   color: var(--studio-muted);
