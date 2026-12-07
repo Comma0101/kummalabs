@@ -33,7 +33,7 @@ test("custom work lives at /studio with the agencies note and the project brief"
 
 test("no studio page links to a work the catalogue does not hold", () => {
   for (const file of [...files("src/app/studio"), ...files("src/components/studio")]) {
-    assert.doesNotMatch(readFileSync(file, "utf8"), /productPath\("(gaming|trading)"\)|\/works\/(gaming|trading)\b/, file);
+    assert.doesNotMatch(readFileSync(file, "utf8"), /productPath\("(gaming|trading)"\)|\/works\/(gaming|trading|game-library)\b/, file);
   }
 });
 

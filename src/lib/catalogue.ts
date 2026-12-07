@@ -8,7 +8,7 @@
 import { buying, getProduct } from "./studio-products.ts";
 import { LOOKS, RELEASE } from "./studio-shuimo.ts";
 
-export type EntrySlug = "kota" | "cockpit" | "game-library" | "shuimo";
+export type EntrySlug = "kota" | "cockpit" | "game" | "shuimo";
 export type EntryStatus = "on-sale" | "plans" | "preview";
 
 export type Plan = {
@@ -22,6 +22,19 @@ export type Plan = {
   features: string[];
   available: boolean;
 };
+
+/** One piece of a desktop theme, as its page lists it. */
+export type Part = {
+  name: string;
+  text: string;
+  /** A lab capture under src/assets/works, when there is one worth showing. */
+  picture?: string;
+  /** A bar strip that spans the whole row. */
+  wide?: boolean;
+};
+
+/** One colour look of a desktop, shown as its bars in that look. */
+export type Look = { name: string; picture: string };
 
 export type CatalogueEntry = {
   number: string;
@@ -45,6 +58,11 @@ export type CatalogueEntry = {
   /** The product in studio-products.ts that carries the sale terms. */
   productSlug?: string;
   plans?: Plan[];
+  /** Every part of a desktop theme, in the order its page shows them. */
+  parts?: Part[];
+  looks?: Look[];
+  /** What a desktop needs and where it stands, as label and value. */
+  needs?: Array<[string, string]>;
 };
 
 export const PLAN_TERMS =
@@ -117,7 +135,7 @@ export const entries: CatalogueEntry[] = [
     number: "02",
     slug: "cockpit",
     name: "Cockpit",
-    line: "A two-screen instrument bar for Hyprland",
+    line: "An instrument-panel desktop for Hyprland",
     kind: "Desktop for Hyprland",
     year: 2026,
     color: "#55C7FF",
@@ -131,25 +149,136 @@ export const entries: CatalogueEntry[] = [
     ],
     quote: "One bar on each screen, so the readings stay where you look.",
     caption: "Lab capture · made-up readings",
+    // Every part is described in the lab's trials/cockpit-build/profile/RESEARCH.md and tried by its checks.
+    parts: [
+      {
+        name: "Bars",
+        picture: "cockpit/look-ice.webp",
+        wide: true,
+        text: "A main bar with your apps, workspaces, clock and controls, and a companion bar with the instrument panel. Two screens get one each; on one screen they stack.",
+      },
+      {
+        name: "Readings",
+        text: "Processor and graphics temperature, coolant, fan speed, memory and drives. Colour only carries meaning: a reading turns amber at caution and coral at a warning.",
+      },
+      {
+        name: "Now playing",
+        text: "The track that is playing, with its buttons and a small visualiser that moves with the sound.",
+      },
+      {
+        name: "Notifications",
+        picture: "cockpit/notifications.webp",
+        text: "Pop-ups appear on your second screen. The panel, with do-not-disturb and quick power and sound buttons, opens on the main one.",
+      },
+      {
+        name: "Volume pop-up",
+        picture: "cockpit/osd.webp",
+        text: "A small card shows the level for a moment whenever the volume or the microphone's mute changes.",
+      },
+      {
+        name: "Lock screen",
+        picture: "cockpit/lock.webp",
+        text: "A quiet lock screen with the date and a large clock above the password field.",
+      },
+      {
+        name: "Power menu",
+        picture: "cockpit/power.webp",
+        text: "Lock, suspend and hibernate beside log out, restart and shut down, in two short columns.",
+      },
+      {
+        name: "Key sheet",
+        text: "Every shortcut your desktop has right now, read from Hyprland itself. Type to search them.",
+      },
+      {
+        name: "Launcher",
+        text: "An app launcher dressed in the same look as the bars.",
+      },
+    ],
+    looks: [
+      { name: "Ice", picture: "cockpit/look-ice.webp" },
+      { name: "Mocha", picture: "cockpit/look-mocha.webp" },
+      { name: "Graphite", picture: "cockpit/look-graphite.webp" },
+    ],
+    needs: [
+      ["Hyprland", "Built and tested on 0.57"],
+      ["Screens", "One, two or three"],
+      ["Status", "In testing. The readings are tried on made-up hardware and still being tried on real processors, graphics cards and coolers."],
+    ],
   },
   {
     number: "03",
-    slug: "game-library",
-    name: "Game Library",
-    line: "A shelf for your local games, on Hyprland",
+    slug: "game",
+    name: "Game",
+    line: "A gaming desktop for Hyprland",
     kind: "Desktop for Hyprland",
     year: 2026,
     color: "#FF4FA3",
     status: "preview",
-    // Each spec is exercised by a check in the lab's trials/game-build (shelf, launchers, cycle, looks).
+    // Each spec and part is exercised by a check in the lab's trials/game-build (shelf, launchers, cycle, rules,
+    // notices, osd, looks, screens) and described in its profile/RESEARCH.md.
     specs: [
-      ["Shelf", "Steam, Heroic, Lutris and Bottles games"],
-      ["Play mode", "Holds notifications while a game runs"],
-      ["Screen", "Stays awake while you play"],
+      ["Bars", "A library dock and a readings rail"],
+      ["Play mode", "Notifications wait, the screen stays awake"],
+      ["Library", "Steam, Heroic, Lutris and Bottles"],
       ["Looks", "Night Circuit · Ultraviolet · Arctic"],
     ],
-    quote: "Your installed games on one shelf, ready when you are.",
-    caption: "Game shelf · fictional library",
+    quote: "Your games in the middle of the bar, your readings on the other screen, and nothing popping up while you play.",
+    caption: "Lock-screen artwork · made for Game",
+    parts: [
+      {
+        name: "Bars",
+        picture: "game/look-night-circuit.webp",
+        wide: true,
+        text: "A dock on your fastest screen puts the game library in the middle. A rail on the other screen keeps GPU and CPU load, temperature, coolant and fan speed in view while a game fills the first.",
+      },
+      {
+        name: "Game library",
+        picture: "game/library.webp",
+        text: "Your installed games on one shelf, with their cover art. It opens on the game you played last; type to find one and press Enter to play.",
+      },
+      {
+        name: "Play mode",
+        picture: "game/play.webp",
+        text: "While a game is in front, notifications wait and the screen stays awake. The rail says PLAY with the game's name, and lets go about two seconds after you leave it.",
+      },
+      {
+        name: "Game settings",
+        picture: "game/settings.webp",
+        text: "Floating Steam dialogs, games on your fastest screen, variable refresh and tearing, in one list that says what is on and why. Everything it changes is given back when you leave.",
+      },
+      {
+        name: "Quick controls",
+        picture: "game/quick.webp",
+        text: "Pop-ups and the Quick controls panel open beside the bell on your second screen, away from the game, with the library, game settings, apps, audio and Bluetooth one click away.",
+      },
+      {
+        name: "Volume pop-up",
+        picture: "game/osd.webp",
+        text: "A small card shows the level for a moment whenever the volume or the microphone's mute changes, even over a full-screen game.",
+      },
+      {
+        name: "Lock screen",
+        text: "The race-car artwork at the top of this page was made for Game's lock screen. The clock and password field sit over it.",
+      },
+      {
+        name: "Launcher",
+        text: "A wide app launcher laid out as a grid you can drive from the keyboard, with a bright focus you can see from the couch.",
+      },
+      {
+        name: "Power menu",
+        text: "Lock, suspend, hibernate, log out, restart and shut down, in one shelf along the bottom of the screen.",
+      },
+    ],
+    looks: [
+      { name: "Night Circuit", picture: "game/look-night-circuit.webp" },
+      { name: "Ultraviolet", picture: "game/look-ultraviolet.webp" },
+      { name: "Arctic", picture: "game/look-arctic.webp" },
+    ],
+    needs: [
+      ["Hyprland", "Built and tested on 0.57"],
+      ["Screens", "One, two or three"],
+      ["Status", "In testing. Heroic, Lutris and Bottles games are read from those launchers' published formats and still being tried on real installs."],
+    ],
   },
   {
     number: "04",

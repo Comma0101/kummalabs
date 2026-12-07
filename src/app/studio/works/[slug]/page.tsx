@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DesktopSections } from "@/components/studio/exhibit/DesktopSections";
 import { Exhibit, Section } from "@/components/studio/exhibit/Exhibit";
 import { InterestForm } from "@/components/studio/InterestForm";
 import { KotaSections } from "@/components/studio/exhibit/KotaSections";
@@ -55,6 +56,7 @@ export default async function Work({ params }: RouteProps) {
     >
       {entry.slug === "kota" && <KotaSections entry={entry} />}
       {entry.slug === "shuimo" && <ShuimoSections />}
+      {entry.parts && <DesktopSections entry={entry} />}
       {entry.status === "preview" && (
         <Section id="notify" kicker={`No. ${entry.number} · Preview`} title={<>Not for sale <i>yet.</i></>}>
           <p style={{ maxWidth: "34rem", margin: "0 0 2rem" }}>

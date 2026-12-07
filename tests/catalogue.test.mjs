@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { entries, entryPath, getEntry, indexPrice, PLAN_TERMS, shopEntries } from "../src/lib/catalogue.ts";
 import { getProduct } from "../src/lib/studio-products.ts";
@@ -8,7 +8,7 @@ test("catalogue order, numbers and colours are the approved ones", () => {
   assert.deepEqual(entries.map((e) => [e.number, e.slug, e.color]), [
     ["01", "kota", "#FFB13B"],
     ["02", "cockpit", "#55C7FF"],
-    ["03", "game-library", "#FF4FA3"],
+    ["03", "game", "#FF4FA3"],
     ["04", "shuimo", "#7FD6B8"],
   ]);
 });
@@ -24,7 +24,8 @@ test("every entry has a line, kind, year, caption and at least two specs", () =>
 
 test("entry paths live under /works and unknown slugs throw", () => {
   assert.equal(entryPath("kota"), "/works/kota");
-  assert.equal(getEntry("game-library").name, "Game Library");
+  assert.equal(getEntry("game").name, "Game");
+  assert.throws(() => getEntry("game-library"), /game-library/);
   assert.throws(() => getEntry("trading"), /trading/);
 });
 
@@ -53,7 +54,7 @@ test("only Shuimo is on sale and it points at a real product", () => {
 test("index prices", () => {
   assert.equal(indexPrice(getEntry("kota")), "From $129/mo");
   assert.equal(indexPrice(getEntry("cockpit")), "Preview");
-  assert.equal(indexPrice(getEntry("game-library")), "Preview");
+  assert.equal(indexPrice(getEntry("game")), "Preview");
   assert.match(indexPrice(getEntry("shuimo")), /^\$19 · Buy$|^Sales are paused$/);
 });
 
@@ -85,17 +86,44 @@ test("KOTA's test calls: one in Mandarin and one in English, each starting with 
   }
 });
 
-test("Cockpit's and Game Library's specs are the ones their lab checks exercise", () => {
+test("Game and Cockpit are sold as whole desktops, not as one app", () => {
+  assert.equal(getEntry("game").line, "A gaming desktop for Hyprland");
+  assert.equal(getEntry("cockpit").line, "An instrument-panel desktop for Hyprland");
+});
+
+test("Cockpit's and Game's specs are the ones their lab checks exercise", () => {
   assert.deepEqual(getEntry("cockpit").specs, [
     ["Screens", "One bar on each of two screens"],
     ["Readings", "Processor load, memory, network"],
     ["Looks", "Ice · Mocha · Graphite"],
     ["Pop-ups", "Sound level and notifications"],
   ]);
-  assert.deepEqual(getEntry("game-library").specs, [
-    ["Shelf", "Steam, Heroic, Lutris and Bottles games"],
-    ["Play mode", "Holds notifications while a game runs"],
-    ["Screen", "Stays awake while you play"],
+  assert.deepEqual(getEntry("game").specs, [
+    ["Bars", "A library dock and a readings rail"],
+    ["Play mode", "Notifications wait, the screen stays awake"],
+    ["Library", "Steam, Heroic, Lutris and Bottles"],
     ["Looks", "Night Circuit · Ultraviolet · Arctic"],
   ]);
+});
+
+test("each desktop names every part of its theme, its looks and what it needs", () => {
+  const pictures = readFileSync("src/app/studio/works/pictures.ts", "utf8");
+  const parts = {
+    game: ["Bars", "Game library", "Play mode", "Game settings", "Quick controls", "Volume pop-up", "Lock screen", "Launcher", "Power menu"],
+    cockpit: ["Bars", "Readings", "Now playing", "Notifications", "Volume pop-up", "Lock screen", "Power menu", "Key sheet", "Launcher"],
+  };
+  for (const [slug, names] of Object.entries(parts)) {
+    const entry = getEntry(slug);
+    assert.deepEqual(entry.parts.map((part) => part.name), names, slug);
+    const looks = entry.specs.find(([label]) => label === "Looks")[1].split(" · ");
+    assert.deepEqual(entry.looks.map((look) => look.name), looks, slug);
+    const files = [...entry.parts.map((part) => part.picture).filter(Boolean), ...entry.looks.map((look) => look.picture)];
+    for (const file of files) {
+      assert.ok(existsSync(`src/assets/works/${file}`), file);
+      assert.ok(pictures.includes(`@/assets/works/${file}`), `pictures.ts imports ${file}`);
+    }
+    for (const part of entry.parts) assert.match(part.text, /^[A-Z].{20,240}\.$/, `${slug} ${part.name}`);
+    assert.deepEqual(entry.needs.map(([label]) => label), ["Hyprland", "Screens", "Status"], slug);
+  }
+  assert.deepEqual(getEntry("game").needs.find(([label]) => label === "Screens"), ["Screens", "One, two or three"]);
 });

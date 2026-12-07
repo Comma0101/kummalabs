@@ -5,7 +5,7 @@ for Hyprland, and future products. It doubles as a portfolio, so it is held to a
 
 ## Structure ("Exhibition")
 
-- `/` is a numbered catalogue: 01 KOTA, 02 Cockpit, 03 Game Library, 04 Shuimo. Each row shows number, name,
+- `/` is a numbered catalogue: 01 KOTA, 02 Cockpit, 03 Game, 04 Shuimo. Each row shows number, name,
   one line, year, and price or status. Order and numbers live in `src/lib/catalogue.ts`.
 - On a fine pointer, hovering a row shows the work's picture following the pointer. Clicking grows that picture
   into the work's page (React ViewTransition, `experimental.viewTransition`). Touch screens and reduced motion get
@@ -20,7 +20,7 @@ for Hyprland, and future products. It doubles as a portfolio, so it is held to a
 - Ground `#090B0C`, text `#E9ECE8`, soft `#7C8682`, hairlines `rgba(233,236,232,.10)`, panel `#0F1314`, a faint grid
   that fades downwards.
 - One signal colour per work drives its row highlight, status light, frame corners, wall glow and main button:
-  KOTA `#FFB13B`, Cockpit `#55C7FF`, Game Library `#FF4FA3`, Shuimo `#7FD6B8`. A new work gets a new colour.
+  KOTA `#FFB13B`, Cockpit `#55C7FF`, Game `#FF4FA3`, Shuimo `#7FD6B8`. A new work gets a new colour.
 - Inter Tight for headings and text, Instrument Serif italic for the human words, JetBrains Mono only for labels,
   numbers, specs and status, Noto Serif SC for Chinese names.
 

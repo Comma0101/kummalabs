@@ -53,7 +53,7 @@ GitHub: `Comma0101/kummalabs` — **this repo is public.**
 - Analytics: `@vercel/analytics` in the studio layout on Vercel deployments. The middleware matcher excludes `_vercel` so
   the script and beacon are neither rewritten nor locale-redirected.
 - Studio pages: `/` (the catalogue index), `/shop` (works you can buy or start), `/works/<slug>` (one exhibit per
-  catalogue entry: kota, cockpit, game-library, shuimo), `/buy/<slug>`, `/orders`, `/setup`, `/studio` (custom work,
+  catalogue entry: kota, cockpit, game, shuimo), `/buy/<slug>`, `/orders`, `/setup`, `/studio` (custom work,
   agencies at `#agencies`, the project brief at `#brief`), `/studio/{integration,agent-audit,document-extraction,retell}`,
   `/work`, `/work/kota`, `/work/menu-validation` (recorded run), `/work/sample-diagnostic` (real diagnostic of KOTA's
   order path; evidence strings are verbatim test output), `/notes` and `/notes/<slug>`, `/demo` (unlinked and

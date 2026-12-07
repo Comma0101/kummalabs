@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "KummaLabs",
     images: [
-      { url: "/og.png", width: 1200, height: 630, alt: "Works by Kumma Wu: the KummaLabs catalogue of KOTA, Cockpit, Game Library and Shuimo" },
+      { url: "/og.png", width: 1200, height: 630, alt: "Works by Kumma Wu: the KummaLabs catalogue of KOTA, Cockpit, Game and Shuimo" },
     ],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },

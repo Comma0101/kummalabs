@@ -23,7 +23,8 @@ export function isStaticFile(pathname: string): boolean {
 const MOVED: Record<string, string> = {
   "/products": "/shop",
   "/products/shuimo": "/works/shuimo",
-  "/products/gaming": "/works/game-library",
+  "/products/gaming": "/works/game",
+  "/works/game-library": "/works/game",
   "/products/trading": "/",
   "/products/setup": "/setup",
   "/services": "/studio",
