@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Exhibit } from "@/components/studio/exhibit/Exhibit";
+import { Exhibit, Section } from "@/components/studio/exhibit/Exhibit";
+import { InterestForm } from "@/components/studio/InterestForm";
 import type { ExhibitAction } from "@/components/studio/exhibit/LabelCard";
 import { entries, entryPath, getEntry, type CatalogueEntry } from "@/lib/catalogue";
 import { buying, getProduct } from "@/lib/studio-products";
@@ -33,5 +34,13 @@ function actionFor(entry: CatalogueEntry): ExhibitAction {
 
 export default async function Work({ params }: RouteProps) {
   const entry = getEntry((await params).slug);
-  return <Exhibit entry={entry} picture={pictures[entry.slug]} quote={entry.quote} action={actionFor(entry)} />;
+  return (
+    <Exhibit entry={entry} picture={pictures[entry.slug]} quote={entry.quote} action={actionFor(entry)}>
+      {entry.status === "preview" && (
+        <Section id="notify" kicker={`No. ${entry.number} · Preview`} title={<>Not for sale <i>yet.</i></>}>
+          <InterestForm work={entry.slug} heading="Tell me when it’s ready" button="Tell me" />
+        </Section>
+      )}
+    </Exhibit>
+  );
 }

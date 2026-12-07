@@ -1,0 +1,85 @@
+.form {
+  position: relative;
+  display: grid;
+  gap: .9rem;
+  max-width: 32rem;
+}
+.heading {
+  margin: 0 0 .25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.field {
+  display: grid;
+  gap: .4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.field small {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: .7rem .8rem;
+  font: 400 1rem/1.4 var(--font-sans), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  background: var(--ground);
+  border: 1px solid var(--hair);
+  border-radius: 0;
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--work);
+  outline: 1px solid var(--work);
+  outline-offset: 0;
+}
+.field input[aria-invalid="true"] {
+  border-color: #FF6B5B;
+}
+.field em {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #FF8A7D;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.send {
+  justify-self: start;
+  min-height: 48px;
+  padding: .8rem 1.1rem;
+  font: 600 .95rem var(--font-sans), sans-serif;
+  color: #06100C;
+  background: var(--work);
+  border: 0;
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+.note,
+.done {
+  margin: 0;
+  font-size: .95rem;
+  color: #C9CFCB;
+}
+.note a,
+.done a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

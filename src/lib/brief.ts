@@ -51,24 +51,32 @@ export function validateBrief(input: unknown): BriefResult {
   if (Object.keys(errors).length > 0) return { ok: false, spam: false, errors };
 
   const spam = text(raw.website) !== "";
-  const elapsed = raw.elapsedMs;
   // Cached forms sent only a device timestamp. Comparing it with server time can discard a real brief.
-  const validTiming = elapsed === undefined
-    ? typeof raw.startedAt === "number" && Number.isFinite(raw.startedAt) && raw.startedAt >= 0
-    : typeof elapsed === "number" && Number.isFinite(elapsed) && elapsed >= MIN_FILL_MS;
-  if (!spam && !validTiming) {
+  if (!spam && !filledByPerson(raw)) {
     return { ok: false, spam: false, errors: { form: "Please wait a moment, then send your brief again." } };
   }
 
+  return { ok: true, spam, brief: { email, today, result, systems, timeline, source: parseSource(raw.source) } };
+}
+
+/** The visitor's first page, utm tags and referrer, as sent by the form; unknown keys dropped, values capped. */
+export function parseSource(value: unknown): BriefSource {
   const source: BriefSource = {};
-  if (raw.source && typeof raw.source === "object") {
+  if (value && typeof value === "object") {
     for (const key of SOURCE_KEYS) {
-      const value = text((raw.source as Record<string, unknown>)[key]).slice(0, 200);
-      if (value) source[key] = value;
+      const item = text((value as Record<string, unknown>)[key]).slice(0, 200);
+      if (item) source[key] = item;
     }
   }
+  return source;
+}
 
-  return { ok: true, spam, brief: { email, today, result, systems, timeline, source } };
+/** The fill-time rule shared by the studio's forms: a device timestamp or at least MIN_FILL_MS elapsed. */
+export function filledByPerson(raw: Record<string, unknown>): boolean {
+  const elapsed = raw.elapsedMs;
+  return elapsed === undefined
+    ? typeof raw.startedAt === "number" && Number.isFinite(raw.startedAt) && raw.startedAt >= 0
+    : typeof elapsed === "number" && Number.isFinite(elapsed) && elapsed >= MIN_FILL_MS;
 }
 
 export function escapeHtml(value: string): string {
