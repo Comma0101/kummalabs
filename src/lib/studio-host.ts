@@ -17,3 +17,24 @@ export function studioPath(pathname: string): string {
 export function isStaticFile(pathname: string): boolean {
   return /\.[a-z0-9]+$/i.test(pathname);
 }
+
+// Addresses the redesign retired, mapped to where their content lives now. Answered with 308 so search
+// engines move their index; KOTA hosts never reach this.
+const MOVED: Record<string, string> = {
+  "/products": "/shop",
+  "/products/shuimo": "/works/shuimo",
+  "/products/gaming": "/works/game-library",
+  "/products/trading": "/",
+  "/products/setup": "/setup",
+  "/services": "/studio",
+  "/services/retell": "/studio/retell",
+  "/services/agent-audit": "/studio/agent-audit",
+  "/services/document-extraction": "/studio/document-extraction",
+  "/services/integration": "/studio/integration",
+  "/agencies": "/studio#agencies",
+};
+
+export function studioRedirect(pathname: string): string | null {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return MOVED[path] ?? null;
+}

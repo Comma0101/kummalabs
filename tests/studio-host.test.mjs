@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isStaticFile, isStudioHost, studioPath } from "../src/lib/studio-host.ts";
+import { isStaticFile, isStudioHost, studioPath, studioRedirect } from "../src/lib/studio-host.ts";
 
 test("studio site is served on kummalabs.com, www, and studio.localhost", () => {
   assert.equal(isStudioHost("kummalabs.com"), true);
@@ -29,4 +29,31 @@ test("files with extensions pass through untouched", () => {
   assert.equal(isStaticFile("/robots.txt"), true);
   assert.equal(isStaticFile("/work/kota"), false);
   assert.equal(isStaticFile("/"), false);
+});
+
+test("old studio URLs move to their new homes", () => {
+  const table = {
+    "/products": "/shop",
+    "/products/shuimo": "/works/shuimo",
+    "/products/gaming": "/works/game-library",
+    "/products/trading": "/",
+    "/products/setup": "/setup",
+    "/services": "/studio",
+    "/services/retell": "/studio/retell",
+    "/services/agent-audit": "/studio/agent-audit",
+    "/services/document-extraction": "/studio/document-extraction",
+    "/services/integration": "/studio/integration",
+    "/agencies": "/studio#agencies",
+  };
+  for (const [from, to] of Object.entries(table)) assert.equal(studioRedirect(from), to, from);
+});
+
+test("current URLs are left alone", () => {
+  for (const p of ["/", "/shop", "/works/kota", "/studio", "/work/kota", "/notes", "/buy/shuimo", "/orders", "/setup", "/demo"]) {
+    assert.equal(studioRedirect(p), null, p);
+  }
+});
+
+test("a trailing slash still redirects", () => {
+  assert.equal(studioRedirect("/products/shuimo/"), "/works/shuimo");
 });

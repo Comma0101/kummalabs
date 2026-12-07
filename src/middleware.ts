@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { isStaticFile, isStudioHost, studioPath } from "@/lib/studio-host";
+import { isStaticFile, isStudioHost, studioPath, studioRedirect } from "@/lib/studio-host";
 
 let locales = ["en", "zh"];
 
@@ -23,6 +23,14 @@ export function middleware(request: NextRequest) {
   if (isStudioHost(request.headers.get("host"))) {
     if (pathname.startsWith("/_next/") || pathname.startsWith("/api/") || isStaticFile(pathname)) {
       return;
+    }
+    const moved = studioRedirect(pathname);
+    if (moved) {
+      const target = request.nextUrl.clone();
+      const [path, fragment] = moved.split("#");
+      target.pathname = path;
+      target.hash = fragment ? `#${fragment}` : "";
+      return NextResponse.redirect(target, 308);
     }
     const url = request.nextUrl.clone();
     url.pathname = studioPath(pathname);
