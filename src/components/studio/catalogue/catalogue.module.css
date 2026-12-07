@@ -63,6 +63,8 @@
   border-bottom: 1px solid var(--hair);
   color: var(--text);
   outline-offset: -2px;
+  /* Own layer, so the colour band below sits behind the row's text but above the page background. */
+  isolation: isolate;
 }
 .row::before {
   content: "";
