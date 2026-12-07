@@ -1,6 +1,10 @@
 /* An exhibit: the work on a dark wall lit in its own colour, with a label card. */
 .exhibit {
   position: relative;
+  /* Older components inside a work's sections take the work's colour for their actions and accents. */
+  --studio-action: var(--work);
+  --studio-on-action: #06100C;
+  --studio-accent: var(--work);
 }
 
 .wall {

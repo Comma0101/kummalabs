@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import nightDesk from "@/assets/shuimo/desk-night-detail.webp";
-import { desktopCaptures } from "@/app/studio/products/desktop-captures";
+import { pictures } from "@/app/studio/works/pictures";
 import { PurchaseRequestForm } from "@/components/studio/PurchaseRequestForm";
 import { buying, products, purchasePath } from "@/lib/studio-products";
 import { RELEASE } from "@/lib/studio-shuimo";
@@ -16,8 +16,8 @@ type RouteProps = { params: Promise<{ slug: string }> };
 
 function findEdition(slug: string) {
   const edition = products.find((candidate) => candidate.slug === slug);
-  if (!edition || !(edition.slug in desktopCaptures)) notFound();
-  return edition as typeof edition & { slug: keyof typeof desktopCaptures };
+  if (!edition || !(edition.slug in pictures)) notFound();
+  return edition as typeof edition & { slug: keyof typeof pictures };
 }
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
     ? `${product.name} from ${STUDIO_AUTHOR}. ${offer.price} once. Review the edition, setup, licence and refund terms before ordering.`
     : `${product.name} is ${offer.label.toLowerCase()}. See the edition and its current availability.`;
   const canonical = offer.onSale ? purchasePath(product.slug) : product.href;
-  const { image, alt } = desktopCaptures[product.slug];
+  const { image, alt } = pictures[product.slug];
   const share = { url: image.src, width: image.width, height: image.height, alt };
   return {
     title, description, alternates: { canonical }, robots: { index: offer.onSale, follow: true },
@@ -44,7 +44,7 @@ export default async function BuyEdition({ params }: RouteProps) {
   if (!offer.onSale) {
     return (
       <section className={`studio-wrap ${styles.unavailable}`}>
-        <Link className={styles.back} href="/products">← All desktops</Link>
+        <Link className={styles.back} href="/shop">← Shop</Link>
         <p className={styles.kicker}>{offer.label}</p>
         <h1>{product.name} availability</h1>
         <p>{offer.paused ? "Orders for this edition are paused." : "This edition is available to preview."} Read the product page for its current scope.</p>
@@ -105,7 +105,7 @@ export default async function BuyEdition({ params }: RouteProps) {
               <>
                 <p>The tested Shuimo archive, its SHA-256 checksum, setup notes in English and Chinese, buyer terms and credits for the included artwork.</p>
                 <p><strong>Tested setup</strong> The buyer ZIP ran in a fresh Arch Linux virtual machine with Hyprland {RELEASE.hyprland} and two virtual displays. The installer shows which parts fit your system before you confirm.</p>
-                <Link className={styles.textLink} href="/products/shuimo#safe">Check compatibility and restore options <span aria-hidden="true">→</span></Link>
+                <Link className={styles.textLink} href="/works/shuimo#safe">Check compatibility and restore options <span aria-hidden="true">→</span></Link>
                 <p><Link href="/orders#download">Verify the buyer ZIP and release archive</Link></p>
               </>
             ) : (

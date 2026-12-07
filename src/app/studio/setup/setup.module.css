@@ -1,4 +1,10 @@
 .page {
+  /* Shuimo's signal colour: these pages serve its purchase, order help and setup. */
+  --work: #7FD6B8;
+  --studio-action: var(--work);
+  --studio-on-action: #06100C;
+  --studio-accent: var(--work);
+
   min-width: 0;
   padding-bottom: clamp(3.5rem, 7vw, 7rem);
   color: var(--studio-ink);

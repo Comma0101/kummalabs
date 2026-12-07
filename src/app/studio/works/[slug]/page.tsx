@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Exhibit, Section } from "@/components/studio/exhibit/Exhibit";
 import { InterestForm } from "@/components/studio/InterestForm";
 import { KotaSections } from "@/components/studio/exhibit/KotaSections";
+import { ShuimoSections } from "@/components/studio/exhibit/ShuimoSections";
 import { Transcript } from "@/components/studio/exhibit/Transcript";
 import { testCalls } from "@/content/kota/test-order";
 import type { ExhibitAction } from "@/components/studio/exhibit/LabelCard";
@@ -19,10 +20,17 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const entry = getEntry((await params).slug);
+  const title = `${entry.name}${entry.original ? ` ${entry.original}` : ""} · ${entry.kind}`;
+  const description = `${entry.line}. ${entry.quote}`;
+  const { image, alt } = pictures[entry.slug];
+  // A page-level openGraph replaces the layout's whole object, so it repeats type and site name.
+  const share = { url: image.src, width: image.width, height: image.height, alt };
   return {
-    title: `${entry.name}${entry.original ? ` ${entry.original}` : ""} · ${entry.kind}`,
-    description: `${entry.line}. ${entry.quote}`,
+    title,
+    description,
     alternates: { canonical: entryPath(entry.slug) },
+    openGraph: { type: "website", siteName: "KummaLabs", title: `${title} — KummaLabs`, description, url: entryPath(entry.slug), images: [share] },
+    twitter: { card: "summary_large_image", title: `${title} — KummaLabs`, description, images: [share] },
   };
 }
 
@@ -46,6 +54,7 @@ export default async function Work({ params }: RouteProps) {
       artwork={entry.slug === "kota" ? <Transcript call={testCalls[0]} wall /> : undefined}
     >
       {entry.slug === "kota" && <KotaSections entry={entry} />}
+      {entry.slug === "shuimo" && <ShuimoSections />}
       {entry.status === "preview" && (
         <Section id="notify" kicker={`No. ${entry.number} · Preview`} title={<>Not for sale <i>yet.</i></>}>
           <InterestForm work={entry.slug} heading="Tell me when it’s ready" button="Tell me" />

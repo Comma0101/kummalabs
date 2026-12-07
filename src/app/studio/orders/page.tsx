@@ -78,8 +78,8 @@ export default function OrderHelp() {
             </details>
             <p>Open the unpacked Shuimo edition folder to run setup. Its plan lists each configuration change before asking for confirmation.</p>
             <div className={styles.actions}>
-              <Link className={styles.link} href="/products/setup#shuimo">Open the setup guide <span aria-hidden="true">→</span></Link>
-              <Link className={styles.link} href="/products/shuimo#safe">Restore your previous configuration <span aria-hidden="true">→</span></Link>
+              <Link className={styles.link} href="/setup#shuimo">Open the setup guide <span aria-hidden="true">→</span></Link>
+              <Link className={styles.link} href="/works/shuimo#safe">Restore your previous configuration <span aria-hidden="true">→</span></Link>
             </div>
           </section>
 

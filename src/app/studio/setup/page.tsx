@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ARCH_HYPRLAND_COMMAND, SHUIMO_SETUP_COMMAND } from "@/lib/studio-desktop-setup";
 import { buying, getProduct, productPath } from "@/lib/studio-products";
-import { EditionBuyLink } from "../EditionBuyLink";
+import { EditionBuyLink } from "@/components/studio/exhibit/EditionBuyLink";
 import { CommandLine } from "./CommandLine";
 import styles from "./setup.module.css";
 
@@ -13,8 +13,8 @@ const offer = buying(shuimo);
 const share = { url: "/kummalabs-studio.png", width: 1200, height: 630, alt: "KummaLabs workspaces for Hyprland" };
 
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/products/setup" },
-  openGraph: { type: "website", siteName: "KummaLabs", title, description, url: "/products/setup", images: [share] },
+  title, description, alternates: { canonical: "/setup" },
+  openGraph: { type: "website", siteName: "KummaLabs", title, description, url: "/setup", images: [share] },
   twitter: { card: "summary_large_image", title, description, images: [share.url] },
 };
 
@@ -22,7 +22,7 @@ export default function SetupPage() {
   return (
     <div className={`studio-wrap ${styles.page}`}>
       <header className={styles.head}>
-        <p className={styles.crumb}><Link href="/products">Products</Link> <span aria-hidden="true">/</span> Setup</p>
+        <p className={styles.crumb}><Link href="/shop">Shop</Link> <span aria-hidden="true">/</span> Setup</p>
         <div className={styles.headGrid}>
           <h1>Set up Hyprland</h1>
           <div className={styles.intro}>

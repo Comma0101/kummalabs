@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ShuimoMark } from "@/components/studio/ShuimoMark";
 import { buying, getProduct } from "@/lib/studio-products";
 import { STUDIO_AUTHOR, STUDIO_EMAIL, STUDIO_URL } from "@/lib/studio-site";
 import {
@@ -26,33 +24,17 @@ import paintingNight from "@/assets/shuimo/painting-night.webp";
 import popupPaper from "@/assets/shuimo/popup-paper.png";
 import sheetPaper from "@/assets/shuimo/sheet-paper.webp";
 import workCeladon from "@/assets/shuimo/work-celadon.webp";
-import oldPine from "./old-pine-tree.webp";
-import { EditionBuyLink, paymentMethodText } from "../EditionBuyLink";
+import oldPine from "@/assets/shuimo/old-pine-tree.webp";
+import { EditionBuyLink } from "./EditionBuyLink";
+import { Section } from "./Exhibit";
 import { DesktopView } from "./DesktopView";
-import { DesktopTrail } from "../DesktopProfile";
 import styles from "./shuimo.module.css";
 
 const product = getProduct("shuimo");
 const offer = buying(product);
 const fullUrl = new URL(product.href, STUDIO_URL).toString();
-const title = "Shuimo · A writing desk for Hyprland";
-const description = offer.onSale
-  ? `Shuimo is a bilingual writing desktop by ${STUDIO_AUTHOR} for Arch Linux with Hyprland. The paid pilot costs ${offer.price} once. ${paymentMethodText(offer)}`
-  : `Shuimo is a writing desktop by ${STUDIO_AUTHOR} for Arch Linux and Hyprland. Try a draft and compare the three desktop looks.`;
-const shareImage = {
-  url: new URL(deskPaper.src, STUDIO_URL).toString(),
-  width: deskPaper.width,
-  height: deskPaper.height,
-  alt: "The Shuimo writing desk in Rice Paper, open over a bilingual journal and its English translation.",
-};
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: product.href },
-  openGraph: { title, description, url: fullUrl, type: "website", siteName: "KummaLabs", images: [shareImage] },
-  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
-};
+const description = `Shuimo is a bilingual writing desktop by ${STUDIO_AUTHOR} for Arch Linux with Hyprland.`;
+const shareImage = { url: new URL(deskPaper.src, STUDIO_URL).toString() };
 
 const desks: Record<LookId, StaticImageData> = { paper: deskPaper, celadon: deskCeladon, night: deskNight };
 const testerMail = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent("Shuimo tester")}&body=${encodeURIComponent(
@@ -170,9 +152,8 @@ function DraftBench() {
 
 function Installation() {
   return (
-    <section id="safe" className={`studio-wrap ${styles.notes}`} aria-labelledby="setup-heading">
+    <Section id="safe" kicker="Setup & restore" title={<>One command, <i>and back.</i></>}>
       <div className={styles.notesHead}>
-        <h2 id="setup-heading" className={styles.heading}>Setup &amp; restore</h2>
         <p>I tested release {RELEASE.version} with Hyprland {RELEASE.hyprland}, including a separately booted Arch Linux virtual machine with two virtual displays. Laptop readings and NVIDIA-only setups still need a hardware test.</p>
         <p>In a test using the buyer ZIP, the RC3 upgrade retained a saved look. The same pinned Markdown draft reopened after uninstalling and reinstalling RC4.</p>
       </div>
@@ -211,40 +192,21 @@ function Installation() {
           <Run label="Restoring the original configuration" text={RECORDED.undo} />
         </details>
       </div>
-    </section>
+    </Section>
   );
 }
 
-export default function ShuimoPage() {
+/** Shuimo's sections under its wall: the three looks, a draft to try, the paintings, setup and the pilot. */
+export function ShuimoSections() {
   return (
-    <article className={styles.edition}>
-      <header className={`studio-wrap ${styles.hero}`} data-studio-placement="intro">
-        <DesktopTrail product={product} />
-        <div className={styles.front}>
-          <div className={styles.intro}>
-            <h1 className={styles.name}>Shuimo <ShuimoMark className={styles.mark} /></h1>
-            <p className={styles.subtitle}>A writing desk for Hyprland.</p>
-            <p className={styles.standfirst}>Keep the Chinese original beside your translation. One pinned draft takes you back to your own editor.</p>
-            <div className={styles.author}>By {STUDIO_AUTHOR}</div>
-          </div>
-          <div className={styles.decision}>
-            <div className={styles.decisionActions}><EditionAction /><a href="#draft-bench" className={styles.setupLink}>Try a draft <span aria-hidden="true">↓</span></a></div>
-            <p className={styles.purchaseContext}>
-              {offer.onSale ? `${product.stage} · One-time purchase. ${paymentMethodText(offer)}` : offer.label}
-            </p>
-            <p className={styles.scope}>Tested on Arch Linux with Hyprland {RELEASE.hyprland}.</p>
-            <div className={styles.decisionLinks}>
-              <a href="#safe" className={styles.setupLink} aria-label="Check setup and restore">Setup &amp; restore <span aria-hidden="true">↓</span></a>
-              {offer.onSale && <a href="#get" className={styles.setupLink}>Licence &amp; {offer.refundDays}-day refunds <span aria-hidden="true">↓</span></a>}
-            </div>
-          </div>
-          <LookGallery />
-        </div>
-      </header>
+    <>
+      <Section id="looks" wide kicker="Three looks" title={<>One desk, <i>three inks.</i></>}>
+        <LookGallery />
+      </Section>
 
-      <section className={`studio-wrap ${styles.writing}`} aria-labelledby="writing-heading">
+      <Section id="draft" kicker="Try it here" title={<>Return to <i>a draft.</i></>}>
+       <div className={styles.writing}>
         <div className={styles.writingCopy}>
-          <h2 id="writing-heading" className={styles.heading}>Return to a draft.</h2>
           <p>Change a line in the sample. Choose <strong>Keep on desk</strong>, then <strong>Continue writing</strong> to reopen the same text.</p>
           <p>On Hyprland, <strong>New draft</strong> creates a Markdown file in your chosen folder. Shuimo keeps its path and opens it in your editor.</p>
         </div>
@@ -263,12 +225,12 @@ export default function ShuimoPage() {
             <Specimen src={popupPaper} alt="The Rime candidate list showing 水墨 as the first result for shui mo." caption="Typing 水墨 with Rime in Rice Paper." />
           </div>
         </details>
-      </section>
+       </div>
+      </Section>
 
-      <section className={styles.paintings} aria-labelledby="painting-heading">
-        <div className={`studio-wrap ${styles.artInner}`}>
+      <Section id="paintings" wide kicker="Wallpapers · CC0" title={<>Eight ink <i>paintings.</i></>}>
+        <div className={styles.artInner}>
           <div className={styles.artHead}>
-            <h2 id="painting-heading" className={styles.heading}>Eight ink paintings</h2>
             <p>Each painting hangs whole on a mount in the color of your desk. Shuimo passes the finished image to your wallpaper program.</p>
           </div>
           <figure className={styles.scroll}>
@@ -287,14 +249,13 @@ export default function ShuimoPage() {
             <Specimen src={paintingNight} alt="Old Pine Tree mounted in Night Ink on Shuimo’s desktop." caption="Old Pine Tree mounted in Night Ink. Private desktop capture." />
           </details>
         </div>
-      </section>
+      </Section>
 
       <Installation />
 
-      <section id="get" data-studio-placement="offer" className={styles.intake} aria-labelledby="edition-action">
-        <div className={`studio-wrap ${styles.intakeInner}`}>
+      <Section id="get" kicker={offer.onSale ? `Paid pilot · ${offer.price} once` : "Availability"} title={offer.onSale ? <>Get the <i>pilot.</i></> : offer.paused ? <>Shuimo <i>availability.</i></> : <>Try <i>Shuimo.</i></>}>
+        <div className={styles.intakeInner} data-studio-placement="offer">
           <div>
-            <h2 id="edition-action" className={styles.heading}>{offer.onSale ? "Get the Shuimo pilot" : offer.paused ? "Shuimo availability" : "Try Shuimo"}</h2>
             <p className={styles.intakeCopy}>{offer.onSale
               ? offer.method === "request"
                 ? `Request a payment link for release ${RELEASE.version}. After payment, the download includes the edition, setup guides and its checksum.`
@@ -314,8 +275,8 @@ export default function ShuimoPage() {
             <a href={supportMail}>{STUDIO_EMAIL}</a>
           </div>
         </div>
-      </section>
+      </Section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </article>
+    </>
   );
 }

@@ -70,3 +70,11 @@
   .identity h1, .unavailable h1 { font-size: clamp(2.75rem, 10.7vw, 4rem); }
   .bill { margin-top: .95rem; }
 }
+
+.page {
+  /* Shuimo's signal colour: these pages serve its purchase, order help and setup. */
+  --work: #7FD6B8;
+  --studio-action: var(--work);
+  --studio-on-action: #06100C;
+  --studio-accent: var(--work);
+}

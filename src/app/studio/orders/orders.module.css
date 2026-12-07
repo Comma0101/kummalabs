@@ -1,4 +1,10 @@
-.page { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(4rem, 8vw, 8rem); color: var(--studio-ink); overflow-wrap: anywhere; }
+.page {
+  /* Shuimo's signal colour: these pages serve its purchase, order help and setup. */
+  --work: #7FD6B8;
+  --studio-action: var(--work);
+  --studio-on-action: #06100C;
+  --studio-accent: var(--work);
+ padding-block: clamp(2.5rem, 5vw, 5rem) clamp(4rem, 8vw, 8rem); color: var(--studio-ink); overflow-wrap: anywhere; }
 .head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);

@@ -5,8 +5,8 @@ import { buying, getProduct, productPath, products } from "../src/lib/studio-pro
 import { LIMITS, LOOKS, PAINTINGS, PARTS, RECORDED, RELEASE, TESTED_ON } from "../src/lib/studio-shuimo.ts";
 
 const read = (path) => readFileSync(path, "utf8");
-// The Shuimo page moves to the catalogue's exhibit in a later task; until then it lives here.
-const pageOf = (slug) => `src/app/studio/products/${slug}/page.tsx`;
+// Shuimo's statements live in its exhibit sections, under the catalogue's exhibit page.
+const shuimoSections = "src/components/studio/exhibit/ShuimoSections.tsx";
 
 test("every product has a unique slug, a checked date, a stage, and a catalogue address", () => {
   assert.ok(products.length >= 1);
@@ -65,11 +65,12 @@ test("the sale registry holds Shuimo with its approved pilot terms", () => {
   assert.equal(sale.currency, "USD");
   assert.equal(sale.refundDays, 30);
   assert.equal(sale.requestRelease, RELEASE.version);
-  assert.ok(existsSync("src/app/studio/products/setup/page.tsx"));
+  assert.ok(existsSync("src/app/studio/setup/page.tsx"));
+  assert.ok(!existsSync("src/app/studio/products"), "the old products pages are gone");
 });
 
 test("no page writes a product price by hand", () => {
-  for (const path of [pageOf("shuimo"), "src/lib/studio-shuimo.ts"]) {
+  for (const path of [shuimoSections, "src/app/studio/works/[slug]/page.tsx", "src/lib/studio-shuimo.ts"]) {
     assert.doesNotMatch(read(path), /[$€£¥]\s?\d/, `${path} carries a price; prices come from the product's sale terms`);
   }
 });
@@ -127,7 +128,7 @@ test("the recording names no real person or machine", () => {
 });
 
 test("the Shuimo page shows the recording through its excerpts, not through text typed into the page", () => {
-  const page = read(pageOf("shuimo"));
+  const page = read(shuimoSections);
   for (const name of Object.keys(RECORDED)) assert.match(page, new RegExp(`RECORDED\\.${name}\\b`), name);
   assert.doesNotMatch(page, /\/home\/lin/, "recorded output typed into the page would go unchecked");
 });
