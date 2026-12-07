@@ -172,7 +172,7 @@ export default function KotaCaseStudy() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className={styles.caseButton}>
+            <Link href="/studio#brief" className={styles.caseButton}>
             Describe your project
           </Link>
             <a href="/KummaLabs-KOTA-case-study.pdf" className="link">

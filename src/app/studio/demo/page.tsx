@@ -174,10 +174,10 @@ export default function Demo() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className="rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90">
+            <Link href="/studio#brief" className="rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90">
               Describe your project
             </Link>
-            <Link href="/agencies" className="link text-paper">
+            <Link href="/studio#agencies" className="link text-paper">
               For agencies
             </Link>
           </div>

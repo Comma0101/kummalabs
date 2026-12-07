@@ -547,3 +547,15 @@
   .connector { background: CanvasText; }
   .trace { border-color: CanvasText; }
 }
+
+/* Agencies, folded into the studio page. */
+.agencies {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--studio-rule);
+  scroll-margin-top: 1rem;
+}
+#brief {
+  scroll-margin-top: 1rem;
+}

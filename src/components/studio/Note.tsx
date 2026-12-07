@@ -73,11 +73,11 @@ export function NoteShell({ slug, record, children }: { slug: string; record: Re
             <p className="mt-4 text-lg leading-relaxed text-graphite">
               An integration diagnostic is {DIAGNOSTIC.price}, fixed. You get a written report with the evidence for each
               finding within {DIAGNOSTIC.deliveryDays} business days of access being ready. For several tools,
-              see the <Link href="/services/agent-audit" className="link">AI agent audit</Link>.
+              see the <Link href="/studio/agent-audit" className="link">AI agent audit</Link>.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className="studio-button">
+            <Link href="/studio#brief" className="studio-button">
               Describe your project
             </Link>
             <Link href="/work/sample-diagnostic" className="link">

@@ -7,7 +7,7 @@ import styles from "../services.module.css";
 export const metadata: Metadata = {
   title: "Agent reliability audit",
   description: `Find out why an agent confirms missing records or repeats actions. Audit up to ${AUDIT.maxFlows} tools or integrations for ${AUDIT.price}, with a written fix plan.`,
-  alternates: { canonical: "/services/agent-audit" },
+  alternates: { canonical: "/studio/agent-audit" },
 };
 
 const checks = [

@@ -275,10 +275,10 @@ export default function SampleDiagnostic() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className={styles.caseButton}>
+            <Link href="/studio#brief" className={styles.caseButton}>
               Describe your project
             </Link>
-            <Link href="/services/agent-audit" className="link">
+            <Link href="/studio/agent-audit" className="link">
               What a full agent audit covers
             </Link>
           </div>

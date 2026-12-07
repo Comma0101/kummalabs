@@ -212,10 +212,10 @@ export default function MenuValidationRun() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className={styles.caseButton}>
+            <Link href="/studio#brief" className={styles.caseButton}>
               Describe your project
             </Link>
-            <Link href="/services/document-extraction" className="link">
+            <Link href="/studio/document-extraction" className="link">
               Document extraction services
             </Link>
           </div>

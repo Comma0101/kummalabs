@@ -17,7 +17,7 @@ type IntroProps = {
 export function EngagementIntro({ title, lead, terms, action, secondary }: IntroProps) {
   return (
     <header className={`${styles.shell} ${styles.engagementIntro}`}>
-      <Link href="/services" className={styles.backLink}><span aria-hidden="true">←</span> Engineering services</Link>
+      <Link href="/studio" className={styles.backLink}><span aria-hidden="true">←</span> Engineering services</Link>
       <div className={styles.engagementTop}>
         <div>
           <h1 className={styles.detailTitle}>{title}</h1>

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Custom document extraction and validation services",
   description:
     "Turn documents into structured records with field validation and human review. Inspect a recorded menu example and scope a build around your own documents.",
-  alternates: { canonical: "/services/document-extraction" },
+  alternates: { canonical: "/studio/document-extraction" },
 };
 
 export default function DocumentExtractionService() {

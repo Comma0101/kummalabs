@@ -31,7 +31,7 @@ export default function NotesPage() {
         ))}
       </ol>
       <footer className={styles.contact}>
-        <Link href="/#brief" className="studio-action">Write to {STUDIO_AUTHOR} about a project <span aria-hidden="true">↗</span></Link>
+        <Link href="/studio#brief" className="studio-action">Write to {STUDIO_AUTHOR} about a project <span aria-hidden="true">↗</span></Link>
       </footer>
     </div>
   );

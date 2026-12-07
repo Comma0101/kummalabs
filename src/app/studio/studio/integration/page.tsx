@@ -9,7 +9,7 @@ import styles from "../services.module.css";
 export const metadata: Metadata = {
   title: "Integration diagnostic",
   description: "Trace one agent or automation into one business system. Take away a report, the test scripts and a fixed quote for the work.",
-  alternates: { canonical: "/services/integration" },
+  alternates: { canonical: "/studio/integration" },
 };
 
 export default function IntegrationService() {
@@ -60,7 +60,7 @@ export default function IntegrationService() {
           <div className={styles.termsCopy}>
             <dl className={styles.priceIndex}>
               <div><dt>{DIAGNOSTIC.name}</dt><dd>{DIAGNOSTIC.price}</dd></div>
-              <div><dt><Link className="link" href="/services/agent-audit">{AUDIT.name}</Link> <small>Up to {AUDIT.maxFlows} flows · {AUDIT.deliveryDays} business days</small></dt><dd>{AUDIT.price}</dd></div>
+              <div><dt><Link className="link" href="/studio/agent-audit">{AUDIT.name}</Link> <small>Up to {AUDIT.maxFlows} flows · {AUDIT.deliveryDays} business days</small></dt><dd>{AUDIT.price}</dd></div>
               <div><dt>Builds and integrations</dt><dd>From {BUILD_FROM}</dd></div>
             </dl>
             <p>Diagnostics and audits are paid up front. I credit either fee toward a build that starts within {CREDIT_DAYS} days. Builds are half up front, with the balance due by milestone.</p>
@@ -70,7 +70,7 @@ export default function IntegrationService() {
         <aside className={styles.related} aria-label="Related engineering work">
           <p>Related work</p>
           <Link href="/work/kota" className={styles.textLink}>KOTA phone ordering <span aria-hidden="true">→</span></Link>
-          <Link href="/services/retell" className={styles.textLink}>Retell integrations <span aria-hidden="true">→</span></Link>
+          <Link href="/studio/retell" className={styles.textLink}>Retell integrations <span aria-hidden="true">→</span></Link>
           <Link href="/work#outreach-pipeline" className={styles.textLink}>Outreach pipeline <span aria-hidden="true">→</span></Link>
           <Link href="/work#archon" className={styles.textLink}>ARCHON <span aria-hidden="true">→</span></Link>
         </aside>

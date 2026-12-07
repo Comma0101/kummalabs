@@ -76,8 +76,8 @@ export default function WorkPage() {
         ))}
       </div>
       <footer className={styles.contact}>
-        <Link href="/services" data-studio-event="explore_services" className={styles.fileLink}>See engineering services and fees <span aria-hidden="true">→</span></Link>
-        <Link href="/#brief" className={styles.fileLink}>Send {STUDIO_AUTHOR} a project brief <span aria-hidden="true">↗</span></Link>
+        <Link href="/studio" data-studio-event="explore_services" className={styles.fileLink}>See engineering services and fees <span aria-hidden="true">→</span></Link>
+        <Link href="/studio#brief" className={styles.fileLink}>Send {STUDIO_AUTHOR} a project brief <span aria-hidden="true">↗</span></Link>
       </footer>
     </div>
   );

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Retell AI integration: the backend your voice agent calls",
   description:
     "KummaLabs builds and fixes the server side of Retell AI agents: signed custom functions, webhooks, and database writes that hold up when calls repeat or fail. Tested code, public source, and a fixed-price diagnostic to start.",
-  alternates: { canonical: "/services/retell" },
+  alternates: { canonical: "/studio/retell" },
 };
 
 const REPO = "https://github.com/Comma0101/kummalabs/blob/master/";
@@ -85,7 +85,7 @@ export default function RetellService() {
           { label: "Diagnostic", value: DIAGNOSTIC.price },
           { label: "Scope", value: "One call flow and one target system" },
         ]}
-        action={{ href: "/#brief", label: "Describe your project" }}
+        action={{ href: "/studio#brief", label: "Describe your project" }}
         secondary={{ href: "/work/sample-diagnostic", label: "Read a sample report" }}
       />
 
@@ -130,9 +130,9 @@ export default function RetellService() {
         <section className={styles.detailsSpread} aria-labelledby="retell-price">
           <h2 id="retell-price" className={styles.sectionTitle}>Working together</h2>
           <div className={styles.termsCopy}>
-            <p>The <Link href="/services/integration" className="link">integration diagnostic</Link> covers one agent and one target system. The fixed fee is {DIAGNOSTIC.price}, paid up front. I send the report within {DIAGNOSTIC.deliveryDays} business days of receiving test access.</p>
-            <p>The <Link href="/services/agent-audit" className="link">agent audit</Link> covers up to {AUDIT.maxFlows} tool connections and checks access to their endpoints. It costs {AUDIT.price} and takes {AUDIT.deliveryDays} business days. Either fee credits toward a build starting within {CREDIT_DAYS} days.</p>
-            <Link href="/#brief" className={styles.textLink}>Describe your project <span aria-hidden="true">↗</span></Link>
+            <p>The <Link href="/studio/integration" className="link">integration diagnostic</Link> covers one agent and one target system. The fixed fee is {DIAGNOSTIC.price}, paid up front. I send the report within {DIAGNOSTIC.deliveryDays} business days of receiving test access.</p>
+            <p>The <Link href="/studio/agent-audit" className="link">agent audit</Link> covers up to {AUDIT.maxFlows} tool connections and checks access to their endpoints. It costs {AUDIT.price} and takes {AUDIT.deliveryDays} business days. Either fee credits toward a build starting within {CREDIT_DAYS} days.</p>
+            <Link href="/studio#brief" className={styles.textLink}>Describe your project <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
       </div>
