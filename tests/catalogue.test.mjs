@@ -15,7 +15,7 @@ test("catalogue order, numbers and colours are the approved ones", () => {
 
 test("every entry has a line, kind, year, caption and at least two specs", () => {
   for (const e of entries) {
-    assert.ok(e.name && e.line && e.kind && e.caption, e.slug);
+    assert.ok(e.name && e.line && e.kind && e.caption && e.quote, e.slug);
     assert.ok(e.year >= 2025 && e.year <= 2027, e.slug);
     assert.ok(e.specs.length >= 2, e.slug);
     for (const [label, value] of e.specs) assert.ok(label && value, e.slug);
@@ -63,4 +63,11 @@ test("shop lists KOTA and Shuimo in catalogue order", () => {
 
 test("no private names in the catalogue", () => {
   assert.doesNotMatch(readFileSync("src/lib/catalogue.ts", "utf8"), /\bYang\b|Serviio/i);
+});
+
+test("every entry has an exhibit page, and only catalogue entries do", () => {
+  const page = readFileSync("src/app/studio/works/[slug]/page.tsx", "utf8");
+  assert.match(page, /export function generateStaticParams/);
+  assert.match(page, /export const dynamicParams = false/);
+  assert.match(page, /entries\.map/);
 });

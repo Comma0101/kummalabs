@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Exhibit } from "@/components/studio/exhibit/Exhibit";
+import type { ExhibitAction } from "@/components/studio/exhibit/LabelCard";
+import { entries, entryPath, getEntry, type CatalogueEntry } from "@/lib/catalogue";
+import { buying, getProduct } from "@/lib/studio-products";
+import { pictures } from "../pictures";
+
+type RouteProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return entries.map((entry) => ({ slug: entry.slug }));
+}
+
+export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
+  const entry = getEntry((await params).slug);
+  return {
+    title: `${entry.name}${entry.original ? ` ${entry.original}` : ""} · ${entry.kind}`,
+    description: `${entry.line}. ${entry.quote}`,
+    alternates: { canonical: entryPath(entry.slug) },
+  };
+}
+
+/** The one action on a work's label card, from its status and, for things on sale, its live sale terms. */
+function actionFor(entry: CatalogueEntry): ExhibitAction {
+  if (entry.status === "plans") return { label: "See the plans", href: "#plans" };
+  if (entry.status === "preview" || !entry.productSlug) return { label: "Tell me when it’s ready", href: "#notify" };
+  const offer = buying(getProduct(entry.productSlug));
+  if (!offer.onSale) return { label: offer.label, disabled: true };
+  return { label: offer.method === "hosted" ? "Buy" : "Request payment link", href: offer.href, detail: offer.price };
+}
+
+export default async function Work({ params }: RouteProps) {
+  const entry = getEntry((await params).slug);
+  return <Exhibit entry={entry} picture={pictures[entry.slug]} quote={entry.quote} action={actionFor(entry)} />;
+}

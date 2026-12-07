@@ -38,6 +38,8 @@ export type CatalogueEntry = {
   color: string;
   status: EntryStatus;
   specs: Array<[string, string]>;
+  /** One sentence beside the exhibit, in the work's own terms. */
+  quote: string;
   /** Where the exhibit picture comes from, said plainly. */
   caption: string;
   /** The product in studio-products.ts that carries the sale terms. */
@@ -64,6 +66,7 @@ export const entries: CatalogueEntry[] = [
       ["Caller", "Text confirmation"],
       ["Handoff", "Press 0 for your staff"],
     ],
+    quote: "A restaurant’s phone line that answers in English and 中文, and writes the order down.",
     caption: "Test order · demo restaurant · text playground",
     plans: [
       {
@@ -124,6 +127,7 @@ export const entries: CatalogueEntry[] = [
       ["Screens", "One bar on each of two screens"],
       ["Readings", "Processor, memory and network"],
     ],
+    quote: "One bar on each screen, so the readings stay where you look.",
     caption: "Lab capture · made-up readings",
   },
   {
@@ -140,6 +144,7 @@ export const entries: CatalogueEntry[] = [
       ["Shelf", "Your installed games in one place"],
       ["Play mode", "Holds notifications while a game runs"],
     ],
+    quote: "Your installed games on one shelf, ready when you are.",
     caption: "Game shelf · fictional library",
   },
   {
@@ -158,6 +163,7 @@ export const entries: CatalogueEntry[] = [
       ["Restore", "One command puts your setup back"],
       ["Refund", "30 days"],
     ],
+    quote: "Keep the Chinese original beside your translation. One pinned draft takes you back.",
     caption: "Night Ink · sample journal",
     productSlug: "shuimo",
   },

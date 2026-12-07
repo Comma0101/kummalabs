@@ -1,0 +1,201 @@
+/* An exhibit: the work on a dark wall lit in its own colour, with a label card. */
+.exhibit {
+  position: relative;
+}
+
+.wall {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "trail" "frame";
+  align-content: start;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 1.5rem clamp(1.25rem, 3.4vw, 3rem) 2.5rem;
+  min-height: calc(100svh - 4.5rem);
+  background: radial-gradient(ellipse 70% 60% at 45% 38%, color-mix(in srgb, var(--work) 10%, transparent), transparent 70%);
+}
+
+.trail {
+  grid-area: trail;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.trail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft);
+}
+.trail a:hover {
+  color: var(--text);
+}
+
+.frame {
+  grid-area: frame;
+  position: relative;
+  justify-self: center;
+  /* Fits the screen's height so the label card and caption stay in the first view. */
+  width: min(100%, 64rem, calc((100svh - 13rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  padding: .75rem;
+  border: 1px solid var(--hair);
+  background: var(--panel);
+}
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--work);
+}
+.frame::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+.picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.caption {
+  position: absolute;
+  left: clamp(1.25rem, 3.4vw, 3rem);
+  bottom: 2.5rem;
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: #C9CFCB;
+}
+.caption q {
+  quotes: "“" "”";
+}
+.caption span {
+  display: block;
+  margin-top: .75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.label {
+  position: absolute;
+  right: clamp(1.25rem, 3.4vw, 3rem);
+  bottom: 2.5rem;
+  width: 22rem;
+  padding: 1.25rem 1.375rem;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8);
+}
+.no {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--work);
+}
+.name {
+  margin: .4rem 0 .2rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.original {
+  margin-left: .4rem;
+  font-family: var(--font-cjk), "Noto Serif CJK SC", serif;
+  font-weight: 500;
+  font-size: .62em;
+  color: var(--soft);
+}
+.kind {
+  margin: 0;
+  font-size: .85rem;
+  color: #AEB6B1;
+}
+.specs {
+  margin: .9rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: .72rem;
+}
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem 0;
+  border-top: 1px solid var(--hair);
+}
+.specs dt {
+  color: var(--soft);
+}
+.specs dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+}
+.action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  margin-top: .9rem;
+  padding: .8rem 1rem;
+  background: var(--work);
+  color: #06100C;
+  font-weight: 600;
+  font-size: .95rem;
+}
+.action:hover {
+  filter: brightness(1.08);
+}
+.action[aria-disabled="true"] {
+  background: transparent;
+  color: var(--soft);
+  border: 1px solid var(--hair);
+  cursor: not-allowed;
+}
+
+@media (max-width: 60rem), (max-height: 40rem) {
+  .wall {
+    grid-template-areas: "trail" "frame" "label" "caption";
+    min-height: 0;
+  }
+  .frame {
+    width: 100%;
+  }
+  .caption,
+  .label {
+    position: static;
+    width: auto;
+    max-width: none;
+  }
+  .caption {
+    font-size: 1.15rem;
+  }
+}

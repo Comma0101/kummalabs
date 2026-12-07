@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Grow } from "../exhibit/Grow";
 import styles from "./catalogue.module.css";
 
 export type IndexRow = {
@@ -110,10 +111,12 @@ export function IndexList({ rows }: { rows: IndexRow[] }) {
       </ol>
       {canFollow && active && (
         <figure ref={figure} className={styles.follower} data-follower aria-hidden="true"
-          style={{ "--work": active.color, viewTransitionName: `work-${active.slug}`,
+          style={{ "--work": active.color,
             transform: `translate3d(${at.current.x}px, ${at.current.y}px, 0) rotate(-2deg)` } as CSSProperties}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- already-sized static capture, shown only on hover */}
-          <img src={active.image.src} alt="" width={active.image.width} height={active.image.height} />
+          <Grow slug={active.slug}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- already-sized static capture, shown only on hover */}
+            <img src={active.image.src} alt="" width={active.image.width} height={active.image.height} />
+          </Grow>
         </figure>
       )}
     </>
