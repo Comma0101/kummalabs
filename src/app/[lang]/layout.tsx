@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Inter, Space_Grotesk, Noto_Sans_SC } from "next/font/google";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getDictionary, Locale } from "@/dictionaries";
+import { getDictionary } from "@/dictionaries";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,10 +26,15 @@ const noto = Noto_Sans_SC({
   preload: false,
 });
 
-export const metadata: Metadata = {
+const kotaMetadata: Metadata = {
   title: "KOTA by Kummalabs - Never Miss a Phone Order Again",
   description: "KOTA is an AI phone agent for restaurants, now in pilot. It takes phone orders in English or Mandarin from your menu data and texts the caller a confirmation.",
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return lang === "en" || lang === "zh" ? kotaMetadata : { title: "Page not found", robots: { index: false } };
+}
 
 export default async function RootLayout({
   children,
@@ -38,7 +44,9 @@ export default async function RootLayout({
   params: Promise<{ lang: string }>;
 }>) {
   const { lang } = await params;
-  const locale = lang as Locale;
+  // Static assets are served before this route. A missing root-level download is not a locale.
+  if (lang !== "en" && lang !== "zh") notFound();
+  const locale = lang;
   const dict = await getDictionary(locale);
 
   return (

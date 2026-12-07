@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { BriefForm } from "@/components/studio/BriefForm";
-import { BUILD_FROM, REPLY_DAYS } from "@/lib/studio-offer";
-import { STUDIO_EMAIL } from "@/lib/studio-site";
+import { BUILD_FROM } from "@/lib/studio-offer";
+import { EngagementIntro, EngagementBrief } from "../Engagement";
+import styles from "../services.module.css";
 
 export const metadata: Metadata = {
   title: "Custom document extraction and validation services",
@@ -14,29 +13,21 @@ export const metadata: Metadata = {
 export default function DocumentExtractionService() {
   return (
     <>
-      <header className="mx-auto max-w-[88rem] px-4 pb-14 pt-14 sm:px-6 lg:pt-20">
-        <h1 className="display max-w-4xl text-[2.3rem] sm:text-6xl">
-          Custom document extraction and validation
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-graphite">
-          If your team copies the same fields from documents into a database or spreadsheet, we can
-          build that step around the record you need. You choose which values can be checked
-          against a catalog or a list of allowed choices and which need someone to read the original.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href="#brief" className="rounded-full bg-ink px-5 py-3 font-semibold text-paper hover:bg-ink/90">
-            Scope an extraction project
-          </a>
-          <Link href="/work/menu-validation" className="link font-semibold">
-            See a recorded validation run
-          </Link>
-        </div>
-      </header>
+      <EngagementIntro
+        title="Document extraction"
+        lead="Send me a description of the document your team types in by hand. We’ll work backward from the record you need, including which fields deserve a second look from a person."
+        terms={[
+          { label: "Builds", value: `From ${BUILD_FROM}` },
+          { label: "First scope", value: "One document type and its destination" },
+        ]}
+        action={{ href: "#brief", label: "Scope an extraction project" }}
+        secondary={{ href: "/work/menu-validation", label: "See a recorded validation run" }}
+      />
 
       <section className="border-y border-rule bg-sheet">
-        <div className="mx-auto grid max-w-[88rem] gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className={`${styles.shell} ${styles.detailsSpread}`}>
           <div>
-            <h2 className="display max-w-sm text-3xl sm:text-4xl">What a catalog check can catch</h2>
+            <h2 className={styles.sectionTitle}>What a catalog check can catch</h2>
             <p className="mt-4 max-w-sm leading-relaxed text-graphite">
               We built a menu extraction pipeline for KOTA. This recorded run tested the validation
               step using a synthetic menu.
@@ -61,9 +52,9 @@ export default function DocumentExtractionService() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[88rem] gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+      <section className={`${styles.shell} ${styles.detailsSpread}`}>
         <div>
-          <h2 className="display max-w-sm text-3xl sm:text-4xl">Scope the first document type</h2>
+          <h2 className={styles.sectionTitle}>Scope the first document type</h2>
           <p className="mt-4 max-w-sm leading-relaxed text-graphite">
             Custom builds start at {BUILD_FROM}. We agree on the output and acceptance tests before work begins.
           </p>
@@ -92,25 +83,7 @@ export default function DocumentExtractionService() {
         </dl>
       </section>
 
-      <section id="brief" className="scroll-mt-4 border-t border-rule bg-ink text-paper">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="display max-w-xl text-3xl sm:text-5xl">Describe your document workflow</h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/80">
-              A description is enough for the first conversation. We’ll email questions or a
-              proposed scope within {REPLY_DAYS} business days.
-            </p>
-            <p className="mt-4 leading-relaxed text-paper/80">
-              Prefer email? Write to{" "}
-              <a href={`mailto:${STUDIO_EMAIL}`} className="link text-paper">
-                {STUDIO_EMAIL}
-              </a>
-              .
-            </p>
-          </div>
-          <BriefForm />
-        </div>
-      </section>
+      <EngagementBrief title="Write about a document" prompt="Name the document, the fields you need and where the result should go. A description is enough for the first conversation." />
     </>
   );
 }

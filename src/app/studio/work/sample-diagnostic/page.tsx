@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import styles from "../work.module.css";
 
 export const metadata: Metadata = {
   title: "Sample diagnostic report: a phone-order flow",
@@ -99,22 +100,15 @@ const notChecked = [
 
 export default function SampleDiagnostic() {
   return (
-    <article>
-      <header className="mx-auto max-w-[88rem] px-4 pb-12 pt-14 sm:px-6 lg:pt-20">
-        <p className="text-[15px] text-graphite">Sample diagnostic report</p>
-        <h1 className="display mt-3 max-w-4xl text-[2.2rem] sm:text-5xl">
-          Phone-order flow: what breaks between “that’s everything” and a saved order
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-graphite">
-          This is what you receive at the end of an integration diagnostic. It is a real one. We ran
-          it on our own system, KOTA, on November 12, 2026, and it found defects we hadn’t known
-          about. The only thing missing is the fixed price and delivery time for each fix, which a
-          client report includes.
-        </p>
+    <article className={styles.casePage}>
+      <header className={`studio-wrap ${styles.documentHead}`}>
+        <p className={styles.documentCrumb}><Link href="/work">Work</Link> <span aria-hidden="true">/</span> Sample diagnostic</p>
+        <h1>The order-flow report</h1>
+        <p className={styles.documentLead}>On 12 November 2026 we tested the path from a caller’s last item to a stored KOTA order. Five findings came out of that run. This public sample includes the evidence and repair criteria for three. A client report also prices and schedules each fix.</p>
       </header>
 
       <section className="border-y border-ink bg-sheet">
-        <dl className="mx-auto grid max-w-[88rem] gap-x-10 gap-y-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <dl className="studio-wrap grid gap-x-10 gap-y-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <dt className="text-[14px] text-graphite">Findings</dt>
             <dd className="mt-1 text-lg font-semibold">5: three high, two medium</dd>
@@ -141,7 +135,7 @@ export default function SampleDiagnostic() {
       </section>
 
       <section className="border-b border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="studio-wrap grid gap-10 py-14 lg:grid-cols-[1fr_2fr]">
           <h2 className="display text-3xl">Scope</h2>
           <div className="grid max-w-3xl gap-8 sm:grid-cols-2">
             <div>
@@ -164,7 +158,7 @@ export default function SampleDiagnostic() {
       </section>
 
       <section>
-        <div className="mx-auto max-w-[88rem] px-4 py-14 sm:px-6">
+        <div className="studio-wrap py-14">
           <h2 className="display text-3xl">Findings</h2>
           <ol className="mt-10 border-t border-ink">
             {findings.map((f) =>
@@ -237,7 +231,7 @@ export default function SampleDiagnostic() {
       </section>
 
       <section className="border-t border-rule bg-sheet">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="studio-wrap grid gap-10 py-14 lg:grid-cols-[1fr_2fr]">
           <h2 className="display text-3xl">What held up</h2>
           <ul className="max-w-3xl space-y-8">
             {passed.map((p) => (
@@ -252,7 +246,7 @@ export default function SampleDiagnostic() {
       </section>
 
       <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="studio-wrap grid gap-10 py-14 lg:grid-cols-[1fr_2fr]">
           <h2 className="display text-3xl">Recommendation</h2>
           <div className="max-w-prose space-y-4 leading-relaxed">
             <p>
@@ -272,19 +266,19 @@ export default function SampleDiagnostic() {
         </div>
       </section>
 
-      <section className="border-t border-rule bg-ink text-paper">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className={styles.caseFooter}>
+        <div className="studio-wrap flex flex-col gap-6 py-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <h2 className="display text-3xl">Want this for your agent or automation?</h2>
-            <p className="mt-4 text-lg leading-relaxed text-paper/80">
+            <p className="mt-4 text-lg leading-relaxed text-graphite">
               Tell us what it does today and where it goes wrong.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className="rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90">
+            <Link href="/#brief" className={styles.caseButton}>
               Describe your project
             </Link>
-            <Link href="/services/agent-audit" className="link text-paper">
+            <Link href="/services/agent-audit" className="link">
               What a full agent audit covers
             </Link>
           </div>

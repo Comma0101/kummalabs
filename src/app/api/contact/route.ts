@@ -4,10 +4,6 @@ import { escapeHtml } from "@/lib/brief";
 
 export async function POST(request: NextRequest) {
     try {
-        // Debug logging
-        console.log("Environment check:");
-        console.log("RESEND_API_KEY exists:", !!process.env.RESEND_API_KEY);
-
         const body = await request.json();
         const { name, restaurant, phone, city, message } = body;
 
@@ -19,25 +15,18 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Check if RESEND_API_KEY is configured
-        if (!process.env.RESEND_API_KEY) {
-            console.error("RESEND_API_KEY is not configured");
-            console.log("Form submission received:", { name, restaurant, phone, city, message });
-
-            // For development: Still return success but log to console
-            return NextResponse.json({
-                success: true,
-                message: "Form received (email not configured yet)"
-            });
+        const apiKey = process.env.RESEND_API_KEY;
+        const recipient = process.env.NOTIFICATION_EMAIL?.trim();
+        if (!apiKey || !recipient) {
+            return NextResponse.json({ error: "Contact delivery is unavailable." }, { status: 503 });
         }
 
-        // Initialize Resend with the API key
-        const resend = new Resend(process.env.RESEND_API_KEY);
+        const resend = new Resend(apiKey);
 
         // Send email notification using Resend
         const { data, error } = await resend.emails.send({
             from: "KOTA Contact Form <onboarding@resend.dev>",
-            to: process.env.NOTIFICATION_EMAIL || "wuyang1010@gmail.com",
+            to: recipient,
             subject: `New Demo Request from ${String(restaurant).slice(0, 120)}`,
             html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

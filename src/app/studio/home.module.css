@@ -1,0 +1,78 @@
+.context, .callTrace dt, .callTrace figcaption, .index > a > span {
+  color: var(--studio-muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.context span { padding-inline: .32rem; color: var(--studio-accent); }
+.caseIntro h2, .archiveHead h2, .contactInner h2, .setupHead h2 {
+  font-stretch: 108%;
+  font-weight: 670;
+  letter-spacing: -.059em;
+  line-height: .98;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .62rem;
+  min-height: 44px;
+  max-width: 100%;
+  font-weight: 610;
+  text-underline-offset: .23em;
+  text-decoration-thickness: 1px;
+}
+.textLink:hover { text-decoration: underline; }
+.textLink span, .setupSteps dt span { color: var(--studio-accent); font: 400 1em/1 system-ui, sans-serif; }
+.setup { padding-bottom: clamp(3rem, 5vw, 5rem); }
+.setupHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 1.5rem; padding-top: clamp(1.25rem, 2.5vw, 2.35rem); border-top: 1px solid var(--studio-rule); }
+.setupHead h2 { font-size: clamp(1.85rem, 3.2vw, 3.2rem); }
+.setupSteps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.15rem clamp(1rem,3vw,3.5rem); margin-top: clamp(.7rem,1.85vw,1.9rem); }
+.setupSteps > div { min-width: 0; }
+.setupSteps dt a { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; font-weight: 610; }
+.setupSteps dt a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.setupSteps dd code, .keys { display: inline-block; max-width: 100%; padding: .38rem .55rem; border: 1px solid var(--studio-rule); background: var(--studio-sheet); color: var(--studio-ink); font: 400 .84rem/1.55 var(--font-plex-mono),monospace; overflow-wrap: anywhere; }
+.keys kbd { font: inherit; }
+.setupSteps dd p { max-width: 39ch; margin-top: .55rem; color: var(--studio-muted); font-size: .94rem; line-height: 1.48; }
+.caseBand { background: var(--studio-sheet); border-block: 1px solid var(--studio-rule); }
+.caseInner, .contactInner { display: grid; grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr); gap: clamp(2.5rem,7.5vw,7.25rem); }
+.caseInner { padding-block: clamp(3.25rem,6.5vw,6.5rem); align-items: center; }
+.caseIntro h2, .contactInner h2 { font-size: clamp(2.9rem,4.65vw,4.8rem); }
+.caseIntro h2 { max-width: 15ch; margin-block: 1rem; }
+.caseIntro > p:not(.context), .contactLead { color: var(--studio-muted); font-size: clamp(1rem,1.3vw,1.18rem); line-height: 1.5; max-width: 42ch; }
+.caseIntro .textLink { margin-top: .65rem; }
+.caseIntro .caseTerms { margin-top: .8rem; font-size: .9rem; }
+.caseTerms a { text-decoration: underline; text-underline-offset: .2em; }
+.callTrace { min-width: 0; border-top: 1px solid var(--studio-rule); }
+.callTrace dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.callTrace dl > div { min-width: 0; padding-block: 1.15rem 1.45rem; }
+.callTrace dl > div + div { padding-inline-start: clamp(1rem,2.75vw,2.8rem); border-left: 1px solid var(--studio-rule); }
+.callTrace dt { min-height: 2.9em; }
+.callTrace dd { margin-top: .45rem; font: 500 clamp(2.4rem,4.6vw,4.7rem)/1 var(--font-plex-mono), monospace; letter-spacing: -.08em; }
+.callTrace dl > div + div dd { color: var(--studio-accent); }
+.callTrace figcaption { border-top: 1px solid var(--studio-rule); padding-top: .7rem; font-size: .8rem; }
+.archive { padding-block: clamp(3.25rem,6.1vw,6.1rem); }
+.archiveHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .55rem 2rem; margin-bottom: 1.5rem; }
+.archiveHead h2 { font-size: clamp(2.35rem,3.4vw,3.7rem); }
+.index { border-top: 1px solid var(--studio-rule); }
+.index > a { display: grid; grid-template-columns: minmax(8rem,.28fr) minmax(0,1fr) auto; align-items: baseline; column-gap: 1.6rem; padding-block: clamp(1.1rem,2vw,1.65rem); border-bottom: 1px solid var(--studio-rule); }
+.index strong { font-weight: 520; font-size: clamp(1.35rem,2.15vw,2.1rem); letter-spacing: -.037em; line-height: 1.17; }
+.index a:hover strong { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.index b { color: var(--studio-accent); font: 400 1.3rem/1 system-ui,sans-serif; }
+.inspector { margin-top: .85rem; }
+.inspector summary { cursor: pointer; padding-block: .75rem; width: fit-content; font-size: .94rem; }
+.inspector[open] summary { margin-bottom: .7rem; }
+.contact { background: var(--studio-sheet); border-top: 1px solid var(--studio-rule); }
+.contactInner { padding-block: clamp(3rem,6.2vw,6rem); }
+.contactInner > * { min-width: 0; }
+.contactInner h2 { margin-block: 1rem; }
+.contactLead { margin-bottom: .55rem; }
+.process { max-width: 37ch; color: var(--studio-muted); margin-top: 1.65rem; line-height: 1.48; }
+@media (max-width: 47rem) {
+  .setupSteps, .caseInner, .contactInner { grid-template-columns: minmax(0,1fr); }
+  .setupSteps { gap: .8rem; }
+  .caseInner, .contactInner { gap: 1.9rem; }
+  .caseIntro h2, .contactInner h2 { font-size: clamp(2.65rem,9vw,4.1rem); }
+  .callTrace dd { font-size: clamp(2.6rem,10vw,4rem); }
+  .index > a { grid-template-columns: minmax(0,1fr) auto; gap: .32rem .75rem; }
+  .index > a > span { grid-column: 1 / -1; }
+  .process { margin-top: .95rem; }
+}

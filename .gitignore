@@ -41,3 +41,4 @@ next-env.d.ts
 
 # private Claude Code instructions
 CLAUDE.local.md
+/output/

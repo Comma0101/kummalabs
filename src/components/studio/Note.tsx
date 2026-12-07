@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { STUDIO_URL } from "@/lib/studio-site";
+import { STUDIO_AUTHOR, STUDIO_URL } from "@/lib/studio-site";
 import { DIAGNOSTIC } from "@/lib/studio-offer";
 import { formatNoteDate, getNote, notePath } from "@/lib/studio-notes";
 
@@ -28,13 +28,13 @@ export function NoteShell({ slug, record, children }: { slug: string; record: Re
     description: note.summary,
     datePublished: note.date,
     mainEntityOfPage: `${STUDIO_URL}${notePath(slug)}`,
-    author: { "@type": "Person", name: "Yang Wu" },
+    author: { "@type": "Person", name: STUDIO_AUTHOR },
     publisher: { "@type": "Organization", name: "KummaLabs", url: STUDIO_URL },
   };
 
   return (
-    <article>
-      <header className="mx-auto max-w-[88rem] px-4 pb-12 pt-14 sm:px-6 lg:pt-20">
+    <article className="[overflow-wrap:anywhere]">
+      <header className="studio-wrap pb-12 pt-14 lg:pt-20">
         <p className="text-[15px] text-graphite">
           <Link href="/notes" className="link">
             Notes
@@ -45,7 +45,7 @@ export function NoteShell({ slug, record, children }: { slug: string; record: Re
       </header>
 
       <div className="border-t border-ink">
-        <div className="mx-auto grid max-w-[88rem] grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 px-4 py-12 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <div className="studio-wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 py-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
           <aside aria-label="About this note" className="lg:sticky lg:top-8 lg:self-start">
             <dl className="space-y-5 border-l-2 border-ink pl-5 text-[15px]">
               <div>
@@ -62,25 +62,25 @@ export function NoteShell({ slug, record, children }: { slug: string; record: Re
               ))}
             </dl>
           </aside>
-          <div className="note-body">{children}</div>
+          <div className="note-body min-w-0">{children}</div>
         </div>
       </div>
 
-      <section className="border-t border-rule bg-ink text-paper">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className="border-t border-rule bg-sheet text-ink">
+        <div className="studio-wrap flex flex-col gap-6 py-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <h2 className="display text-3xl">Want this checked on your agent?</h2>
-            <p className="mt-4 text-lg leading-relaxed text-paper/80">
+            <p className="mt-4 text-lg leading-relaxed text-graphite">
               An integration diagnostic is {DIAGNOSTIC.price}, fixed. You get a written report with the evidence for each
               finding within {DIAGNOSTIC.deliveryDays} business days of access being ready. For several tools,
-              see the <Link href="/services/agent-audit" className="link text-paper">AI agent audit</Link>.
+              see the <Link href="/services/agent-audit" className="link">AI agent audit</Link>.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className="rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90">
+            <Link href="/#brief" className="studio-button">
               Describe your project
             </Link>
-            <Link href="/work/sample-diagnostic" className="link text-paper">
+            <Link href="/work/sample-diagnostic" className="link">
               Read a sample report
             </Link>
           </div>

@@ -1,0 +1,116 @@
+$ python3 install.py
+Shuimo setup. Nothing is changed until you say yes, and uninstalling puts everything back.
+
+Will be installed:
+  waybar     The bar. Your Waybar configuration is replaced by Shuimo's.
+  rofi       The launcher. Your Rofi configuration is replaced by Shuimo's.
+  swaync     Notifications. Your SwayNC configuration and style are replaced by Shuimo's.
+  hyprlock   The lock screen. Your Hyprlock configuration is replaced by Shuimo's.
+  wlogout    The power menu. wlogout gets Shuimo's style.
+  hyprland   The window look: border, gaps, shadow and motion, through one marked block in hyprland.lua.
+  keys       One shortcut that opens the sheet of everything Shuimo can do.
+  apps       Applications follow the look through the desktop's light/dark preference.
+  kitty      Kitty terminals in the colours of the look.
+  fcitx5     The input-method popup (Fcitx5's candidate box) in the look.
+
+Left out on this machine:
+  alacritty  Alacritty is not installed.
+
+The writing desk, the colour looks and the paintings are always installed.
+
+What changes:
+Create  /home/lin/.local/share/shuimo/current
+Create  /home/lin/.local/share/shuimo/appearance
+Create  /home/lin/.local/share/shuimo/waybar.css
+Create  /home/lin/.local/share/applications/shuimo-writing-desk.desktop
+Create  /home/lin/.config/hypr/hyprlock.conf
+Create  /home/lin/.config/kitty/shuimo-colors.conf
+Edit    /home/lin/.config/kitty/kitty.conf
+Create  /home/lin/.config/rofi/config.rasi
+Create  /home/lin/.config/swaync/config.json
+Create  /home/lin/.config/swaync/style.css
+Replace /home/lin/.config/waybar/config
+Replace /home/lin/.config/waybar/style.css
+Create  /home/lin/.config/wlogout/style.css
+Create  /home/lin/.config/hypr/shuimo-look.lua
+Create  /home/lin/.config/hypr/shuimo-keys.lua
+Edit    /home/lin/.config/hypr/hyprland.lua
+Create  /home/lin/.local/share/fcitx5/themes/shuimo/theme.conf
+Create  /home/lin/.local/share/fcitx5/themes/shuimo/look
+Edit    /home/lin/.config/fcitx5/conf/classicui.conf
+Set     the light/dark preference to prefer-light (now default). It follows the colour look; uninstalling gives your value back.
+Shortcut sheet: Super + /. Press it to see what Shuimo can do.
+Set     the input-method popup theme to Shuimo (now default). It follows the colour look; uninstalling gives your theme back.
+
+Install? [y/N] 
+Nothing was changed.
+To leave parts out, name them: python3 install.py --without hyprlock,wlogout
+To choose every part yourself: python3 install.py plan --activate waybar,rofi
+
+$ python3 install.py --yes
+Shuimo setup. Nothing is changed until you say yes, and uninstalling puts everything back.
+
+Will be installed:
+  waybar     The bar. Your Waybar configuration is replaced by Shuimo's.
+  rofi       The launcher. Your Rofi configuration is replaced by Shuimo's.
+  swaync     Notifications. Your SwayNC configuration and style are replaced by Shuimo's.
+  hyprlock   The lock screen. Your Hyprlock configuration is replaced by Shuimo's.
+  wlogout    The power menu. wlogout gets Shuimo's style.
+  hyprland   The window look: border, gaps, shadow and motion, through one marked block in hyprland.lua.
+  keys       One shortcut that opens the sheet of everything Shuimo can do.
+  apps       Applications follow the look through the desktop's light/dark preference.
+  kitty      Kitty terminals in the colours of the look.
+  fcitx5     The input-method popup (Fcitx5's candidate box) in the look.
+
+Left out on this machine:
+  alacritty  Alacritty is not installed.
+
+The writing desk, the colour looks and the paintings are always installed.
+
+What changes:
+Create  /home/lin/.local/share/shuimo/current
+Create  /home/lin/.local/share/shuimo/appearance
+Create  /home/lin/.local/share/shuimo/waybar.css
+Create  /home/lin/.local/share/applications/shuimo-writing-desk.desktop
+Create  /home/lin/.config/hypr/hyprlock.conf
+Create  /home/lin/.config/kitty/shuimo-colors.conf
+Edit    /home/lin/.config/kitty/kitty.conf
+Create  /home/lin/.config/rofi/config.rasi
+Create  /home/lin/.config/swaync/config.json
+Create  /home/lin/.config/swaync/style.css
+Replace /home/lin/.config/waybar/config
+Replace /home/lin/.config/waybar/style.css
+Create  /home/lin/.config/wlogout/style.css
+Create  /home/lin/.config/hypr/shuimo-look.lua
+Create  /home/lin/.config/hypr/shuimo-keys.lua
+Edit    /home/lin/.config/hypr/hyprland.lua
+Create  /home/lin/.local/share/fcitx5/themes/shuimo/theme.conf
+Create  /home/lin/.local/share/fcitx5/themes/shuimo/look
+Edit    /home/lin/.config/fcitx5/conf/classicui.conf
+Set     the light/dark preference to prefer-light (now default). It follows the colour look; uninstalling gives your value back.
+Shortcut sheet: Super + /. Press it to see what Shuimo can do.
+Set     the input-method popup theme to Shuimo (now default). It follows the colour look; uninstalling gives your theme back.
+Applications now get: light/dark preference prefer-light, GTK theme Adwaita.
+Fcitx5 is running and shows the popup theme now.
+Installed Shuimo. Open /home/lin/.local/share/shuimo/current/tools/workspace-view or choose Shuimo Writing Desk.
+Desktop integrations take effect the next time their applications start.
+Restore with: python3 /home/lin/.local/share/shuimo/current/manage.py uninstall
+Original configurations are recorded in: /home/lin/.local/state/shuimo/install.json
+
+$ python3 install.py status
+Installed release: 00217de1a4bc
+Desktop components: apps, fcitx5, hyprland, hyprlock, keys, kitty, rofi, swaync, waybar, wlogout
+Desk: /home/lin/.local/share/shuimo/current/tools/workspace-view
+Restore record: /home/lin/.local/state/shuimo/install.json
+Shortcut sheet: Super + /
+Applications: the light/dark preference follows the colour look; before installing it was not set.
+Applications: the GTK theme follows the colour look; before installing it was not set.
+Input-method popup: Shuimo's theme follows the colour look; before installing the theme was default.
+
+$ python3 install.py uninstall
+Restored the light/dark preference: not set, as before.
+Restored the GTK theme: not set, as before.
+Wallpaper: Your wallpaper program shows its own picture again.
+Restored pre-Shuimo desktop files.
+
+# After uninstalling, hyprland.lua was compared with the copy made before the setup: identical.

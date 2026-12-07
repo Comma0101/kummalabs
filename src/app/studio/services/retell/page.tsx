@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AUDIT, CREDIT_DAYS, DIAGNOSTIC } from "@/lib/studio-offer";
 import { notePath } from "@/lib/studio-notes";
+import { EngagementIntro } from "../Engagement";
+import styles from "../services.module.css";
 
 export const metadata: Metadata = {
   title: "Retell AI integration: the backend your voice agent calls",
@@ -57,11 +59,11 @@ const built: { term: string; detail: string; link?: { href: string; label: strin
   },
 ];
 
-const notDone = [
-  "Tested this agent on live phone calls. So far it has run in typed conversations in Retell’s playground.",
-  "Built a Conversation Flow agent. Ours is a single prompt with custom functions.",
-  "Connected a calendar, a CRM, or call transfer on Retell.",
-  "Delivered a Retell agent for a paying client.",
+const limits = [
+  "This system has run in typed conversations in Retell’s playground. Live phone testing is still pending.",
+  "It uses a single prompt with custom functions. A Conversation Flow agent needs separate testing.",
+  "Calendar writes, CRM connections and call transfer are outside this tested example.",
+  "The Retell system is a studio demonstration. It has yet to run as a paid client deployment.",
 ];
 
 const fits: { text: string; href?: string }[] = [
@@ -76,138 +78,64 @@ const fits: { text: string; href?: string }[] = [
 export default function RetellService() {
   return (
     <>
-      <header className="mx-auto max-w-[88rem] px-4 pb-14 pt-14 sm:px-6 lg:pt-20">
-        <p className="text-[15px] text-graphite">For teams building on Retell AI</p>
-        <h1 className="display mt-3 max-w-4xl text-[2.3rem] sm:text-6xl">The code behind your Retell agent</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-graphite">
-          Custom functions, webhooks, and the database writes behind them: built, tested for the cases where calls
-          repeat or fail, and handed over. We work on the server your agent calls. The conversation design stays with
-          you.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="/#brief" className="rounded-full bg-ink px-5 py-3 font-semibold text-paper hover:bg-ink/90">
-            Describe your project
-          </Link>
-          <Link href="/work/sample-diagnostic" className="link font-semibold">
-            Read a sample report
-          </Link>
-        </div>
-      </header>
+      <EngagementIntro
+        title="Retell integrations"
+        lead="When a caller asks a voice agent to look something up or place an order, a piece of code has to do it. I build and test that part in your accounts. Your team keeps the conversation design."
+        terms={[
+          { label: "Diagnostic", value: DIAGNOSTIC.price },
+          { label: "Scope", value: "One call flow and one target system" },
+        ]}
+        action={{ href: "/#brief", label: "Describe your project" }}
+        secondary={{ href: "/work/sample-diagnostic", label: "Read a sample report" }}
+      />
 
-      <section className="border-t border-ink bg-sheet">
-        <div className="mx-auto max-w-[88rem] px-4 py-16 sm:px-6">
-          <h2 className="display text-3xl">What we have built and tested on Retell</h2>
-          <p className="mt-4 max-w-prose leading-relaxed text-graphite">
-            One agent of our own: a phone-ordering line for a fictional restaurant. The source is public, and each row
-            links to the part it describes.
-          </p>
-          <dl className="mt-10 border-t border-ink">
-            {built.map(({ term, detail, link }) => (
-              <div key={term} className="grid gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-[18rem_1fr]">
-                <dt className="font-bold">{term}</dt>
-                <dd className="max-w-prose leading-relaxed text-graphite">
-                  {detail}{" "}
-                  {link &&
-                    (link.href.startsWith("/") ? (
-                      <Link href={link.href} className="link whitespace-nowrap text-ink">
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <a href={link.href} className="link whitespace-nowrap text-ink">
-                        {link.label}
-                      </a>
-                    ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 max-w-prose leading-relaxed text-graphite">
-            How it was tested: an automated suite that includes a real Postgres, and typed conversations in Retell’s
-            playground against the deployed server.
-          </p>
-        </div>
-      </section>
-
-      <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
-          <h2 className="display text-3xl">What we have not done on Retell</h2>
-          <div className="max-w-prose">
-            <ul className="space-y-3">
-              {notDone.map((item) => (
-                <li key={item} className="grid grid-cols-[1.25rem_1fr] gap-x-3 leading-relaxed">
-                  <span className="mt-[0.7rem] h-0.5 w-3 bg-graphite/60" aria-hidden />
-                  <span>{item}</span>
-                </li>
+      <div className={styles.shell}>
+        <section className={styles.detailsSpread} aria-labelledby="retell-code">
+          <h2 id="retell-code" className={styles.sectionTitle}>The tested system</h2>
+          <div className={styles.termsCopy}>
+            <p className={styles.largeCopy}>I built a phone-ordering agent for a fictional restaurant. Its source and test records are public.</p>
+            <dl className={styles.checkList}>
+              {built.map(({ term, detail, link }) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>
+                    {detail}{" "}
+                    {link && (
+                      link.href.startsWith("/")
+                        ? <Link href={link.href} className="link">{link.label}</Link>
+                        : <a href={link.href} className="link">{link.label}</a>
+                    )}
+                  </dd>
+                </div>
               ))}
-            </ul>
-            <p className="mt-6 leading-relaxed text-graphite">
-              If your project needs one of these, the written scope says so. Either you keep that part, or we price the
-              time to learn it and you decide.
-            </p>
+            </dl>
+            <p>The test suite includes a real Postgres database. I also ran typed conversations against the deployed server in Retell’s playground.</p>
+            <details className={styles.limitDetails}>
+              <summary>Limits of this example</summary>
+              {limits.map((item) => <p key={item}>{item}</p>)}
+              <p>If your project needs one of these pieces, we’ll agree in writing on the work and who takes it on.</p>
+            </details>
           </div>
-        </div>
-      </section>
-
-      <section className="border-t border-rule bg-sheet">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
-          <h2 className="display text-3xl">Problems this fits</h2>
-          <ul className="max-w-prose space-y-3">
+        </section>
+        <section className={styles.detailsSpread} aria-labelledby="retell-fits">
+          <h2 id="retell-fits" className={styles.sectionTitle}>Calls I can trace</h2>
+          <ul className={styles.plainList}>
             {fits.map(({ text, href }) => (
-              <li key={text} className="grid grid-cols-[1.25rem_1fr] gap-x-3 leading-relaxed">
-                <span className="mt-[0.7rem] h-0.5 w-3 bg-graphite/60" aria-hidden />
-                <span>
-                  {text}{" "}
-                  {href && (
-                    <Link href={href} className="link whitespace-nowrap">
-                      Read the note
-                    </Link>
-                  )}
-                </span>
+              <li key={text}>
+                {text}{" "}{href && <Link href={href} className="link">Read the note</Link>}
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
-          <h2 className="display text-3xl">How to start</h2>
-          <div className="max-w-prose space-y-4 leading-relaxed">
-            <p>
-              With an {DIAGNOSTIC.name.toLowerCase()}: {DIAGNOSTIC.price} fixed, paid up front. We test one agent and
-              the system it writes to, against your own test data, and you get a written report within{" "}
-              {DIAGNOSTIC.deliveryDays} business days of access being ready. For the whole agent, an{" "}
-              {AUDIT.name.toLowerCase()} is {AUDIT.price}: up to {AUDIT.maxFlows} of its tools or integrations, plus
-              endpoint security checks, in {AUDIT.deliveryDays} business days. Either fee is credited toward a build that
-              starts within {CREDIT_DAYS} days.
-            </p>
-            <p className="text-graphite">
-              If the right answer is to leave it alone, or to use something Retell already provides, the report says
-              that.
-            </p>
-            <p>
-              <Link href="/services/integration#pricing" className="link font-semibold">
-                What each one covers, and prices
-              </Link>
-            </p>
+        </section>
+        <section className={styles.detailsSpread} aria-labelledby="retell-price">
+          <h2 id="retell-price" className={styles.sectionTitle}>Working together</h2>
+          <div className={styles.termsCopy}>
+            <p>The <Link href="/services/integration" className="link">integration diagnostic</Link> covers one agent and one target system. The fixed fee is {DIAGNOSTIC.price}, paid up front. I send the report within {DIAGNOSTIC.deliveryDays} business days of receiving test access.</p>
+            <p>The <Link href="/services/agent-audit" className="link">agent audit</Link> covers up to {AUDIT.maxFlows} tool connections and checks access to their endpoints. It costs {AUDIT.price} and takes {AUDIT.deliveryDays} business days. Either fee credits toward a build starting within {CREDIT_DAYS} days.</p>
+            <Link href="/#brief" className={styles.textLink}>Describe your project <span aria-hidden="true">↗</span></Link>
           </div>
-        </div>
-      </section>
-
-      <section className="border-t border-rule bg-ink text-paper">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl">
-            <h2 className="display text-3xl">Tell us what your agent does today</h2>
-            <p className="mt-4 text-lg leading-relaxed text-paper/80">
-              And where it goes wrong. You’ll get questions or a written scope back.
-            </p>
-            <p className="mt-4 text-[14px] text-paper/60">KummaLabs is independent and is not affiliated with Retell AI.</p>
-          </div>
-          <Link href="/#brief" className="self-start rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90 lg:self-auto">
-            Describe your project
-          </Link>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

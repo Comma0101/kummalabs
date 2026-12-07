@@ -159,12 +159,11 @@ AGENT: Sorry, mango pudding isn’t on the menu. We have appetizers, mains, nood
         AGENT: 有牛肉炒面和扬州炒饭，都是“面和饭”这一栏的。您想点哪个？
       </Recorded>
       <p>
-        In English: “We have beef chow mein and Yangzhou fried rice, both under noodles and rice. Which would you
-        like?” A right answer, by the long way round. We fixed the search and pinned it with a test.
+        The full menu gave the agent the two dishes it needed. The fix lets it find the noodles and rice section directly.
       </p>
       <Code file="src/lib/demo-order/engine.ts">{`// A single Chinese character is a meaningful search word ("面", "饭"); a single Latin letter is not.
 const CJK = /\\p{Script=Han}/u;`}</Code>
-      <Code file="tests/demo-order.test.mjs">{`assert.deepEqual(searchMenu("面 饭").map((i) => i.id).sort(), ["beef-chow-mein", "yangzhou-fried-rice"]);`}</Code>
+      <Code file="src/lib/demo-order/engine.ts" caption="The same search also matches the Chinese section names.">{`  "Noodles and rice": "面 饭 主食",`}</Code>
 
       <h2>Check your own agent</h2>
       <ul>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import styles from "../work.module.css";
 import { KOTA_URL } from "@/lib/studio-site";
 
 export const metadata: Metadata = {
@@ -31,18 +32,13 @@ const stack = [
 
 export default function KotaCaseStudy() {
   return (
-    <article>
-      <header className="mx-auto max-w-[88rem] px-4 pb-14 pt-14 sm:px-6 lg:pt-20">
-        <p className="text-[15px] text-graphite">Case study</p>
-        <h1 className="display mt-3 max-w-4xl text-[2.4rem] sm:text-6xl">
-          KOTA: restaurant phone calls in, confirmed orders out. In English and 中文.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-graphite">
-          A real-time voice agent that answers the call, takes the order against the restaurant’s
-          own menu data, records it, and confirms it to the caller.
-        </p>
-        <div className="mt-8 max-w-2xl rounded-md border border-hold/40 bg-hold-soft px-4 py-3 leading-relaxed">
-          <span className="font-semibold">Status: </span>KOTA began as a paid project under the
+    <article className={styles.casePage}>
+      <header className={`studio-wrap ${styles.documentHead}`}>
+        <p className={styles.documentCrumb}><Link href="/work">Work</Link> <span aria-hidden="true">/</span> Case study</p>
+        <h1>KOTA phone ordering</h1>
+        <p className={styles.documentLead}>A restaurant caller can order in English or Mandarin. KOTA checks the menu, writes the order to the restaurant’s database, and texts the caller a confirmation.</p>
+        <div className={styles.documentStatus}>
+          KOTA began as a paid project under the
           name Serviio. We built the first working version for a US restaurant point-of-sale
           company, which we don’t name. The code has been reworked since, and this page describes
           the current version, tested against real restaurant menus (combos, required options,
@@ -52,7 +48,7 @@ export default function KotaCaseStudy() {
       </header>
 
       <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="studio-wrap grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
           <h2 className="display text-3xl">The problem</h2>
           <p className="max-w-prose text-lg leading-relaxed">
             Restaurants take phone orders at the moments staff are busiest. Many serve
@@ -63,7 +59,7 @@ export default function KotaCaseStudy() {
       </section>
 
       <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="studio-wrap grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
           <h2 className="display text-3xl">What it does</h2>
           <p className="max-w-prose text-lg leading-relaxed">
             The caller presses 1 for English or 2 for Chinese. The agent answers menu questions
@@ -76,7 +72,7 @@ export default function KotaCaseStudy() {
       </section>
 
       <section className="border-t border-rule bg-sheet">
-        <div className="mx-auto max-w-[88rem] px-4 py-16 sm:px-6">
+        <div className="studio-wrap py-16">
           <h2 className="display text-3xl">How a call becomes an order</h2>
           <ol className="mt-10 divide-y divide-rule border-y border-rule">
             {flow.map(([step, how], i) => (
@@ -93,7 +89,7 @@ export default function KotaCaseStudy() {
       </section>
 
       <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+        <div className="studio-wrap grid gap-12 py-16 lg:grid-cols-2">
           <div>
             <h2 className="display text-3xl">Engineering decisions</h2>
             <div className="mt-8 space-y-7">
@@ -166,23 +162,23 @@ export default function KotaCaseStudy() {
         </div>
       </section>
 
-      <section className="border-t border-rule bg-ink text-paper">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className={styles.caseFooter}>
+        <div className="studio-wrap flex flex-col gap-6 py-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <h2 className="display text-3xl">Have a process like this?</h2>
-            <p className="mt-4 text-lg leading-relaxed text-paper/80">
+            <p className="mt-4 text-lg leading-relaxed text-graphite">
               Phone, inbox, leads, or documents: tell us what happens today and what a good result
               looks like.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/#brief" className="rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90">
+            <Link href="/#brief" className={styles.caseButton}>
             Describe your project
           </Link>
-            <a href="/KummaLabs-KOTA-case-study.pdf" className="link text-paper">
+            <a href="/KummaLabs-KOTA-case-study.pdf" className="link">
               Download the one-page PDF
             </a>
-            <a href={KOTA_URL} className="link text-paper/80">
+            <a href={KOTA_URL} className="link">
               KOTA product site
             </a>
           </div>

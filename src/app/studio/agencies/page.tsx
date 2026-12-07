@@ -1,146 +1,81 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STUDIO_AUTHOR } from "@/lib/studio-site";
 import { REPLY_DAYS } from "@/lib/studio-offer";
+import { EngagementIntro } from "../services/Engagement";
+import styles from "../services/services.module.css";
 
 export const metadata: Metadata = {
-  title: "For agencies: project-based engineering delivery",
-  description:
-    "KummaLabs takes on scoped engineering work for agencies that sell AI agents and automations: the code behind an agent, integrations, failure-case testing, and Mandarin conversation flows, with documentation and handover.",
+  title: "Engineering for agencies",
+  description: `Hire ${STUDIO_AUTHOR} for a defined piece of an agency project. Your team owns the client relationship and reviews the code, tests and handover in your repository.`,
   alternates: { canonical: "/agencies" },
 };
 
-const handOver = [
-  ["The code your agent calls", "Custom functions and webhook endpoints that look things up or write records in a CRM, calendar, database, or messaging service, with duplicate and failure handling."],
-  ["A failure-case test pass", "We run scripted failure cases against an agent you’ve built and return a written list of what broke, with evidence and proposed fixes."],
-  ["Document extraction with checks", "Turning PDFs or photos into structured records, with validation that removes what the source doesn’t support."],
-  ["Mandarin conversation flows", "Conversation design in Mandarin and test calls by a native speaker, for agents that serve Chinese-speaking callers."],
-];
-
-const questions = [
-  {
-    q: "Which platforms do you work on?",
-    a: "We write the code your platform calls, so the work fits any platform that can call a webhook or an API. On Retell we have built and tested the backend for one agent of our own, and it has not yet run on live calls. We have not delivered client agents on Retell, Vapi, Make, n8n, or GoHighLevel. If a project needs configuration inside one of them, you keep that part, or we scope the time to learn it and say so in writing.",
-  },
-  {
-    q: "How is the work scoped and reviewed?",
-    a: "You send the requirement. We reply with a written scope: deliverables, exclusions, acceptance tests, milestones, and a fixed price. You review each milestone against the acceptance tests before your client sees anything.",
-  },
-  {
-    q: "Who talks to my client?",
-    a: "You do. We work behind you and join a client call only if you ask us to.",
-  },
-  {
-    q: "What do I receive?",
-    a: "Source code in your repository or your client’s, the tests and how to run them, setup notes, and a sample of the action log. Ownership of the work and any reusable parts is written into the scope.",
-  },
-  {
-    q: "What availability can you commit to?",
-    a: `KummaLabs is one engineer. Work is asynchronous, with replies within ${REPLY_DAYS} business days and delivery dates agreed per milestone. We don’t offer on-call or round-the-clock support, and we’d rather tell you that now.`,
-  },
-  {
-    q: "Have you done this for an agency before?",
-    a: "Not yet. What we can show is the same kind of work in our own systems, including a diagnostic that found real defects in one of them.",
-  },
+const commissions = [
+  ["Integrations", "The code behind a call or a form. Read a record, make the agreed change and handle a repeated or failed request."],
+  ["Failure testing", "Give me an existing agent and a few outcomes you need it to get right. I return the test results, the findings and proposed repairs."],
+  ["Document extraction", "Turn PDFs or photos into records and flag fields that need someone to check the source."],
+  ["Mandarin call flows", "Conversation design and test calls by a native speaker for agents that handle Mandarin calls."],
 ];
 
 export default function Agencies() {
   return (
     <>
-      <header className="mx-auto max-w-[88rem] px-4 pb-14 pt-14 sm:px-6 lg:pt-20">
-        <p className="text-[15px] text-graphite">For agencies</p>
-        <h1 className="display mt-3 max-w-4xl text-[2.3rem] sm:text-6xl">
-          You sell the solution. We deliver the engineering piece.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-graphite">
-          Project-based delivery for agencies that sell AI agents and automations: one scoped piece
-          at a time, with acceptance tests, documentation, and a handover to your team.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="/#brief" className="rounded-full bg-ink px-5 py-3 font-semibold text-paper hover:bg-ink/90">
-            Send a requirement
-          </Link>
-          <Link href="/work/sample-diagnostic" className="link font-semibold">
-            Read a sample diagnostic report
-          </Link>
-        </div>
-      </header>
-
-      <section className="border-t border-rule bg-sheet">
-        <div className="mx-auto max-w-[88rem] px-4 py-16 sm:px-6">
-          <h2 className="display text-3xl">What you can hand over</h2>
-          <dl className="mt-10 border-t border-ink">
-            {handOver.map(([term, detail]) => (
-              <div key={term} className="grid gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-[18rem_1fr]">
-                <dt className="font-bold">{term}</dt>
-                <dd className="max-w-prose leading-relaxed text-graphite">{detail}</dd>
+      <EngagementIntro
+        title="Engineering for agencies"
+        lead="You manage the client. I take on an agreed piece of the build, put the code in your repository and walk your team through it. I join a client call when you invite me."
+        terms={[
+          { label: "Contact", value: `${STUDIO_AUTHOR}, engineer` },
+          { label: "Engagement", value: "Fixed price per agreed milestone" },
+          { label: "First reply", value: `Within ${REPLY_DAYS} business days` },
+        ]}
+        action={{ href: "/#brief", label: "Send a requirement" }}
+        secondary={{ href: "/work/sample-diagnostic", label: "Read a sample diagnostic report" }}
+      />
+      <div className={styles.shell}>
+        <section className={styles.detailsSpread} aria-labelledby="agency-commissions">
+          <h2 id="agency-commissions" className={styles.sectionTitle}>Work I can take on</h2>
+          <dl className={styles.checkList}>
+            {commissions.map(([name, body]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{body}</dd>
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      <section className="border-t border-rule">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
-          <h2 className="display text-3xl">The evidence</h2>
-          <ul className="max-w-prose space-y-5 leading-relaxed">
-            <li>
-              <Link href="/work/sample-diagnostic" className="link font-semibold">
-                A sample diagnostic report
-              </Link>
-              : five findings in a phone-order flow. Three are published in full, each with
-              reproduced evidence, a proposed fix, and an acceptance test.
-            </li>
-            <li>
-              <Link href="/work/menu-validation" className="link font-semibold">
-                A recorded validation run
-              </Link>
-              : the real output of a document validation step on a synthetic input.
-            </li>
-            <li>
-              <Link href="/services/retell" className="link font-semibold">
-                The backend for a Retell agent
-              </Link>
-              : signed function calls, ordering rules in code, and writes that stay correct when a call is repeated.
-              Public source, with what has and has not been tested.
-            </li>
-            <li>
-              <Link href="/work/kota" className="link font-semibold">
-                KOTA
-              </Link>
-              : a bilingual phone-ordering agent that began as a paid project, with typed tool calls
-              against a database and 111 passing tests.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="border-t border-rule bg-sheet">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
-          <h2 className="display text-3xl">Questions agencies ask</h2>
-          <dl className="max-w-prose space-y-8">
-            {questions.map(({ q, a }) => (
-              <div key={q}>
-                <dt className="text-lg font-bold">{q}</dt>
-                <dd className="mt-2 leading-relaxed text-graphite">{a}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="border-t border-rule bg-ink text-paper">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl">
-            <h2 className="display text-3xl">Have a piece you’d hand over?</h2>
-            <p className="mt-4 text-lg leading-relaxed text-paper/80">
-              Send the requirement as you have it. You’ll get questions or a written scope back.
-            </p>
+        </section>
+        <section className={styles.detailsSpread} aria-labelledby="agency-terms">
+          <h2 id="agency-terms" className={styles.sectionTitle}>The arrangement</h2>
+          <div className={styles.termsCopy}>
+            <p className={styles.largeCopy}>Send the requirement as your client gave it to you. I’ll come back with questions or a written scope.</p>
+            <details>
+              <summary>Review and handover</summary>
+              <p>We agree on the deliverables, exclusions, tests, dates and price in writing. You run the acceptance tests before showing each milestone to your client. You receive source in your repository or your client’s, the test instructions, setup notes and a sample action log. The scope spells out ownership and any reusable parts.</p>
+            </details>
+            <details>
+              <summary>Platform experience</summary>
+              <p>I write the code a platform calls through a webhook or API. My own Retell backend has run in typed tests, with live-call testing still pending. I have yet to deliver a client agent on Retell, Vapi, Make, n8n or GoHighLevel. If your platform needs configuration, we agree who handles it and price any learning time up front.</p>
+            </details>
+            <details>
+              <summary>Availability and references</summary>
+              <p>KummaLabs is a one-engineer studio. I work asynchronously, reply within {REPLY_DAYS} business days and agree to dates per milestone. Around-the-clock support is outside that arrangement.</p>
+              <p>This would be my first agency engagement. KOTA began as a paid project for a US restaurant point-of-sale company. The case study and the internal diagnostic below show the work you can inspect today.</p>
+            </details>
           </div>
-          <Link href="/#brief" className="self-start rounded-full bg-paper px-5 py-3 font-semibold text-ink hover:bg-paper/90 lg:self-auto">
-            Send a requirement
-          </Link>
+        </section>
+        <section className={styles.directory} aria-labelledby="agency-samples">
+          <h2 id="agency-samples" className={styles.sectionTitle}>Work you can inspect</h2>
+          <ul>
+            <li><Link href="/work/sample-diagnostic" className={styles.textLink}>The order-flow diagnostic <span aria-hidden="true">→</span></Link><p>Five findings in one phone-order flow. Three appear in full, with recorded evidence and an acceptance test.</p></li>
+            <li><Link href="/work/menu-validation" className={styles.textLink}>A recorded menu check <span aria-hidden="true">→</span></Link><p>The actual output from checking one synthetic menu.</p></li>
+            <li><Link href="/services/retell" className={styles.textLink}>A Retell backend <span aria-hidden="true">→</span></Link><p>Signed calls, ordering rules and a database that can receive the same call twice.</p></li>
+            <li><Link href="/work/kota" className={styles.textLink}>KOTA <span aria-hidden="true">→</span></Link><p>Phone ordering in English and Mandarin, from the menu lookup to a confirmed record.</p></li>
+          </ul>
+        </section>
+        <div className={styles.related}>
+          <Link href="/#brief" className={styles.textLink}>Send a requirement <span aria-hidden="true">↗</span></Link>
         </div>
-      </section>
+      </div>
     </>
   );
 }

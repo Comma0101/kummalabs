@@ -2,11 +2,13 @@
 
 import { useEffect } from "react";
 import { readFirstTouch } from "@/lib/first-touch";
+import { recordStudioLink } from "@/lib/studio-events";
 
-/** Records the first page of a visit so a later project brief can say where its sender arrived. Renders nothing. */
 export function FirstTouch() {
   useEffect(() => {
     readFirstTouch();
+    document.addEventListener("click", recordStudioLink, true);
+    return () => document.removeEventListener("click", recordStudioLink, true);
   }, []);
   return null;
 }

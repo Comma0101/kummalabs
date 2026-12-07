@@ -4,10 +4,26 @@
 
 /* KummaLabs studio pages only. KOTA pages use src/app/globals.css. */
 :root {
-  color-scheme: light;
-  --studio-paper: #f4f5f0;
-  --studio-ink: #18233a;
-  --studio-rule: #d5d8d0;
+  color-scheme: dark;
+  --studio-paper-rgb: 15 17 22;
+  --studio-sheet-rgb: 25 28 36;
+  --studio-ink-rgb: 242 244 250;
+  --studio-muted-rgb: 176 183 199;
+  --studio-rule-rgb: 64 70 85;
+  --studio-accent-rgb: 155 176 255;
+  --studio-paper: rgb(var(--studio-paper-rgb));
+  --studio-sheet: rgb(var(--studio-sheet-rgb));
+  --studio-ink: rgb(var(--studio-ink-rgb));
+  --studio-muted: rgb(var(--studio-muted-rgb));
+  --studio-rule: rgb(var(--studio-rule-rgb));
+  --studio-accent: rgb(var(--studio-accent-rgb));
+  --studio-action: #3959e8;
+  --studio-on-action: #fff;
+  --studio-control-edge: #788297;
+  --studio-stage: #304bd4;
+  --studio-stage-ink: #0b174b;
+  --studio-on-stage: #fff;
+  --studio-mark: var(--studio-accent);
 }
 
 html {
@@ -23,12 +39,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Headlines use Archivo's expanded width so the type carries the identity. */
 .display {
-  font-stretch: 125%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 710;
+  font-stretch: 104%;
+  letter-spacing: -.048em;
+  line-height: 1.03;
 }
 
 .wide {
@@ -36,7 +52,7 @@ body {
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--studio-ink);
+  outline: 2px solid var(--studio-accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -51,14 +67,14 @@ body {
 }
 
 ::selection {
-  background: #c9371f;
-  color: #fbfbf8;
+  background: var(--studio-accent);
+  color: var(--studio-paper);
 }
 
 /* Inspector: the selected value is marked like a red-pen annotation. */
 .annot {
   text-decoration: underline;
-  text-decoration-color: #c9371f;
+  text-decoration-color: var(--studio-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -146,12 +162,12 @@ body {
   margin-top: 0.55rem;
 }
 .note-body li::marker {
-  color: #5a6273;
+  color: var(--studio-muted);
 }
 .note-body :not(pre) > code {
   font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88em;
-  background: #fbfbf8;
+  background: var(--studio-sheet);
   border: 1px solid var(--studio-rule);
   border-radius: 2px;
   padding: 0.05em 0.3em;
@@ -164,3 +180,40 @@ body {
 .note-body a:not(.link):hover {
   text-decoration-thickness: 2px;
 }
+
+/* The studio grid and controls surround the original colors of the exhibits. */
+.studio-wrap {
+  width: 100%;
+  max-width: 88rem;
+  overflow-wrap: anywhere;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+.studio-kicker {
+  color: var(--studio-muted);
+  font-size: .8rem;
+  line-height: 1.4;
+  font-weight: 580;
+  letter-spacing: .012em;
+}
+.studio-kicker > span { margin-inline: .34em; color: var(--studio-muted); }
+.studio-button, .studio-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  gap: .65rem;
+  font-weight: 660;
+  line-height: 1.3;
+}
+.studio-button {
+  padding: .8rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--studio-action);
+  color: var(--studio-on-action);
+}
+.studio-button:hover { filter: brightness(1.12); }
+.studio-button > span, .studio-action > span { font-family: system-ui, sans-serif; font-weight: 400; }
+.studio-action:hover { text-decoration: underline; text-underline-offset: .2em; }
+:where(summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

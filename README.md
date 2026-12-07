@@ -2,8 +2,7 @@
 
 Source for two sites served by one Next.js app, routed by host:
 
-- **[www.kummalabs.com](https://www.kummalabs.com)**: KummaLabs, an AI agent engineering studio. We build, connect, and fix
-  the code behind AI agents.
+- **[www.kummalabs.com](https://www.kummalabs.com)**: Kumma Wu’s software studio, with Hyprland workspaces for writing, gaming and trading, a desktop setup guide, and engineering commissions.
 - **[kota.kummalabs.com](https://kota.kummalabs.com)**: the product site for KOTA, a phone-ordering prototype for restaurants.
 
 For a project, the studio publishes its scope, pricing, and work samples for
@@ -66,11 +65,23 @@ npm run build
 The storage tests run against a real Postgres when `TEST_DATABASE_URL` points at a scratch database, and are skipped
 otherwise. They drop and recreate the `demo_*` tables, so never point them at a database you care about.
 
+## Shuimo purchases
+
+`/buy/shuimo` is the purchase entry and `/orders` covers receipt recovery, archive verification, installation, licence and refunds. The one-time offer is defined in `src/lib/studio-products.ts`. Gaming and Trading remain development previews.
+
+Set `SHUIMO_GUMROAD_PRODUCT_URL` to the seller’s canonical HTTPS Gumroad product link and rebuild with the same environment at runtime. Verify the merchant listing’s price and refund settings against the website. Upload the verified customer ZIP in the seller dashboard, then use Gumroad’s seller test purchase to check the receipt, download and recovery. The site sends customers to the merchant, which takes payment and fulfills the download. Keep the paid files outside `public/`.
+
+Without that URL the paid pilot accepts a request for a personal payment link. A configured Resend inbox receives the request, and the customer can also use the published studio email. A submitted request never marks an order paid. `SHUIMO_SALES_PAUSED=1`, a malformed checkout URL or invalid terms pause new orders while leaving buyer support accessible. Rebuild to refresh cached catalog pages after offer changes.
+
+For a loopback-only rehearsal, `STUDIO_ORDER_PREVIEW_DIR` can point to a private directory outside `public/`. On `studio.localhost` the form explicitly labels the rehearsal and saves one private test record per submission. The local capture is disabled on Vercel and on public hosts.
+
 ## Environment
 
 | Variable | Used for |
 |---|---|
 | `RESEND_API_KEY`, `BRIEF_NOTIFICATION_EMAIL` (or `NOTIFICATION_EMAIL`) | Delivering the project-brief and contact forms |
+| `ORDER_NOTIFICATION_EMAIL`, `ORDER_FROM_EMAIL` | Optional purchase-request inbox and verified sender; falls back to the brief-mail settings |
+| `SHUIMO_GUMROAD_PRODUCT_URL`, `SHUIMO_SALES_PAUSED` | Hosted Shuimo checkout and new-order pause |
 | `RETELL_API_KEY` | Verifying requests from Retell |
 | `DATABASE_URL` (or `DEMO_DATABASE_URL`) | Postgres for the ordering demo. In production there is no in-memory fallback |
 | `NEXT_PUBLIC_DEMO_PHONE` | The demo line's number, once there is one |

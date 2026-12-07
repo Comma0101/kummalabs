@@ -2,15 +2,14 @@ import Link from "next/link";
 
 export default function StudioNotFound() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-      <h1 className="display text-4xl">This page doesn’t exist.</h1>
-      <p className="mt-4 text-lg text-graphite">
-        The link may be old or mistyped.{" "}
-        <Link href="/" className="link text-ink">
-          Go to the home page
-        </Link>
-        .
-      </p>
+    <section className="studio-wrap py-20 sm:py-28">
+      <p className="studio-kicker">404</p>
+      <h1 className="display mt-3 text-4xl sm:text-6xl">Page not found</h1>
+      <p className="mt-5 max-w-prose text-lg text-graphite">Browse the studio’s desktops, or get help finding a receipt and download from an existing order.</p>
+      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link href="/products" className="studio-button">Shop desktops <span aria-hidden="true">→</span></Link>
+        <Link href="/orders" className="studio-action">Order help <span aria-hidden="true">→</span></Link>
+      </div>
     </section>
   );
 }

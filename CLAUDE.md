@@ -1,7 +1,7 @@
 # CLAUDE.md — kummalabs (local folder: korami-site)
 
 One Next.js app serving **two sites**, routed by host in `src/middleware.ts`:
-- **www.kummalabs.com** (canonical; the apex redirects to it) → KummaLabs studio site: AI agent engineering services.
+- **www.kummalabs.com** (canonical; the apex redirects to it) → KummaLabs studio site: desktop software and AI engineering services.
   Code: `src/app/studio/`, `src/components/studio/`, `src/lib/studio-*.ts`.
 - **kota.kummalabs.com** and every other host (incl. `localhost`, Vercel previews) → KOTA product
   site (AI phone ordering for restaurants). Code: `src/app/[lang]/`, `src/components/`, `src/dictionaries/`.
@@ -47,14 +47,32 @@ GitHub: `Comma0101/kummalabs` — **this repo is public.**
   replaces the layout's whole object (image and site name included), so don't.
 - IndexNow: `public/<key>.txt` proves host ownership (the key is public by design, not a secret);
   `node scripts/seo/indexnow.mjs` submits every sitemap URL after a deploy that adds or changes pages.
-- Analytics: `@vercel/analytics` in the studio layout only. The middleware matcher excludes `_vercel` so
+- Analytics: `@vercel/analytics` in the studio layout on Vercel deployments. The middleware matcher excludes `_vercel` so
   the script and beacon are neither rewritten nor locale-redirected.
 - Studio pages: `/` (home + project-brief form at `#brief`), `/work`, `/work/kota`,
   `/work/menu-validation` (recorded run), `/work/sample-diagnostic` (real diagnostic of KOTA's order
-  path; evidence strings are verbatim test output), `/services/integration`, `/services/retell` (search landing page: what we have and have
+  path; evidence strings are verbatim test output), `/services` (offer comparison), `/services/integration`, `/services/retell` (search landing page: what we have and have
   not built on Retell; every row maps to code in this repo), `/services/agent-audit` and
   `/services/document-extraction` (service scope, linked evidence, and an on-page project brief), `/agencies`, `/notes` and
-  `/notes/<slug>`, `/demo` (unlinked and `noindex` until the phone line is on).
+  `/notes/<slug>`, `/products`, `/products/setup`, `/products/shuimo`, `/products/gaming` and `/products/trading`, `/demo` (unlinked and
+  `noindex` until the phone line is on).
+- Products (`/products`): software we sell under our own name. The opening screen pairs the three Hyprland profiles with one-command setup and engineering services. Products have a menu entry, a home specimen (`#products`) and individual pages. A product is
+  one entry in `src/lib/studio-products.ts`; the sitemap reads that registry. A product with a page here has
+  `src/app/studio/products/<slug>/page.tsx`; KOTA links to its own site.
+  - **Selling:** a validated offer in `src/lib/studio-products.ts` supplies the edition price, currency, merchant, licence, receipt URL and refund window. The owner delegated the first paid-pilot terms to the studio redesign. The homepage, Shop and product details use `/buy/<slug>`, with recovery and terms at `/orders`. The hosted Gumroad path takes payments and issues downloads. The request path accepts payment-link inquiries while the listing is being connected; a request is not a purchase. Emit structured sale offers only for a configured hosted checkout. A pause or bad configuration removes payment actions. Only an explicitly configured loopback preview captures local test requests.
+  - **Shuimo** (`/products/shuimo`): what the page states lives in `src/lib/studio-shuimo.ts`, checked against
+    the release's guide, credits and test runs on the date in `RELEASE.checked` (the product's source is a
+    separate private repository). Re-check there before changing a statement, and quote the test count only
+    when that suite passes in full.
+  - The recorded setup: `src/content/shuimo/setup-record.txt` is the output of one real run in a private
+    Hyprland session with a made-up home folder. The page shows the `RECORDED` excerpts; the test checks
+    every line against the recording (a line of just `…` marks an omission). Never edit either by hand:
+    record again and copy.
+  - Pictures in `src/assets/shuimo/` are screenshots of the running release from that same kind of session
+    (made-up documents, sample applications, no network). Captions say so. Replace them only with pictures
+    made the same way; never use a screenshot of a real desktop.
+  - The look switcher is three radio buttons and CSS `:has()`; no script. Its colours are generated on the
+    page from `LOOKS`. `ShuimoMark` draws 水墨 from outlines of Noto Serif CJK SC (SIL Open Font License).
 - Notes (`/notes`): a note is one entry in `src/lib/studio-notes.ts` plus a page at
   `src/app/studio/notes/<slug>/page.tsx` built from `src/components/studio/Note.tsx` (`NoteShell`, `Code`,
   `Recorded`); the sitemap and index read the registry. Rules: a `<Code file="…">` block must match the
@@ -64,12 +82,9 @@ GitHub: `Comma0101/kummalabs` — **this repo is public.**
   unverified.
 - Public commercial terms (diagnostic and audit prices and delivery days, credit window, build floor,
   reply time) live only in `src/lib/studio-offer.ts`. They are commitments: never change them without the owner's approval.
-- Studio design language ("inspect the engineering"): mineral-white paper, deep ink, wide Archivo
-  headlines; vermilion (`mark`) is the annotation colour only (selected value and its path);
-  green/amber are status only; IBM Plex Mono only for code output. Show artifacts over prose, label
-  each one recorded or illustrative, keep everything readable without animation and usable by keyboard.
-- Home hero: `src/components/studio/Inspector.tsx`, an inspectable view of the recorded validation
-  run (same data as `/work/menu-validation`; `message` strings are verbatim code output).
+- Use `STUDIO_AUTHOR` from `src/lib/studio-site.ts` for the studio maker across pages, forms and structured data. Sharing cards, the KOTA PDF and its rasterized preview carry the same credit.
+- Studio pages use carbon, cool white and electric blue via shared tokens. Show genuine, isolated native captures. The homepage and `/products` take their writing, gaming and trading entries from `desktopEditions` in `src/lib/studio-products.ts`. Shuimo offers paid pilot requests or hosted checkout. Gaming and Trading are development previews. `/products/setup` identifies which provider and prerequisites belong to each command. Keep the Arch compositor package, the edition installer, and the installed studio profile picker distinct.
+- The engineering trace pairs the internal test’s failed save with its outgoing confirmation. The recorded menu inspector remains under `#work`. Keep the product and commission routes accessible from the opening screen.
 - Phone demo (Retell): `/demo` page + `src/components/studio/DemoFeed.tsx`. Retell's agent calls
   `POST /api/retell/tool` (signature verified in `src/lib/retell/signature.ts`); ordering rules,
   menu, and storage are in `src/lib/demo-order/` (pure `engine.ts`, `tools.ts`, memory store,
@@ -154,6 +169,7 @@ Do not restore their details, or describe them in notes, until the owner confirm
 - Keep the two sites separate: KOTA keeps its product identity on kota.kummalabs.com; the studio
   site on kummalabs.com covers agent building across all channels, not just voice. Keep both
   distinct from the personal site kumma.me.
+- The studio site also carries our own products under `/products`. The first screen of the home page links to desktop setup and engineering services and makes all three workspaces discoverable.
 - No redesigns unless asked. Smallest useful change, existing conventions, no new dependencies without a reason.
 
 ## Known issues (not yet fixed)
@@ -162,5 +178,3 @@ Do not restore their details, or describe them in notes, until the owner confirm
 - No rate limiting or bot protection.
 - Sender is Resend's sandbox `onboarding@resend.dev`, which only delivers to the Resend account
   owner until a domain is verified.
-- A personal address is hardcoded as the fallback recipient; the recipient should come only from `NOTIFICATION_EMAIL`.
-- Logs submission PII to the console when the API key is missing.

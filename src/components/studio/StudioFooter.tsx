@@ -1,36 +1,39 @@
 import Link from "next/link";
-import { KOTA_URL, STUDIO_EMAIL } from "@/lib/studio-site";
+import { KOTA_URL, STUDIO_AUTHOR, STUDIO_EMAIL } from "@/lib/studio-site";
+import { StudioWordmark } from "./StudioWordmark";
+import styles from "./StudioShell.module.css";
 
 export function StudioFooter() {
   return (
-    <footer className="border-t border-rule">
-      <div className="mx-auto grid max-w-[88rem] gap-6 px-4 py-10 text-[15px] text-graphite sm:grid-cols-[1fr_auto] sm:px-6">
-        <p className="max-w-prose">
-          KummaLabs is an engineering studio run by Yang Wu (Kumma). We build, connect, and improve
-          AI agents that do real work inside business systems. English and 中文.
-        </p>
-        <ul className="space-y-1 sm:text-right">
-          <li>
-            <a className="link text-ink" href={`mailto:${STUDIO_EMAIL}`}>
-              {STUDIO_EMAIL}
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.colophon}>
+          <div className={styles.byline}>
+            <Link href="/" className={styles.footerMark}><StudioWordmark /></Link>
+            <p>Software and engineering by {STUDIO_AUTHOR}.</p>
+          </div>
+          <address className={styles.contact}>
+            <a className={styles.supportLink} href={`mailto:${STUDIO_EMAIL}`}>
+              <span>Product and order questions</span>
+              <strong>{STUDIO_EMAIL}</strong>
             </a>
-          </li>
-          <li>
-            <Link className="link" href="/work">
-              Work
-            </Link>
-          </li>
-          <li>
-            <Link className="link" href="/notes">
-              Notes
-            </Link>
-          </li>
-          <li>
-            <a className="link" href={KOTA_URL}>
-              KOTA product site
-            </a>
-          </li>
-        </ul>
+            <Link className={styles.projectLink} href="/#brief">Send a project brief <span aria-hidden="true">→</span></Link>
+          </address>
+        </div>
+        <div className={styles.index}>
+          <nav aria-label="Studio footer">
+            <ul className={styles.footerLinks}>
+              <li><Link href="/products">Desktop shop</Link></li>
+              <li><Link href="/orders">Order help</Link></li>
+              <li><Link href="/products/setup">Desktop setup</Link></li>
+              <li><Link href="/services">Services</Link></li>
+              <li><Link href="/work">Work</Link></li>
+              <li><Link href="/notes">Notes</Link></li>
+              <li><Link href="/agencies">For agencies</Link></li>
+            </ul>
+          </nav>
+          <a className={styles.kotaLink} href={KOTA_URL}>KOTA restaurant pilot <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </footer>
   );

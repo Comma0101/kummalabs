@@ -35,7 +35,7 @@ NOTIFICATION_EMAIL=your@email.com
 
 ### Development Mode
 
-If you haven't configured Resend yet, the form will still work and log submissions to the console. You'll see the form data in your terminal.
+Delivery requires both `RESEND_API_KEY` and `NOTIFICATION_EMAIL`. A local preview without a configured recipient returns a delivery-unavailable response and keeps the entered fields available for retry.
 
 ### Production
 

@@ -1,0 +1,38 @@
+.page { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(4rem, 8vw, 8rem); color: var(--studio-ink); overflow-wrap: anywhere; }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: 1rem clamp(2rem, 9vw, 9rem);
+  align-items: end;
+  padding-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+.head > *, .layout > * { min-width: 0; }
+.kicker { color: var(--studio-muted); font-size: .85rem; }
+.kicker span { color: var(--studio-accent); margin-inline: .28em; }
+.head h1 { margin: .65rem 0 0; font-size: clamp(3rem, 6.5vw, 6rem); font-weight: 670; line-height: .95; letter-spacing: -.06em; }
+.head > p { max-width: 36ch; color: var(--studio-muted); font-size: clamp(1.02rem, 1.45vw, 1.23rem); line-height: 1.5; }
+.head a, .topic p a { color: var(--studio-ink); text-decoration: underline; text-underline-offset: .2em; }
+.layout { display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7.5rem); border-top: 1px solid var(--studio-rule); }
+.index { align-self: start; display: grid; justify-items: start; gap: .1rem; padding-block: 1.25rem; }
+.index a, .link { display: inline-flex; align-items: center; gap: .55rem; max-width: 100%; min-height: 44px; font-weight: 585; text-decoration: underline; text-underline-offset: .22em; text-decoration-color: var(--studio-rule); }
+.index a:hover, .link:hover { text-decoration-color: currentColor; }
+.topic { padding-block: clamp(1.55rem, 3vw, 3rem); scroll-margin-top: 1rem; }
+.topic + .topic { border-top: 1px solid var(--studio-rule); }
+.topic h2 { font-size: clamp(1.6rem, 2.7vw, 2.65rem); font-weight: 655; letter-spacing: -.047em; line-height: 1.05; }
+.topic p { max-width: 64ch; margin-top: .82rem; color: var(--studio-muted); line-height: 1.58; }
+.topic p strong { color: var(--studio-ink); }
+.topic code { font-family: var(--font-plex-mono), monospace; font-size: .9em; }
+.details { margin-block: 1rem; padding: .4rem .85rem; border: 1px solid var(--studio-rule); background: var(--studio-sheet); }
+.details summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--studio-ink); font-weight: 610; }
+.details[open] { padding-bottom: .95rem; }
+.details p { font-size: .95rem; }
+.details .command, .details .digest { display: block; max-width: 100%; margin-top: .7rem; color: var(--studio-ink); line-height: 1.55; overflow-wrap: anywhere; user-select: all; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem 1rem; margin-top: .6rem; }
+.link span { color: var(--studio-accent); }
+@media(max-width: 48rem) {
+  .head, .layout { grid-template-columns: minmax(0, 1fr); }
+  .head h1 { font-size: clamp(2.85rem, 11vw, 4.2rem); }
+  .layout { gap: 0; }
+  .index { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .9rem; padding-block: .45rem; border-bottom: 1px solid var(--studio-rule); }
+  .index a { font-size: .87rem; }
+}

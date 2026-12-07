@@ -12,14 +12,14 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         // KummaLabs studio pages (src/app/studio)
-        paper: "#f4f5f0",
-        sheet: "#fbfbf8",
-        ink: "#18233a",
-        graphite: "#5a6273",
-        rule: "#d5d8d0",
-        pass: { DEFAULT: "#1e7a4f", soft: "#e3efe7" },
-        hold: { DEFAULT: "#8a5a12", soft: "#f6ead3" },
-        mark: { DEFAULT: "#c9371f", soft: "#fbe7e1" }, // vermilion: annotation / selection only
+        paper: "rgb(var(--studio-paper-rgb) / <alpha-value>)",
+        sheet: "rgb(var(--studio-sheet-rgb) / <alpha-value>)",
+        ink: "rgb(var(--studio-ink-rgb) / <alpha-value>)",
+        graphite: "rgb(var(--studio-muted-rgb) / <alpha-value>)",
+        rule: "rgb(var(--studio-rule-rgb) / <alpha-value>)",
+        pass: { DEFAULT: "#93ddb4", soft: "#1c3029" },
+        hold: { DEFAULT: "#f7cc82", soft: "#3c3021" },
+        mark: { DEFAULT: "rgb(var(--studio-accent-rgb) / <alpha-value>)", soft: "rgb(var(--studio-accent-rgb) / .14)" },
         korami: {
           black: "#111216", // Deep charcoal instead of pure black
           gray: "#1C1E24", // Softer dark gray
