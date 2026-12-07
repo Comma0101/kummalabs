@@ -3,18 +3,9 @@
 import Link from "next/link";
 import { useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { NAV, navCurrent } from "@/lib/studio-nav";
 import { StudioWordmark } from "./StudioWordmark";
 import styles from "./StudioShell.module.css";
-
-const mainLinks = [
-  { href: "/products", label: "Shop" },
-  { href: "/services", label: "Services" },
-];
-const moreLinks = [
-  { href: "/products/setup", label: "Desktop setup" },
-  { href: "/work", label: "Work" },
-  { href: "/notes", label: "Notes" },
-];
 
 export function StudioHeader() {
   const segments = useSelectedLayoutSegments();
@@ -38,12 +29,7 @@ export function StudioHeader() {
     };
   }, []);
 
-  function current(href: string) {
-    if (segments[0] === "buy" && href === "/products") return "location";
-    if (segments[0] === "products" && segments[1] === "setup") return href === "/products/setup" ? "page" : undefined;
-    if (segments[0] === "agencies" && href === "/services") return "location";
-    if (href === `/${segments[0]}`) return segments.length === 1 ? "page" : "location";
-  }
+  const current = (href: string) => navCurrent(href, segments);
 
   return (
     <header className={styles.header}>
@@ -53,13 +39,8 @@ export function StudioHeader() {
         </Link>
         <nav aria-label="Main" className={styles.mainNav}>
           <ul className={styles.navList}>
-            {mainLinks.map(({ href, label }) => (
-              <li key={href}><Link href={href} aria-current={current(href)}>{label}</Link></li>
-            ))}
-            {moreLinks.map(({ href, label }) => (
-              <li key={href} className={styles.desktopLink}>
-                <Link href={href} aria-current={current(href)}>{label}</Link>
-              </li>
+            {NAV.map(({ href, label }) => (
+              <li key={href} className={styles.desktopLink}><Link href={href} aria-current={current(href)}>{label}</Link></li>
             ))}
             <li className={styles.mobileMenu}>
               <details
@@ -77,7 +58,7 @@ export function StudioHeader() {
               >
                 <summary>Menu<span className={styles.caret} aria-hidden="true" /></summary>
                 <ul className={styles.menuPanel}>
-                  {moreLinks.map(({ href, label }) => (
+                  {NAV.map(({ href, label }) => (
                     <li key={href}>
                       <Link
                         href={href}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono, Noto_Serif_SC } from "next/font/google";
 import "./studio.css";
 import { StudioHeader } from "@/components/studio/StudioHeader";
 import { StudioFooter } from "@/components/studio/StudioFooter";
@@ -9,30 +9,38 @@ import { Analytics } from "@vercel/analytics/next";
 import { STUDIO_AUTHOR, STUDIO_EMAIL, STUDIO_URL } from "@/lib/studio-site";
 
 // Root layout for the KummaLabs studio site, served on kummalabs.com via src/middleware.ts.
-const archivo = Archivo({
+const sans = Inter_Tight({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const editorial = Instrument_Serif({
+const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-editorial",
+  variable: "--font-serif",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-mono",
   display: "swap",
+});
+
+// Chinese names only; loaded on demand rather than preloaded.
+const cjk = Noto_Serif_SC({
+  weight: "500",
+  variable: "--font-cjk",
+  display: "swap",
+  preload: false,
 });
 
 const description =
-  `${STUDIO_AUTHOR} designs Hyprland desktops for writing, gaming and trading, and takes on engineering commissions. Browse the workspaces and their setup guide.`;
+  `Works by ${STUDIO_AUTHOR}: KOTA, a phone line that takes restaurant orders in English and Mandarin, and desktops for Hyprland. Some are for sale.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO_URL),
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1116",
+  themeColor: "#090B0C",
 };
 
 const jsonLd = {
@@ -74,7 +82,7 @@ const jsonLd = {
 
 export default function StudioLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${editorial.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${cjk.variable}`}>
       <body className="min-h-dvh bg-paper text-ink antialiased">
         <a
           href="#main"

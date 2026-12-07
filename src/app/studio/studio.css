@@ -5,25 +5,38 @@
 /* KummaLabs studio pages only. KOTA pages use src/app/globals.css. */
 :root {
   color-scheme: dark;
-  --studio-paper-rgb: 15 17 22;
-  --studio-sheet-rgb: 25 28 36;
-  --studio-ink-rgb: 242 244 250;
-  --studio-muted-rgb: 176 183 199;
-  --studio-rule-rgb: 64 70 85;
-  --studio-accent-rgb: 155 176 255;
+  /* Control-room colours: one ground, one text, one soft label grey, hairlines. */
+  --ground: #090B0C;
+  --text: #E9ECE8;
+  --soft: #7C8682;
+  --hair: rgba(233, 236, 232, .10);
+  --panel: #0F1314;
+  /* Each work sets its own signal colour on its page; elsewhere the signal is the text colour. */
+  --work: var(--text);
+
+  /* Older names still used by pages not yet restyled; they follow the colours above. */
+  --studio-paper-rgb: 9 11 12;
+  --studio-sheet-rgb: 15 19 20;
+  --studio-ink-rgb: 233 236 232;
+  --studio-muted-rgb: 174 182 177;
+  --studio-rule-rgb: 38 42 43;
+  --studio-accent-rgb: 233 236 232;
   --studio-paper: rgb(var(--studio-paper-rgb));
   --studio-sheet: rgb(var(--studio-sheet-rgb));
   --studio-ink: rgb(var(--studio-ink-rgb));
   --studio-muted: rgb(var(--studio-muted-rgb));
   --studio-rule: rgb(var(--studio-rule-rgb));
   --studio-accent: rgb(var(--studio-accent-rgb));
-  --studio-action: #3959e8;
-  --studio-on-action: #fff;
-  --studio-control-edge: #788297;
-  --studio-stage: #304bd4;
-  --studio-stage-ink: #0b174b;
-  --studio-on-stage: #fff;
+  --studio-action: #E9ECE8;
+  --studio-on-action: #090B0C;
+  --studio-control-edge: #5A6360;
+  --studio-stage: #0F1314;
+  --studio-stage-ink: #090B0C;
+  --studio-on-stage: #E9ECE8;
   --studio-mark: var(--studio-accent);
+  --font-archivo: var(--font-sans);
+  --font-plex-mono: var(--font-mono);
+  --font-editorial: var(--font-serif);
 }
 
 html {
@@ -34,25 +47,45 @@ html {
 }
 
 body {
-  font-family: var(--font-archivo), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "tnum" 1;
   text-rendering: optimizeLegibility;
 }
 
 .display {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 710;
-  font-stretch: 104%;
-  letter-spacing: -.048em;
-  line-height: 1.03;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: .9;
+}
+.display i, .serif {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.02em;
+}
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-feature-settings: normal;
+}
+.cjk {
+  font-family: var(--font-cjk), "Noto Serif CJK SC", serif;
 }
 
-.wide {
-  font-stretch: 112%;
+/* A faint grid on the ground that fades out downwards. */
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+  background-size: 90px 90px;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 75%);
+  mask-image: linear-gradient(180deg, #000 0, transparent 75%);
 }
 
-:where(a, button):focus-visible {
-  outline: 2px solid var(--studio-accent);
+:where(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--work);
   outline-offset: 3px;
   border-radius: 2px;
 }
