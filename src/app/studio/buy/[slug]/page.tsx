@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
-import nightDesk from "@/assets/shuimo/desk-night-detail.webp";
 import { pictures } from "@/app/studio/works/pictures";
 import { PurchaseRequestForm } from "@/components/studio/PurchaseRequestForm";
 import { shortPrice } from "@/components/studio/exhibit/EditionBuyLink";
@@ -26,7 +25,8 @@ function findEdition(slug: string) {
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const product = findEdition((await params).slug);
   const offer = buying(product);
-  const title = offer.onSale ? `Buy ${product.name}` : `${product.name} availability`;
+  const title = !offer.onSale ? `${product.name} availability` : offer.method === "hosted"
+    ? `Buy ${product.name}` : `${product.name} · ${offer.ready ? "Request a payment link" : "Request a launch link"}`;
   const description = offer.onSale
     ? `${product.name}, ${product.kind.replace(/^An? /, "a ")}, from ${STUDIO_AUTHOR}. ${shortPrice(offer)} once. Review what you get, the licence and refund terms before ordering.`
     : `${product.name} is ${offer.label.toLowerCase()}. See the edition and its current availability.`;
@@ -70,13 +70,13 @@ export default async function BuyEdition({ params }: RouteProps) {
       <Link className={styles.back} href={product.href}><span aria-hidden="true">←</span> {product.name} details</Link>
       <div className={styles.layout}>
         <header className={styles.identity}>
-          <p className={styles.kicker}>{!offer.ready ? "In testing" : isShuimo ? `Release ${RELEASE.version}` : "On sale"} <span aria-hidden="true">/</span> {STUDIO_AUTHOR}</p>
-          <h1>Buy {product.name}</h1>
+          <p className={styles.kicker}>{!offer.ready ? "In testing" : isShuimo ? `Release ${RELEASE.version}` : "Available"} <span aria-hidden="true">/</span> {STUDIO_AUTHOR}</p>
+          <h1>{hosted ? "Buy " : ""}{product.name}{!hosted && <span className="sr-only"> payment request</span>}</h1>
           <p className={styles.lead}>{product.kind}. {product.summary}</p>
         </header>
 
         <section className={styles.order} aria-labelledby="order-heading" data-studio-placement="offer">
-          <h2 id="order-heading">{hosted ? "Checkout" : "Payment link by request"}</h2>
+          <h2 id="order-heading">{hosted ? "Checkout" : offer.ready ? "Payment link by email" : "Get the link at launch"}</h2>
           <div className={styles.bill}>
             <span>One-time price</span>
             <strong>{price}</strong>
@@ -101,9 +101,7 @@ export default async function BuyEdition({ params }: RouteProps) {
 
         <div className={styles.contents}>
           <figure className={styles.edition}>
-            {isShuimo
-              ? <Image src={nightDesk} alt="Shuimo’s native Night Ink writing desk with a journal selected from its document list." unoptimized />
-              : <Image src={image} alt={alt} sizes="(max-width: 60rem) 100vw, 40rem" />}
+            <Image src={image} alt={alt} sizes="(max-width: 48rem) 94vw, 528px" />
             <figcaption>{product.name} <span aria-hidden="true">/</span> {isShuimo ? `v${RELEASE.version}` : "in testing"}</figcaption>
           </figure>
           <section className={styles.section}>

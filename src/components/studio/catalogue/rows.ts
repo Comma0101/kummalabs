@@ -1,22 +1,37 @@
-import { entryPath, indexPrice, statusLabel, type CatalogueEntry } from "@/lib/catalogue";
+import { entryPath, indexPrice, type CatalogueEntry } from "@/lib/catalogue";
+import { buying, getProduct, orderDisplay, purchasePath } from "@/lib/studio-products";
 import { pictures } from "@/app/studio/works/pictures";
-import type { IndexRow } from "./IndexList";
+import { selectDesktop } from "@/lib/desktop-preview";
+import { shortPrice } from "../exhibit/EditionBuyLink";
 
-/** Catalogue entries as index rows, with their pictures and current price line. */
-export function indexRows(list: CatalogueEntry[]): IndexRow[] {
-  return list.map((entry) => ({
-    slug: entry.slug,
-    number: entry.number,
-    name: entry.name,
-    original: entry.original,
-    line: entry.line,
-    year: entry.year,
-    color: entry.color,
-    price: indexPrice(entry),
-    // A lit dot for what can be bought or started today; a ring for a theme still in testing or a preview.
-    live: statusLabel(entry).startsWith("●"),
-    href: entryPath(entry.slug),
-    image: pictures[entry.slug].image,
-    alt: pictures[entry.slug].alt,
-  }));
+/** Price, availability and the next step all come from the same validated offer. */
+export function indexRows(list: CatalogueEntry[]) {
+  return list.map((entry) => {
+    const profile = entry.slug === "kota" ? undefined : selectDesktop(entry.slug).profile;
+    const offer = entry.productSlug ? buying(getProduct(entry.productSlug)) : null;
+    const terms = offer?.onSale
+      ? {
+          price: shortPrice(offer),
+          ...orderDisplay(entry.name, offer),
+          href: purchasePath(entry.productSlug ?? entry.slug),
+        }
+      : {
+          price: offer ? "" : indexPrice(entry),
+          status: offer?.label ?? "Early access",
+          action: offer ? "" : "View plans",
+          href: offer ? "" : entryPath(entry.slug) + "#plans",
+        };
+
+    return {
+      slug: entry.slug,
+      name: entry.name,
+      original: entry.original,
+      color: entry.color,
+      task: profile?.task,
+      line: profile?.line ?? "Take restaurant orders by phone in English and Mandarin.",
+      href: entryPath(entry.slug),
+      terms,
+      ...pictures[entry.slug],
+    };
+  });
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { purchasePath, type Buying, type Product } from "@/lib/studio-products";
+import { orderDisplay, purchasePath, type Buying, type Product } from "@/lib/studio-products";
 
 type OpenOffer = Extract<Buying, { onSale: true }>;
 
@@ -18,11 +18,11 @@ export function EditionBuyLink({ product, offer, className = "studio-button" }: 
   offer: OpenOffer;
   className?: string;
 }) {
-  const action = offer.method === "request" ? `Request payment link · ${shortPrice(offer)}` : `Buy ${product.name} · ${shortPrice(offer)}`;
+  const { action } = orderDisplay(product.name, offer);
 
   return (
     <Link href={purchasePath(product.slug)} className={className} data-studio-event="buy_open">
-      {action} <span aria-hidden="true">→</span>
+      {action} · {shortPrice(offer)} <span aria-hidden="true">→</span>
     </Link>
   );
 }

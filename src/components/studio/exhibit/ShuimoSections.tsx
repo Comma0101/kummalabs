@@ -14,6 +14,7 @@ import {
   type LookId,
 } from "@/lib/studio-shuimo";
 import deskPaper from "@/assets/shuimo/desk-paper.webp";
+import writingLooks from "@/assets/shuimo/writing-looks.webp";
 import deskCeladon from "@/assets/shuimo/desk-celadon.webp";
 import deskNight from "@/assets/shuimo/desk-night.webp";
 import deskZh from "@/assets/shuimo/desk-zh.webp";
@@ -29,7 +30,7 @@ const offer = buying(product);
 const no = `No. ${getEntry("shuimo").number}`;
 const fullUrl = new URL(product.href, STUDIO_URL).toString();
 const description = `Shuimo is a bilingual writing theme by ${STUDIO_AUTHOR} for Arch Linux with Hyprland.`;
-const shareImage = { url: new URL(deskPaper.src, STUDIO_URL).toString() };
+const shareImage = { url: new URL(writingLooks.src, STUDIO_URL).toString() };
 
 const desks: Record<LookId, StaticImageData> = { paper: deskPaper, celadon: deskCeladon, night: deskNight };
 const jsonLd = {
@@ -67,7 +68,7 @@ function LookGallery() {
           ))}
         </div>
       </fieldset>
-      {LOOKS.map((look, index) => {
+      {LOOKS.map((look) => {
         const image = desks[look.id];
         const alt = `The Shuimo writing desk in ${look.name}. A handscroll hangs above the journal 江南手记 and the Open document and Keep on desk actions. Two writing windows sit behind it.`;
         return (

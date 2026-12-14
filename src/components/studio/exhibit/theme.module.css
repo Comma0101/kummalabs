@@ -6,56 +6,37 @@
   line-height: 1.6;
 }
 
-/* Hairlines drawn by each tile, so a short last row ends cleanly instead of leaving an empty cell. */
 .parts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--hair);
-  border-left: 1px solid var(--hair);
+  border-top: 1px solid var(--studio-rule);
 }
-.tile {
+.component { border-bottom: 1px solid var(--studio-rule); }
+.component summary {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  min-width: 0;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  background: var(--ground);
-  border-right: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-}
-.wideTile {
-  grid-column: 1 / -1;
-}
-.plain {
-  background: color-mix(in srgb, var(--panel) 60%, var(--ground));
-}
-.tileHead {
-  display: flex;
-  gap: .75rem;
-  align-items: baseline;
-  margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: .72rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--soft);
-}
-.tileHead span:last-child {
+  min-height: 3.7rem;
+  font-size: 1.18rem;
+  letter-spacing: -.02em;
+  font-weight: 500;
   color: var(--text);
+  cursor: pointer;
+  list-style: none;
 }
-.tileText {
-  margin: 0;
-  max-width: 36rem;
-  font-size: .98rem;
-  line-height: 1.55;
-  color: #C9CFCB;
+.component summary::-webkit-details-marker { display: none; }
+.component[open] summary, .component summary:hover { color: var(--work); }
+.component[open] summary svg { transform: rotate(180deg); }
+.component p {
+  font-size: 1.04rem;
+  line-height: 1.5;
+  margin: 0 0 1.5rem;
+  max-width: 65ch;
 }
-.wideTile .tileText {
-  max-width: 48rem;
-}
+.component .strip, .component .frame { margin-bottom: 1.5rem; }
+.component .frame { max-width: 36rem; }
 
 /* A capture sits on the panel colour, like a screen in its bezel. */
 .frame {
@@ -79,8 +60,12 @@
   border: 1px solid var(--hair);
   scrollbar-width: thin;
 }
+.strip:focus-visible, .tableWrap:focus-visible {
+  outline: 2px solid var(--work);
+  outline-offset: 2px;
+}
 .strip .image {
-  min-width: 56rem;
+  min-width: 82rem;
 }
 
 .looks {
@@ -318,18 +303,10 @@
   margin-top: 1.25rem;
 }
 
-@media (max-width: 72rem) {
-  .parts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 90rem) {
+  .swipe { display: block; }
 }
 @media (max-width: 60rem) {
-  .parts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .swipe {
-    display: block;
-  }
   .needs div {
     grid-template-columns: minmax(0, 1fr);
     gap: .25rem;

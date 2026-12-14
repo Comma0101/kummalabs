@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter_Tight, Instrument_Serif, JetBrains_Mono, Noto_Serif_SC } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./studio.css";
 import { StudioHeader } from "@/components/studio/StudioHeader";
 import { StudioFooter } from "@/components/studio/StudioFooter";
@@ -31,8 +32,11 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-// Chinese names only; loaded on demand rather than preloaded.
-const cjk = Noto_Serif_SC({
+// Only the product name 水墨 uses this display face. Body copy and translations use the system CJK stack.
+const Noto_Serif_SC = localFont({
+  src: "../../assets/fonts/noto-serif-sc/noto-serif-sc-500.woff2",
+  fallback: ["Noto Serif CJK SC", "Songti SC", "serif"],
+  adjustFontFallback: false,
   weight: "500",
   variable: "--font-cjk",
   display: "swap",
@@ -40,7 +44,7 @@ const cjk = Noto_Serif_SC({
 });
 
 const description =
-  `Works by ${STUDIO_AUTHOR}: KOTA, a phone line that takes restaurant orders in English and Mandarin, and three themes for Hyprland. Some are for sale.`;
+  `Preview Kumma Desktop and explore Hyprland themes, KOTA’s restaurant phone line and custom software by ${STUDIO_AUTHOR}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO_URL),
@@ -82,7 +86,7 @@ const jsonLd = {
 
 export default function StudioLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${cjk.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${Noto_Serif_SC.variable}`}>
       <body className="min-h-dvh bg-paper text-ink antialiased">
         <a
           href="#main"

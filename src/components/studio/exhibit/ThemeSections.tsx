@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CatalogueEntry, Feature, Part } from "@/lib/catalogue";
 import { buying, getProduct } from "@/lib/studio-products";
@@ -24,27 +25,29 @@ function Picture({ file, strip = false, priority = false }: { file: string; stri
   const picture = partPictures[file];
   if (!picture) throw new Error(`No picture "${file}" in works/pictures.ts`);
   return (
-    <div className={strip ? styles.strip : styles.frame}>
+    <div className={strip ? styles.strip : styles.frame}
+      tabIndex={strip ? 0 : undefined} role={strip ? "group" : undefined}
+      aria-label={strip ? "Bar preview. Scroll horizontally to see the whole bar." : undefined}>
       <Image
         src={picture.image}
         alt={picture.alt}
         priority={priority}
-        sizes={strip ? "(max-width: 60rem) 56rem, 86rem" : "(max-width: 60rem) 100vw, 28rem"}
+        unoptimized={strip}
+        sizes={strip ? undefined : "(max-width: 60rem) 100vw, 38rem"}
         className={styles.image}
       />
     </div>
   );
 }
 
-function Tile({ part, index }: { part: Part; index: number }) {
+function ComponentDetail({ part, first }: { part: Part; first: boolean }) {
   return (
-    <li className={`${styles.tile} ${part.wide ? styles.wideTile : ""} ${part.picture ? "" : styles.plain}`}>
-      <p className={styles.tileHead}>
-        <span>{String(index + 1).padStart(2, "0")}</span>
-        <span>{part.name}</span>
-      </p>
-      {part.picture && <Picture file={part.picture} strip={part.wide} />}
-      <p className={styles.tileText}>{part.text}</p>
+    <li>
+      <details className={styles.component} name="theme-component" open={first}>
+        <summary>{part.name}<ChevronDown size={18} aria-hidden="true" /></summary>
+        <p>{part.text}</p>
+        {part.picture && <Picture file={part.picture} strip={part.wide} />}
+      </details>
     </li>
   );
 }
@@ -52,7 +55,7 @@ function Tile({ part, index }: { part: Part; index: number }) {
 function BarLooks({ entry }: { entry: CatalogueEntry }) {
   return (
     <>
-      <p className={styles.lead}>Pick a look from the theme menu and every part changes with it: bars, panels, pop-ups and menus.</p>
+      <p className={styles.lead}>Choose a colour in the theme menu to change both bars, panels and pop-ups together. These previews use sample data.</p>
       <ul className={styles.looks}>
         {(entry.looks ?? []).map((look) => (
           <li key={look.name}>
@@ -61,7 +64,7 @@ function BarLooks({ entry }: { entry: CatalogueEntry }) {
           </li>
         ))}
       </ul>
-      <p className={styles.swipe} aria-hidden="true">Swipe a bar to see all of it →</p>
+      <p className={styles.swipe}>Swipe or use the arrow keys to see the whole bar.</p>
     </>
   );
 }
@@ -85,7 +88,7 @@ function FeatureSection({ entry, feature }: { entry: CatalogueEntry; feature: Fe
         </div>
       )}
       {feature.table && (
-        <div className={styles.tableWrap}>
+        <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="System reading thresholds">
           <table className={styles.table}>
             <thead>
               <tr>{feature.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
@@ -168,24 +171,24 @@ export function ThemeSections({ entry, looks, feature, setup }: {
   const lookCount = entry.looks?.length ?? 0;
   return (
     <>
-      <Section id="parts" wide kicker={`No. ${entry.number} · In the theme`} title={<>One theme, <i>every part.</i></>}>
+      <Section id="parts" kicker={`Inside ${entry.name}`} title={<>What’s <i>included</i></>}>
         <p className={styles.lead}>
-          {entry.name} is a whole Hyprland theme: {count(parts.length)} parts made to work together and to wear one look.
-          {entry.partsNote ? ` ${entry.partsNote}` : " The pictures are captures from the lab, with made-up games, readings and notifications."}
+          {capital(count(parts.length))} components share the same colour scheme.
+          {entry.partsNote ? ` ${entry.partsNote}` : " These lab captures use sample data."}
         </p>
         <ol className={styles.parts}>
-          {parts.map((part, i) => <Tile key={part.name} part={part} index={i} />)}
+          {parts.map((part, i) => <ComponentDetail key={part.name} part={part} first={i === 0} />)}
         </ol>
       </Section>
       {lookCount > 0 && (
-        <Section id="looks" wide kicker={`No. ${entry.number} · Looks`} title={<>{capital(count(lookCount))} looks, <i>one theme.</i></>}>
+        <Section id="looks" wide kicker="Colour options" title={<>{capital(count(lookCount))} looks <i>for {entry.name}</i></>}>
           {looks ?? <BarLooks entry={entry} />}
         </Section>
       )}
       {feature ?? (entry.feature && <FeatureSection entry={entry} feature={entry.feature} />)}
       {setup}
       {entry.needs && (
-        <Section id="needs" kicker={`No. ${entry.number} · Needs`} title={<>What it <i>needs.</i></>}>
+        <Section id="needs" kicker="Compatibility" title={<>What you’ll <i>need</i></>}>
           <dl className={styles.needs}>
             {entry.needs.map(([label, value]) => (
               <div key={label}>

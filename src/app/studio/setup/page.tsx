@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ARCH_HYPRLAND_COMMAND, SHUIMO_SETUP_COMMAND } from "@/lib/studio-desktop-setup";
+import { DESKTOP_PATH } from "@/lib/desktop-preview";
 import { entryPath, themeEntries } from "@/lib/catalogue";
 import { buying, getProduct } from "@/lib/studio-products";
 import { EditionBuyLink } from "@/components/studio/exhibit/EditionBuyLink";
@@ -31,6 +32,7 @@ export default function SetupPage() {
             <nav className={styles.paths} aria-label="Setup paths">
               <a href="#hyprland">Install on Arch <span aria-hidden="true">↓</span></a>
               <a href="#existing">Already on Hyprland <span aria-hidden="true">↓</span></a>
+              <Link href={DESKTOP_PATH + "#compatibility"}>Kumma Desktop requirements <span aria-hidden="true">→</span></Link>
             </nav>
           </div>
         </div>

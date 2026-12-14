@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { entries, entryPath } from "@/lib/catalogue";
+import { DESKTOP_PATH } from "@/lib/desktop-preview";
 import { STUDIO_URL } from "@/lib/studio-site";
 import { notePath, notes } from "@/lib/studio-notes";
 import { buying, products, purchasePath } from "@/lib/studio-products";
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${STUDIO_URL}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${STUDIO_URL}/shop`, changeFrequency: "weekly", priority: 0.9 },
+    { url: STUDIO_URL + DESKTOP_PATH, changeFrequency: "weekly", priority: 0.9 },
     ...entries.map((entry) => ({
       url: `${STUDIO_URL}${entryPath(entry.slug)}`,
       changeFrequency: "monthly" as const,

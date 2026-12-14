@@ -73,7 +73,7 @@ export const products: Product[] = [
     name: "Cockpit",
     kind: "An instrument-panel theme for Hyprland",
     summary:
-      "A main bar and a companion bar with the machine's temperatures, coolant, fan, memory and drives, plus pop-ups, lock screen and menus, in three looks.",
+      "Launch apps and switch workspaces on the main bar. Keep music and system readings on a companion bar. Both work on a single screen or across two displays.",
     stage: "In testing",
     href: productPath("cockpit"),
     checked: "2026-12-07",
@@ -91,7 +91,7 @@ export const products: Product[] = [
     name: "Game",
     kind: "A gaming theme for Hyprland",
     summary:
-      "A library dock for Steam, Heroic, Lutris and Bottles games, a readings rail on the other screen, and a play mode that holds notifications while you play, in three looks.",
+      "Monitor GPU load, video memory and temperatures in Waybar. Open games from one library and let Play mode hold notifications until you leave the game.",
     stage: "In testing",
     href: productPath("game"),
     checked: "2026-12-07",
@@ -110,7 +110,7 @@ export const products: Product[] = [
     original: "水墨",
     kind: "A writing theme for Hyprland",
     summary:
-      "Start a Markdown draft in your editor, keep it on the writing desk and return to it tomorrow. Three colour looks carry through the desk and its optional Hyprland components.",
+      "Pin a Markdown draft and return to it in your editor. Use Rice Paper, Celadon or Night Ink, or save a palette with your own accent colour.",
     stage: "Paid pilot",
     href: productPath("shuimo"),
     checked: "2026-11-26",
@@ -141,6 +141,13 @@ export type Buying =
       price: string;
       href: string;
     });
+
+/** Shared storefront copy. A request describes the email the buyer will receive. */
+export function orderDisplay(name: string, offer: Extract<Buying, { onSale: true }>) {
+  if (offer.method === "hosted") return { status: "Available", action: "Buy " + name };
+  if (!offer.ready) return { status: "In testing", action: "Request launch link" };
+  return { status: "By request", action: "Request payment link" };
+}
 
 function storeAddress(value: string): boolean {
   if (!URL.canParse(value)) return false;

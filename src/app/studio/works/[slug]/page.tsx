@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { shortPrice } from "@/components/studio/exhibit/EditionBuyLink";
+import { ThemeListing } from "@/components/studio/exhibit/ThemeListing";
 import { Exhibit, Section } from "@/components/studio/exhibit/Exhibit";
 import { InterestForm } from "@/components/studio/InterestForm";
 import { KotaSections } from "@/components/studio/exhibit/KotaSections";
@@ -7,9 +7,7 @@ import { ShuimoFeature, ShuimoJsonLd, ShuimoLooks, ShuimoSetup } from "@/compone
 import { ThemeSections } from "@/components/studio/exhibit/ThemeSections";
 import { Transcript } from "@/components/studio/exhibit/Transcript";
 import { testCalls } from "@/content/kota/test-order";
-import type { ExhibitAction } from "@/components/studio/exhibit/LabelCard";
-import { entries, entryPath, getEntry, type CatalogueEntry } from "@/lib/catalogue";
-import { buying, getProduct } from "@/lib/studio-products";
+import { entries, entryPath, getEntry } from "@/lib/catalogue";
 import { pictures } from "../pictures";
 
 type RouteProps = { params: Promise<{ slug: string }> };
@@ -36,32 +34,30 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   };
 }
 
-/** The one action on a work's label card, from its status and, for things on sale, its live sale terms. */
-function actionFor(entry: CatalogueEntry): ExhibitAction {
-  if (entry.status === "plans") return { label: "See the plans", href: "#plans" };
-  if (entry.status === "preview" || !entry.productSlug) return { label: "Tell me when it’s ready", href: "#notify" };
-  const offer = buying(getProduct(entry.productSlug));
-  if (!offer.onSale) return { label: offer.label, disabled: true };
-  return { label: offer.method === "hosted" ? "Buy" : "Request payment link", href: offer.href, detail: shortPrice(offer) };
-}
-
 export default async function Work({ params }: RouteProps) {
   const entry = getEntry((await params).slug);
+  if (entry.parts && entry.productSlug && entry.status === "on-sale") {
+    return (
+      <ThemeListing entry={entry}>
+        {entry.slug === "shuimo" ? (
+          <>
+            <ThemeSections entry={entry} looks={<ShuimoLooks />} feature={<ShuimoFeature />} setup={<ShuimoSetup />} />
+            <ShuimoJsonLd />
+          </>
+        ) : <ThemeSections entry={entry} />}
+      </ThemeListing>
+    );
+  }
+
   return (
     <Exhibit
       entry={entry}
       picture={pictures[entry.slug]}
       quote={entry.quote}
-      action={actionFor(entry)}
+      action={entry.status === "plans" ? { label: "See the plans", href: "#plans" } : { label: "Tell me when it’s ready", href: "#notify" }}
       artwork={entry.slug === "kota" ? <Transcript call={testCalls[0]} wall /> : undefined}
     >
       {entry.slug === "kota" && <KotaSections entry={entry} />}
-      {entry.parts && (
-        entry.slug === "shuimo"
-          ? <ThemeSections entry={entry} looks={<ShuimoLooks />} feature={<ShuimoFeature />} setup={<ShuimoSetup />} />
-          : <ThemeSections entry={entry} />
-      )}
-      {entry.slug === "shuimo" && <ShuimoJsonLd />}
       {entry.status === "preview" && (
         <Section id="notify" kicker={`No. ${entry.number} · Preview`} title={<>Not for sale <i>yet.</i></>}>
           <p style={{ maxWidth: "34rem", margin: "0 0 2rem" }}>

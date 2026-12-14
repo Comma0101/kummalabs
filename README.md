@@ -2,7 +2,7 @@
 
 Source for two sites served by one Next.js app, routed by host:
 
-- **[www.kummalabs.com](https://www.kummalabs.com)**: Kumma Wu’s software studio, with Hyprland workspaces for writing, gaming and trading, a desktop setup guide, and engineering commissions.
+- **[www.kummalabs.com](https://www.kummalabs.com)**: Kumma Wu’s software studio, with a Kumma Desktop preview, three individual Hyprland themes, KOTA and engineering commissions.
 - **[kota.kummalabs.com](https://kota.kummalabs.com)**: the product site for KOTA, a phone-ordering prototype for restaurants.
 
 For a project, the studio publishes its scope, pricing, and work samples for
@@ -66,6 +66,8 @@ The storage tests run against a real Postgres when `TEST_DATABASE_URL` points at
 otherwise. They drop and recreate the `demo_*` tables, so never point them at a database you care about.
 
 ## Theme purchases
+
+The separate login at `/works/kumma-desktop` is a preview. Select a theme and look with a link such as `/works/kumma-desktop?theme=game&look=ultraviolet`. Pricing and payment actions belong only to the individual offers.
 
 The three Hyprland themes (Cockpit, Game, Shuimo) are sold on the same one-time terms, defined in `src/lib/studio-products.ts`. `/buy/<theme>` is the purchase entry and `/orders` covers receipts, archive verification, licence and refunds. Cockpit and Game are still in testing: they take payment-link requests only, and the studio sends the link once their release is ready.
 

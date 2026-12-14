@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LifeBuoy } from "lucide-react";
 import { useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { NAV, navCurrent } from "@/lib/studio-nav";
@@ -69,11 +70,16 @@ export function StudioHeader() {
                       </Link>
                     </li>
                   ))}
+                  <li><Link href="/orders" aria-current={segments[0] === "orders" ? "page" : undefined}
+                    onNavigate={() => { if (menu.current) menu.current.open = false; }}>Order help</Link></li>
                 </ul>
               </details>
             </li>
           </ul>
         </nav>
+        <Link className={styles.orders} href="/orders" aria-current={segments[0] === "orders" ? "page" : undefined}>
+          <LifeBuoy aria-hidden="true" size={16} strokeWidth={1.6} /> Order help
+        </Link>
       </div>
     </header>
   );

@@ -9,7 +9,10 @@ import styles from "./PurchaseRequest.module.css";
 
 const idle: PurchaseFeedback = { kind: "idle" };
 
-export function PurchaseRequestFields({ slug, name, permalink, formId, quote, local }: { slug: string; name: string; permalink: string; formId: string; quote: string; local: boolean }) {
+export function PurchaseRequestFields({ slug, name, permalink, formId, quote, local, ready, buttonLabel }: {
+  slug: string; name: string; permalink: string; formId: string; quote: string; local: boolean;
+  ready: boolean; buttonLabel: string;
+}) {
   const [feedback, action, pending] = useActionState(sendPurchaseRequest, idle, permalink);
   const status = useRef<HTMLDivElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
@@ -28,8 +31,8 @@ export function PurchaseRequestFields({ slug, name, permalink, formId, quote, lo
   if (feedback.kind === "local" || feedback.kind === "sent") {
     return (
       <div className={styles.result} ref={status} role="status" tabIndex={-1}>
-        <h3>{feedback.kind === "local" ? "Test request saved" : "Payment link requested"}</h3>
-        <p>{feedback.kind === "local" ? "This preview saved your sample request on this computer. No payment or email was sent." : `The studio received your request. ${STUDIO_AUTHOR} will reply by email with your payment link. Nothing is charged until you pay through it.`}</p>
+        <h3>{feedback.kind === "local" ? "Test request saved" : ready ? "Payment link requested" : "Launch link requested"}</h3>
+        <p>{feedback.kind === "local" ? "This preview saved your sample request on this computer. No payment or email was sent." : `The studio received your request. ${STUDIO_AUTHOR} will email you a payment link${ready ? "" : " when " + name + " is available"}. Nothing is charged until you pay through it.`}</p>
         <p>Request reference <b>{feedback.reference}</b></p>
       </div>
     );
@@ -44,7 +47,7 @@ export function PurchaseRequestFields({ slug, name, permalink, formId, quote, lo
       <label htmlFor="order-email">Your email</label>
       <input id="order-email" ref={emailInput} type="email" name="email" required maxLength={254} autoComplete="email" defaultValue={error?.email ?? ""} aria-invalid={error?.field === "email" || undefined} aria-describedby={error ? "order-hint order-feedback" : "order-hint"} />
       <p className={styles.hint} id="order-hint">The studio uses this address to reply about this purchase. Payment happens later, on the secure page the link opens.</p>
-      <button type="submit" disabled={pending}>{pending ? "Sending request…" : "Request payment link"} <span aria-hidden="true">→</span></button>
+      <button type="submit" disabled={pending}>{pending ? "Sending request…" : buttonLabel} <span aria-hidden="true">→</span></button>
       {error && <div className={styles.error} ref={status} id="order-feedback" tabIndex={-1} role="alert">{error.message}{error.kind === "changed" && <> <a href={permalink}>Reload purchase options</a>.</>}</div>}
     </form>
   );

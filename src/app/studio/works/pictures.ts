@@ -1,7 +1,15 @@
 import type { StaticImageData } from "next/image";
-import cockpit from "@/assets/works/cockpit.webp";
-import game from "@/assets/works/game.webp";
-import shuimo from "@/assets/shuimo/desk-night.webp";
+import cockpit from "@/assets/desktop/cockpit-ice.webp";
+import game from "@/assets/desktop/game-night-circuit.webp";
+import shuimo from "@/assets/shuimo/writing-looks.webp";
+import nightDesk from "@/assets/shuimo/desk-night.webp";
+import pinnedNight from "@/assets/shuimo/pinned-night.webp";
+import colourEditor from "@/assets/shuimo/colour-editor.webp";
+import cockpitToday from "@/assets/works/cockpit/today.webp";
+import cockpitLauncher from "@/assets/desktop/full/cockpit-ice.webp";
+import gameDesktop from "@/assets/desktop/full/game-night-circuit.webp";
+import raceArt from "@/assets/works/game.webp";
+import gpuGraphs from "@/assets/works/game/graphs.webp";
 import kota from "@/assets/works/kota.webp";
 import cockpitGraphite from "@/assets/works/cockpit/look-graphite.webp";
 import cockpitIce from "@/assets/works/cockpit/look-ice.webp";
@@ -29,16 +37,13 @@ import type { EntrySlug } from "@/lib/catalogue";
 
 type Picture = { image: StaticImageData; alt: string };
 
-/**
- * The picture each work hangs on its wall and shows in the catalogue. KOTA's is its recorded test call as shown
- * on its wall; Cockpit's sets its bar in three looks, from the lab's look captures; Game's is the artwork made for
- * its lock screen; Shuimo's is its writing desk with a sample journal.
- */
+// The catalogue, detail page, order form and social share use the same lead picture.
+// The theme covers arrange enlarged details from the native interfaces for legibility on smaller screens.
 export const pictures: Record<EntrySlug, Picture> = {
   kota: { image: kota, alt: "KOTA taking a test order in Mandarin: the caller asks for noodles or rice, KOTA offers two dishes with prices." },
-  cockpit: { image: cockpit, alt: "Cockpit's top bar in its Ice, Mocha and Graphite looks: apps, workspace, clock, processor load, memory and network." },
-  game: { image: game, alt: "Game's lock-screen artwork: an acid-yellow endurance race car taking a wet, floodlit night turn." },
-  shuimo: { image: shuimo, alt: "Shuimo's Night Ink writing desk with a Chinese journal open beside its English translation." },
+  cockpit: { image: cockpit, alt: "Cockpit in Ice. The launcher sits beside a calendar reminder and a music notification, with four workspaces above." },
+  game: { image: game, alt: "Game’s performance Waybar, PLAY indicator and GPU graphs with sample readings over Night Circuit racing artwork." },
+  shuimo: { image: shuimo, alt: "A pinned journal and Continue writing in three views of Shuimo’s desk, from Rice Paper through Celadon to Night Ink." },
 };
 
 /**
@@ -47,6 +52,13 @@ export const pictures: Record<EntrySlug, Picture> = {
  * notifications; Shuimo's are native captures of its release with sample documents.
  */
 export const partPictures: Record<string, Picture> = {
+  "works/cockpit/today.webp": { image: cockpitToday, alt: "Cockpit’s music controls and pop-ups with a sample track and calendar reminder." },
+  "desktop/full/cockpit-ice.webp": { image: cockpitLauncher, alt: "The application launcher, four workspaces and both Cockpit bars on one display." },
+  "works/game.webp": { image: raceArt, alt: "The Night Circuit lock-screen artwork, a yellow car taking a wet corner under floodlights." },
+  "works/game/graphs.webp": { image: gpuGraphs, alt: "Sample GPU graphs for graphics load, video memory and temperature in the Instruments panel." },
+  "desktop/full/game-night-circuit.webp": { image: gameDesktop, alt: "The full Game layout with both bars, sample readings and Instruments over the Night Circuit lock-screen artwork." },
+  "shuimo/pinned-night.webp": { image: pinnedNight, alt: "A journal and translation open behind Shuimo’s Night Ink desk. Continue writing reopens the pinned draft." },
+  "shuimo/colour-editor.webp": { image: colourEditor, alt: "Shuimo’s colour editor showing the base palette, accent picker, preview and Save and apply button." },
   "works/game/look-night-circuit.webp": { image: gameNightCircuit, alt: "Game's dock and readings rail in Night Circuit: clock, game library, apps, workspaces, GPU and CPU load, memory and network." },
   "works/game/look-ultraviolet.webp": { image: gameUltraviolet, alt: "The same two bars in the Ultraviolet look, with violet selection." },
   "works/game/look-arctic.webp": { image: gameArctic, alt: "The same two bars in the Arctic look, with cyan selection." },
@@ -69,5 +81,5 @@ export const partPictures: Record<string, Picture> = {
   "shuimo/painting-night.webp": { image: shuimoPainting, alt: "Old Pine Tree mounted in Night Ink on Shuimo’s desktop." },
   "shuimo/desk-paper.webp": { image: shuimoPaper, alt: "The Shuimo writing desk in Rice Paper." },
   "shuimo/desk-celadon.webp": { image: shuimoCeladon, alt: "The Shuimo writing desk in Celadon." },
-  "shuimo/desk-night.webp": { image: shuimo, alt: "The Shuimo writing desk in Night Ink." },
+  "shuimo/desk-night.webp": { image: nightDesk, alt: "The Shuimo writing desk in Night Ink." },
 };

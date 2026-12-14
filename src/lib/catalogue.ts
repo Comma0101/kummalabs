@@ -168,15 +168,15 @@ export const entries: CatalogueEntry[] = [
       ["Looks", "Ice · Mocha · Graphite"],
       ["Release", "In testing"],
     ],
-    quote: "One bar on each screen, so the readings stay where you look.",
-    caption: "Lab capture · made-up readings",
+    quote: "Keep apps and workspaces on your main screen, with music and system readings on the other.",
+    caption: "Cockpit in Ice · launcher and sample reminders",
     // Every part is described in the lab's trials/cockpit-build/profile/RESEARCH.md and tried by its checks.
     parts: [
       {
         name: "Bars",
         picture: "works/cockpit/look-ice.webp",
         wide: true,
-        text: "A main bar with your apps, workspaces, clock and controls, and a companion bar with the instrument panel. Two screens get one each; on one screen they stack.",
+        text: "Launch apps and switch workspaces on the main bar. Music and system readings live on the second bar. Both sit at the top, together on one display or one on each of two displays.",
       },
       {
         name: "Readings",
@@ -184,7 +184,7 @@ export const entries: CatalogueEntry[] = [
       },
       {
         name: "Now playing",
-        text: "The track that is playing, with its buttons and a small visualiser that moves with the sound.",
+        text: "The companion bar shows the artist and track. Click for the previous track, middle-click to pause or resume, and right-click to skip ahead.",
       },
       {
         name: "Notifications",
@@ -212,7 +212,8 @@ export const entries: CatalogueEntry[] = [
       },
       {
         name: "Launcher",
-        text: "An app launcher dressed in the same look as the bars.",
+        picture: "desktop/full/cockpit-ice.webp",
+        text: "Open Apps to search for a program or switch to Files, Run or Windows.",
       },
     ],
     looks: [
@@ -263,14 +264,14 @@ export const entries: CatalogueEntry[] = [
       ["Looks", "Night Circuit · Ultraviolet · Arctic"],
       ["Release", "In testing"],
     ],
-    quote: "Your games in the middle of the bar, your readings on the other screen, and nothing popping up while you play.",
-    caption: "Lock-screen artwork · made for Game",
+    quote: "Watch GPU load, video memory and temperatures while Play mode holds notifications.",
+    caption: "Night Circuit · performance bar with sample readings",
     parts: [
       {
         name: "Bars",
         picture: "works/game/look-night-circuit.webp",
         wide: true,
-        text: "A dock on your fastest screen puts the game library in the middle. A rail on the other screen keeps GPU and CPU load, temperature, coolant and fan speed in view while a game fills the first.",
+        text: "The dock puts the library on your fastest screen. Check GPU and CPU load, memory and temperatures in the top bar. Click GPU for graphs. On two screens, the readings move to the second display.",
       },
       {
         name: "Game library",
@@ -279,6 +280,7 @@ export const entries: CatalogueEntry[] = [
       },
       {
         name: "Play mode",
+        picture: "works/game/play.webp",
         text: "While a game is in front, notifications wait and the screen stays awake. The rail says PLAY with the game's name, and lets go about two seconds after you leave it.",
       },
       {
@@ -298,7 +300,8 @@ export const entries: CatalogueEntry[] = [
       },
       {
         name: "Lock screen",
-        text: "The race-car artwork at the top of this page was made for Game's lock screen. The clock and password field sit over it.",
+        picture: "works/game.webp",
+        text: "The date, clock and password field sit over the Night Circuit artwork on the lock screen.",
       },
       {
         name: "Launcher",
@@ -350,8 +353,8 @@ export const entries: CatalogueEntry[] = [
       ["Looks", LOOKS.map((look) => look.name).join(" · ")],
       ["Release", RELEASE.version],
     ],
-    quote: "Keep the Chinese original beside your translation. One pinned draft takes you back.",
-    caption: "Night Ink · sample journal",
+    quote: "Reopen a pinned draft in your editor and choose Rice Paper, Celadon or Night Ink.",
+    caption: "One pinned journal · three colour palettes",
     // The desk, then the parts its setup installs (PARTS in studio-shuimo.ts), then the paintings.
     parts: [
       {
@@ -385,7 +388,8 @@ export const entries: CatalogueEntry[] = [
       },
       {
         name: "Light and dark",
-        text: "The desktop's light or dark preference changes with the look, so browsers and GTK 4 applications follow it.",
+        picture: "shuimo/colour-editor.webp",
+        text: "Choose a base palette and save your own accent colour. Browsers and GTK 4 apps that follow the desktop preference switch between light and dark with the look.",
       },
       {
         name: "Terminal colours",

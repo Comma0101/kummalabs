@@ -43,6 +43,14 @@ test("the control-room tokens are defined exactly once", () => {
 
 test("the studio fonts are Inter Tight, Instrument Serif, JetBrains Mono and Noto Serif SC", () => {
   const layout = read("src/app/studio/layout.tsx");
-  for (const font of ["Inter_Tight", "Instrument_Serif", "JetBrains_Mono", "Noto_Serif_SC"]) assert.match(layout, new RegExp(`\\b${font}\\(`), font);
+  for (const font of ["Inter_Tight", "Instrument_Serif", "JetBrains_Mono"]) assert.match(layout, new RegExp(`\\b${font}\\(`), font);
+  // The two-character title subset keeps the same face without embedding the entire CJK font manifest.
+  const subset = "assets/fonts/noto-serif-sc/noto-serif-sc-500.woff2";
+  assert.match(layout, /const Noto_Serif_SC = localFont\(/);
+  assert.ok(layout.includes(subset) && layout.includes("Noto_Serif_SC.variable"));
+  const font = readFileSync("src/" + subset);
+  assert.equal(font.toString("ascii", 0, 4), "wOF2");
+  assert.ok(font.length > 1000 && font.length < 12000);
+  assert.match(read("src/assets/fonts/noto-serif-sc/OFL.txt"), /SIL Open Font License/);
   assert.doesNotMatch(layout, /\bArchivo\(|IBM_Plex_Mono\(/);
 });
