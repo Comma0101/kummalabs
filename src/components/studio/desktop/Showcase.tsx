@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
-import { ArrowRight, Check, Columns3, Expand, Feather, Gamepad2, Gauge, Play } from "lucide-react";
+import { ArrowRight, Check, Columns3, Expand, Feather, Gamepad2, Gauge } from "lucide-react";
 import { DESKTOP_PATH, desktopHref, profiles, selectDesktop, type DesktopSelection } from "@/lib/desktop-preview";
-import { plainClick, PreviewDialog } from "./PreviewDialog";
+import { plainClick, PreviewDialog, WatchDemo } from "./PreviewDialog";
 import { desktopPicture } from "./captures";
 import styles from "./showcase.module.css";
 
@@ -123,9 +123,9 @@ export function Showcase({ mode, initial }: { mode: Mode; initial?: DesktopSelec
           <Link href={detail ? "#compatibility" : desktopHref(selection)} className={styles.explore}>
             {detail ? "Check compatibility" : "Explore desktop"} <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
           </Link>
-          <PreviewDialog title="Kumma Desktop · 6-second montage" className={styles.watch}>
-            <Play size={14} strokeWidth={1.8} fill="currentColor" aria-hidden="true" /> Watch preview
-          </PreviewDialog>
+          <WatchDemo film={profile?.id ?? "cockpit"} className={styles.watch}>
+            {profile ? "Watch " + profile.name : "Watch demos"}
+          </WatchDemo>
         </div>
         <div className={styles.caption}>
           {detail && (

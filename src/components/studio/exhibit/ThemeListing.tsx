@@ -7,6 +7,7 @@ import { buying, getProduct, orderDisplay, purchasePath } from "@/lib/studio-pro
 import { partPictures, pictures } from "@/app/studio/works/pictures";
 import { shortPrice } from "./EditionBuyLink";
 import { ThemeGallery, type Slide } from "./ThemeGallery";
+import { WatchDemo } from "../desktop/PreviewDialog";
 import styles from "./listing.module.css";
 
 const images: Record<string, Slide[]> = {
@@ -60,6 +61,16 @@ export function ThemeListing({ entry, children }: { entry: CatalogueEntry; child
             <p>{entry.kind} <span>{status}</span></p>
             <h1 id="exhibit-title">{entry.name}{entry.original && <> <span lang="zh-Hans">{entry.original}</span></>}</h1>
             <p className={styles.summary}>{selection.profile.pitch}</p>
+            <div id="watch" className={styles.demos}>
+              <WatchDemo film={selection.profile.id} className={styles.demo}>
+                Watch {entry.name} <span>1:00</span>
+              </WatchDemo>
+              {entry.slug === "shuimo" && (
+                <WatchDemo film="shuimo-zh" className={styles.demo}>
+                  <b lang="zh-Hans">中文演示</b> <span>1:00</span>
+                </WatchDemo>
+              )}
+            </div>
           </header>
           <ThemeGallery slides={images[entry.slug]} slug={entry.slug} name={entry.name} />
           <div className={styles.offer} data-label data-studio-placement="offer">

@@ -180,3 +180,27 @@
   .thumbs span { font-size: clamp(.675rem, 3.05vw, .79rem); }
   .guide a { font-size: .92rem; }
 }
+
+.demos {
+  display: flex;
+  gap: .25rem 1.3rem;
+  flex-wrap: wrap;
+  margin-top: .7rem;
+}
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: .58rem;
+  min-height: 2.75rem;
+  color: var(--work);
+  font-size: 1rem;
+  font-weight: 550;
+}
+.demo b { font-weight: inherit; }
+.demo span { font: 500 .78rem/1.4 var(--font-mono), monospace; color: var(--studio-muted); }
+.demo:hover { text-decoration: underline; text-underline-offset: .25rem; }
+@media (max-width: 26rem) {
+  .demos { gap: 0 .9rem; }
+  .demo { font-size: .92rem; gap: .4rem; }
+  .demo span { font-size: .7rem; }
+}

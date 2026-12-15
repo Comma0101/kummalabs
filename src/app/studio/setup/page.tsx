@@ -5,6 +5,7 @@ import { DESKTOP_PATH } from "@/lib/desktop-preview";
 import { entryPath, themeEntries } from "@/lib/catalogue";
 import { buying, getProduct } from "@/lib/studio-products";
 import { EditionBuyLink } from "@/components/studio/exhibit/EditionBuyLink";
+import { WatchDemo } from "@/components/studio/desktop/PreviewDialog";
 import { CommandLine } from "./CommandLine";
 import styles from "./setup.module.css";
 
@@ -64,6 +65,9 @@ export default function SetupPage() {
           <p className={styles.context}>KummaLabs · {offer.onSale ? shuimo.name : offer.label}</p>
           <h2 id="shuimo-title">Set up the writing desk.</h2>
           <p className={styles.body}>With Hyprland already running, open a terminal in your verified, unpacked Shuimo archive. Start with the writing desk and add optional desktop components after reviewing their setup plans.</p>
+          <div id="watch">
+            <WatchDemo film="install" className={styles.link}>Watch setup and restore · 1 min</WatchDemo>
+          </div>
           {offer.onSale
             ? <EditionBuyLink product={shuimo} offer={offer} className={styles.link} />
             : <Link className={styles.link} href={`${shuimo.href}#get`}>Shuimo availability <span aria-hidden="true">→</span></Link>}

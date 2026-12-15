@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.887
+Want to try Shuimo without
+replacing your top bar?
+
+00:00:04.900 --> 00:00:08.756
+Start in the unzipped release folder.
+Check the archive first.
+
+00:00:09.900 --> 00:00:12.786
+Wait for OK. If the check fails, stop.
+
+00:00:13.900 --> 00:00:17.465
+Unpack the archive,
+then open the extracted folder.
+
+00:00:18.680 --> 00:00:22.354
+This command opens the sample
+desk before installation.
+
+00:00:22.900 --> 00:00:26.222
+Try it, then press Escape
+to return to the terminal.
+
+00:00:27.389 --> 00:00:30.949
+Run the plan command.
+It lists the proposed changes.
+
+00:00:31.814 --> 00:00:35.095
+On this fresh setup,
+the last line says desk only.
+
+00:00:35.900 --> 00:00:39.362
+I’ll install the desk and leave
+the other components alone.
+
+00:00:40.878 --> 00:00:43.470
+The original settings are recorded here.
+
+00:00:44.356 --> 00:00:49.013
+Check the status. On this machine,
+no desktop components were replaced.
+
+00:00:49.671 --> 00:00:54.871
+To go back, use uninstall. If you edited
+managed files, check the guide first.
+
+00:00:55.400 --> 00:00:58.973
+All the commands and the
+recovery guide are linked below.
